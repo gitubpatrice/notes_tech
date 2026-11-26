@@ -1,1 +1,48 @@
+Notes Tech: aplicativo de anotações em Markdown 100% local, com dados criptografados em repouso. Desenvolvido em Kotlin.
 
+<b>Privacidade máxima</b>
+• Sem permissão de acesso à INTERNET — verificável com o comando <code>aapt dump permissions app.apk</code>
+• Sem contas, telemetria, rastreadores ou anúncios
+• Banco de dados SQLCipher com criptografia AES-256; chave protegida pelo Android Keystore
+• Modo de pânico em várias etapas: apaga as chaves, o banco de dados e o modelo de ditado em segundos
+• Bloqueio opcional do aplicativo por PIN e, se desejar, por biometria forte
+
+<b>Cofres por pasta</b>
+• Frase-senha protegida com Argon2id (m=64 MB, t=3) ou PIN vinculado ao Keystore (Android 9 ou superior)
+• Criptografia AES-256-GCM individual por nota, vinculada à própria nota (proteção contra troca de notas)
+• Apagamento automático após 5 tentativas incorretas de PIN
+• Bloqueio automático configurável (de 5 minutos até nunca)
+
+<b>Ditado por voz no próprio dispositivo</b>
+• whisper.cpp integrado ao aplicativo; o modelo Whisper é importado manualmente
+• Verificação por SHA-256 durante a importação e antes do carregamento
+• Gravações excluídas após a transcrição
+
+<b>Edição</b>
+• As notas são abertas no modo de leitura (Markdown: títulos, listas, links e listas de verificação que podem ser marcadas durante a leitura); toque em “Editar” para escrever, com salvamento automático
+• Mantenha as notas pressionadas para selecioná-las e, em seguida, arquive, mova, envie para a lixeira (com opção de desfazer), fixe, atribua cores ou exclua várias de uma só vez
+• Arquivo com pesquisa própria para manter separadas as notas que você não deseja nas listas principais
+• Notas com exclusão automática: após 1 hora, 24 horas, 7 ou 30 dias, ou depois de serem lidas
+• Compartilhamento de notas protegidas: envie, por qualquer aplicativo, um arquivo criptografado que só pode ser aberto com o código correspondente
+• Nota rápida: escreva sem desbloquear o aplicativo, usando um bloco nas Configurações rápidas ou os atalhos do ícone do aplicativo
+• O teclado é instruído a não aprender o conteúdo digitado
+• Cada nota tem uma cor em tom pastel nas listas; nas notas armazenadas em um cofre, a cor só aparece enquanto ele estiver aberto
+• Links de retorno (backlinks) no formato <code>[[Title]]</code>, com preenchimento automático e painel “Notas que apontam para esta nota”
+• Pesquisa instantânea com FTS5, busca dentro da nota com resultados destacados e opções de ordenação configuráveis
+• Exportação em Markdown: uma nota por vez ou em um arquivo ZIP (com metadados YAML no cabeçalho, compatível com Obsidian e Logseq)
+• Importação de arquivos Markdown, texto e ZIP; também é possível compartilhar textos ou arquivos de outros aplicativos com o Notes Tech
+• Backup criptografado de notas e cofres, com restauração sem sobrescrever dados existentes
+
+<b>Cinco idiomas</b>
+• Inglês, francês, alemão, italiano e espanhol — selecionáveis nas configurações
+• Tema claro, escuro ou conforme as configurações do sistema
+• Política de privacidade e termos disponíveis nos cinco idiomas
+
+<b>Permissões</b>
+• Microfone: utilizado exclusivamente para o ditado; a permissão é solicitada quando você ativa esse recurso
+• Biometria: utilizada exclusivamente para desbloquear o aplicativo, sem conceder acesso a outros dados
+
+<b>Código aberto — licença Apache 2.0</b>
+Código-fonte completo e verificável no GitHub: gitubpatrice/notes_tech
+
+Para pessoas reflexivas, terapeutas, estudantes, pesquisadores, escritores e jornalistas que precisam registrar informações sensíveis ou complexas sem que elas jamais saiam do celular.
