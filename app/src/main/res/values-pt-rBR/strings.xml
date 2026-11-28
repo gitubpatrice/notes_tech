@@ -985,5 +985,5 @@
     <plurals name="share_confirm_many">
         <item quantity="one">%1$d nota será adicionada à Caixa de entrada.</item>
         <item quantity="other">%1$d notas serão adicionadas à Caixa de entrada.</item>
-    </plurals
+    </plurals>
 </resources>
