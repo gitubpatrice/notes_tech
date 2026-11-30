@@ -49,14 +49,18 @@ internal fun formateurDeDate(locale: Locale): DateTimeFormatter {
 }
 
 /**
- * The key of [motifs] that [locale] speaks, or null: its full tag first, then its language alone.
+ * The key of [motifs] that [locale] speaks, or null: its full tag, then its language alone, then any key
+ * of the same language — "de-AT" → "de", "nl-BE" → "nl", "pt-PT" → "pt-BR".
  *
- * The full tag is for the app's one regional language, "pt-BR" (3.6.0): a phone in European
- * Portuguese gets no Brazilian pattern — the app does not speak its Portuguese, its screens are in
- * English, so are its dates. Every other language matches by language: "de-AT" → "de", "nl-BE" → "nl".
+ * The last step follows Android's own choice of resources (7.0 and later): a phone in European
+ * Portuguese, with no `values-pt`, is shown `values-pt-rBR` — Portuguese screens, so Portuguese dates.
+ * A first version sent it to English, and so put English dates under Portuguese screens (i18n audit of
+ * 3.6.0).
  */
 internal fun cleDeLangue(locale: Locale, motifs: Map<String, String>): String? =
-    locale.toLanguageTag().takeIf { it in motifs } ?: locale.language.takeIf { it in motifs }
+    locale.toLanguageTag().takeIf { it in motifs }
+        ?: locale.language.takeIf { it in motifs }
+        ?: motifs.keys.firstOrNull { Locale.forLanguageTag(it).language == locale.language }
 
 /**
  * One pattern per language of the app (`LocalePreference.LANGUES`, checked by a test). French and

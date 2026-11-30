@@ -70,8 +70,10 @@ class LignesDeLArchiveTest {
         assertThat(formateurDeMois(Locale.forLanguageTag("es"))(novembre)).isEqualTo("Noviembre de 2026")
         assertThat(formateurDeMois(Locale.forLanguageTag("pt-BR"))(novembre)).isEqualTo("Novembro de 2026")
         assertThat(formateurDeMois(Locale.forLanguageTag("nl"))(novembre)).isEqualTo("November 2026")
-        // A language the app does not speak gets English, as the cards' dates do: European Portuguese too.
-        assertThat(formateurDeMois(Locale.forLanguageTag("pt-PT"))(novembre)).isEqualTo("November 2026")
+        // European Portuguese is shown the Brazilian strings by Android, so the Portuguese heading too.
+        assertThat(formateurDeMois(Locale.forLanguageTag("pt-PT"))(novembre)).isEqualTo("Novembro de 2026")
+        // A language the app does not speak gets English, as the cards' dates do.
+        assertThat(formateurDeMois(Locale.forLanguageTag("ja"))(novembre)).isEqualTo("November 2026")
     }
 
     @Test

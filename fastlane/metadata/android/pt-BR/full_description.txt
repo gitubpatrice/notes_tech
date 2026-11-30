@@ -4,7 +4,7 @@ Notes Tech: aplicativo de anotações em Markdown 100% local, com dados criptogr
 • Sem permissão de acesso à INTERNET — verificável com o comando <code>aapt dump permissions app.apk</code>
 • Sem contas, telemetria, rastreadores ou anúncios
 • Banco de dados SQLCipher com criptografia AES-256; chave protegida pelo Android Keystore
-• Modo de pânico em várias etapas: apaga as chaves, o banco de dados e o modelo de ditado em segundos
+• Modo de emergência em várias etapas: apaga as chaves, o banco de dados e o modelo de ditado em segundos
 • Bloqueio opcional do aplicativo por PIN e, se desejar, por biometria forte
 
 <b>Cofres por pasta</b>
@@ -23,8 +23,8 @@ Notes Tech: aplicativo de anotações em Markdown 100% local, com dados criptogr
 • Mantenha as notas pressionadas para selecioná-las e, em seguida, arquive, mova, envie para a lixeira (com opção de desfazer), fixe, atribua cores ou exclua várias de uma só vez
 • Arquivo com pesquisa própria para manter separadas as notas que você não deseja nas listas principais
 • Notas com exclusão automática: após 1 hora, 24 horas, 7 ou 30 dias, ou depois de serem lidas
-• Compartilhamento de notas protegidas: envie, por qualquer aplicativo, um arquivo criptografado que só pode ser aberto com o código correspondente
-• Nota rápida: escreva sem desbloquear o aplicativo, usando um bloco nas Configurações rápidas ou os atalhos do ícone do aplicativo
+• Compartilhamento de notas lacradas: envie, por qualquer aplicativo, um arquivo criptografado que só pode ser aberto com o código correspondente
+• Envio rápido: escreva sem desbloquear o aplicativo, usando um bloco nas Configurações rápidas ou os atalhos do ícone do aplicativo
 • O teclado é instruído a não aprender o conteúdo digitado
 • Cada nota tem uma cor em tom pastel nas listas; nas notas armazenadas em um cofre, a cor só aparece enquanto ele estiver aberto
 • Links de retorno (backlinks) no formato <code>[[Title]]</code>, com preenchimento automático e painel “Notas que apontam para esta nota”

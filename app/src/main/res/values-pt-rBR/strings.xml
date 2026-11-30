@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Chaînes anglaises (locale par défaut).
+  Brazilian Portuguese strings, translated by TraduxBR (PR #81, 2026-11-28), shipped in 3.6.0. Not
+  generated: written here. The comments below are the English file's, kept by the translator.
 
-  ⚠️ FICHIER GÉNÉRÉ. Transposé depuis `notes_tech/lib/l10n/app_en.arb` par
-  `outils/arb_vers_strings.py`. Une correction faite ici et pas dans l'ARB sera écrasée au
-  prochain passage — corriger la source, puis regénérer.
-
-  Les placeholders sont **positionnels** (`%1$s`, `%2$d`) et leur numéro vient de l'ordre de
-  déclaration `@clé.placeholders` de l'ARB, pas de leur ordre d'apparition dans le texte. C'est ce
-  qui permet à une traduction de les réordonner sans que les deux langues remplissent le mauvais
-  trou.
+  Same names, same order, same arguments as `values/strings.xml`: LanguesDeLApplicationTest fails on a
+  missing or extra name, a different argument, or a missing plural form. Plurals: one, many (exact
+  millions, "%1$d de notas", added for 3.6.0), other. The language names stay in their own language,
+  identical in every file. This vocabulary (Modo de emergência, Envio rápido, Nota lacrada,
+  frase-senha, Prazo de validade) is also the one of raw-pt-rBR and fastlane/pt-BR.
 -->
 <resources>
 
@@ -182,7 +180,7 @@
     <string name="note_moved_to_trash">Nota movida para a lixeira</string>
     <string name="common_undo">Desfazer</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
-    <string name="drawer_archive">Arquivar</string>
+    <string name="drawer_archive">Arquivo</string>
     <string name="archive_title">Arquivo</string>
     <string name="archive_empty_title">Nenhuma nota arquivada</string>
     <string name="archive_empty_subtitle">As notas arquivadas ficam aqui, fora das suas listas. Para arquivar uma nota, mantenha-a pressionada e toque em Arquivar.</string>
@@ -527,7 +525,7 @@
     <string name="settings_vault_auto_lock_never">Nunca</string>
     <string name="settings_export_all">Exportar todas as minhas notas</string>
     <!-- C-2 (3.5.0): the export and the backup leave out the notes with a lifetime (D-043): said where they are made. -->
-    <string name="settings_export_subtitle">Gera um arquivo ZIP em Markdown, organizado por pasta. Notas com prazo de validade são excluídas.</string>
+    <string name="settings_export_subtitle">Gera um arquivo ZIP em Markdown, organizado por pasta. Notas com prazo de validade não são incluídas.</string>
     <string name="settings_section_export_import">Exportar e importar</string>
     <string name="settings_import">Importar notas</string>
     <string name="settings_import_subtitle">Arquivos Markdown ou de texto, ou um ZIP contendo esses arquivos, como uma exportação do Notes Tech.</string>
@@ -557,7 +555,7 @@
     </plurals>
     <string name="settings_section_backup">Backup criptografado</string>
     <string name="backup_create">Criar backup</string>
-    <string name="backup_create_subtitle">Suas notas e pastas, incluindo a lixeira, em um único arquivo criptografado. Notas com prazo de validade são excluídas.</string>
+    <string name="backup_create_subtitle">Suas notas e pastas, incluindo a lixeira, em um único arquivo criptografado. Notas com prazo de validade não são incluídas.</string>
     <string name="backup_restore">Restaurar backup</string>
     <string name="backup_restore_subtitle">Restaura o conteúdo do backup. Nada neste telefone é sobrescrito.</string>
     <string name="backup_create_panic">O modo de emergência não apaga este arquivo: guarde-o em local seguro e exclua-o manualmente quando não precisar mais dele.</string>

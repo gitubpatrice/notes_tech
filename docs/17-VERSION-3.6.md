@@ -40,8 +40,17 @@ version après la 1.32.0.
   ressources ; Android nomme ses dossiers `values-pt-rBR`, `raw-pt-rBR`, et AGP son `localeFilters`
   `pt-rBR`. Les tests passent de l'une à l'autre (`dossier()` de `LanguesDeLApplicationTest`).
 - **Dates et intertitres des Archives** : `cleDeLangue` (`NoteDateFormat.kt`) cherche l'étiquette
-  complète, puis la langue seule. Un téléphone en portugais du Portugal n'a donc PAS les motifs
-  brésiliens : ses écrans retombent sur l'anglais, ses dates aussi (test `pt-PT`). « nl-BE » → « nl ».
+  complète, puis la langue seule, puis toute clé de la même langue : « nl-BE » → « nl », « pt-PT » →
+  « pt-BR ». Comme Android (7.0 et plus), qui montre `values-pt-rBR` à un téléphone en portugais du
+  Portugal faute de `values-pt` : écrans portugais, donc dates portugaises. Une première version envoyait
+  pt-PT vers l'anglais — dates anglaises sous des écrans portugais —, relevé par l'audit i18n et corrigé
+  avant la PR (tests `pt-PT` et `pt` ; à confirmer sur émulateur en pt-PT).
+- **Corrections après l'audit i18n** (2026-11-30) : `drawer_archive` « Arquivar » (un verbe) devient
+  « Arquivo », le nom de l'écran ; « Notas com prazo de validade são excluídas » (lu « supprimées » dans
+  une appli où Excluir = supprimer) devient « não são incluídas » ; les pages légales pt-BR et la fiche
+  prennent le vocabulaire des écrans de TraduxBR (Modo de emergência, Envio rápido, Nota lacrada,
+  frase-senha, Prazo de validade) — la politique citait « Configurações → Modo pânico », un chemin qui
+  n'existait pas ; l'en-tête du fichier pt-BR, recopié de l'anglais (« fichier généré »), est réécrit.
 - **Pluriels** (CLDR) : pt-BR `one`, `many`, `other` (comme le français) ; nl `one`, `other`.
 - **Dictée** : rien à changer. La transcription ne force aucune langue (`DictationViewModel.kt:189`), le
   modèle Whisper multilingue détecte le portugais et le néerlandais.

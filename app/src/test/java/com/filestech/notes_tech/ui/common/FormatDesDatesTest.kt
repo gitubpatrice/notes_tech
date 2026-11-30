@@ -48,13 +48,20 @@ class FormatDesDatesTest {
     }
 
     /**
-     * A phone in European Portuguese: the app speaks Brazilian Portuguese only (3.6.0), its screens fall
-     * back to English, so do its dates — not Brazilian-shaped ones. Japanese, which the app does not speak.
+     * A phone in European Portuguese: Android shows it `values-pt-rBR`, there being no `values-pt`, so its
+     * dates are Portuguese too — not English ones under Portuguese screens, as a first version of 3.6.0 did.
      */
+    @Test
+    @DisplayName("le portugais du Portugal prend la forme portugaise, comme ses ecrans")
+    fun le_portugais_du_portugal_parle_portugais() {
+        assertThat(date(Locale.forLanguageTag("pt-PT"))).startsWith("5 set")
+        assertThat(date(Locale.forLanguageTag("pt"))).startsWith("5 set")
+    }
+
+    /** Japanese, which the app does not speak: English screens, English dates. */
     @Test
     @DisplayName("une langue que l'application ne parle pas retombe sur l'anglais, comme les ecrans")
     fun une_langue_inconnue_retombe_sur_l_anglais() {
-        assertThat(date(Locale.forLanguageTag("pt-PT"))).isEqualTo(date(Locale.ENGLISH))
         assertThat(date(Locale.forLanguageTag("ja"))).isEqualTo(date(Locale.ENGLISH))
     }
 
