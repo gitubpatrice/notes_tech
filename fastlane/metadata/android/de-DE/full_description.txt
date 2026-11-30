@@ -33,10 +33,10 @@ Notes Tech: Markdown-Notizen, 100 % lokal und im Ruhezustand verschlüsselt. In 
 • Import von Markdown-, Text- und ZIP-Dateien; Texte oder Dateien aus anderen Apps teilen
 • Verschlüsselte Sicherung Ihrer Notizen und Tresore, wiederhergestellt, ohne etwas zu überschreiben
 
-<b>Fünf Sprachen</b>
-• Englisch, Französisch, Deutsch, Italienisch, Spanisch — in den Einstellungen wählbar
+<b>Sieben Sprachen</b>
+• Englisch, Französisch, Deutsch, Italienisch, Spanisch, brasilianisches Portugiesisch, Niederländisch — in den Einstellungen wählbar
 • Helles / dunkles / System-Design
-• Datenschutzerklärung und Nutzungsbedingungen in den fünf Sprachen
+• Datenschutzerklärung und Nutzungsbedingungen in den sieben Sprachen
 
 <b>Berechtigungen</b>
 • Mikrofon: nur für das Diktat, angefragt, wenn Sie es einschalten

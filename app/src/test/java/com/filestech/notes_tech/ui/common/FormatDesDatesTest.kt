@@ -25,9 +25,19 @@ class FormatDesDatesTest {
         assertThat(date(Locale.GERMAN)).startsWith("5. ")
         assertThat(date(Locale.forLanguageTag("es"))).startsWith("5 ")
         assertThat(date(Locale.ITALIAN)).startsWith("5 ")
-        for (langue in listOf(Locale.FRENCH, Locale.GERMAN, Locale.forLanguageTag("es"), Locale.ITALIAN)) {
-            assertWithMessage(langue.language).that(date(langue)).endsWith(" 2026 · 19:30")
+        assertThat(date(Locale.forLanguageTag("pt-BR"))).startsWith("5 set")
+        assertThat(date(Locale.forLanguageTag("nl"))).startsWith("5 sep")
+        val autres = listOf("fr", "de", "es", "it", "pt-BR", "nl").map(Locale::forLanguageTag)
+        for (langue in autres) {
+            assertWithMessage(langue.toLanguageTag()).that(date(langue)).endsWith(" 2026 · 19:30")
         }
+    }
+
+    /** Dutch from Belgium is Dutch: the language matches, as for German above. */
+    @Test
+    @DisplayName("le neerlandais de Belgique garde la forme neerlandaise")
+    fun le_neerlandais_de_belgique() {
+        assertThat(date(Locale.forLanguageTag("nl-BE"))).isEqualTo(date(Locale.forLanguageTag("nl")))
     }
 
     /** A region does not change the language: Swiss German is German. */
@@ -37,11 +47,14 @@ class FormatDesDatesTest {
         assertThat(date(Locale.forLanguageTag("de-CH"))).startsWith("5. ")
     }
 
-    /** A Portuguese phone: English screens, so English dates — not French-shaped Portuguese ones. */
+    /**
+     * A phone in European Portuguese: the app speaks Brazilian Portuguese only (3.6.0), its screens fall
+     * back to English, so do its dates — not Brazilian-shaped ones. Japanese, which the app does not speak.
+     */
     @Test
     @DisplayName("une langue que l'application ne parle pas retombe sur l'anglais, comme les ecrans")
     fun une_langue_inconnue_retombe_sur_l_anglais() {
-        assertThat(date(Locale.forLanguageTag("pt-BR"))).isEqualTo(date(Locale.ENGLISH))
+        assertThat(date(Locale.forLanguageTag("pt-PT"))).isEqualTo(date(Locale.ENGLISH))
         assertThat(date(Locale.forLanguageTag("ja"))).isEqualTo(date(Locale.ENGLISH))
     }
 

@@ -44,7 +44,7 @@ class LanguesDansLApkTest {
         val anglais = ressources("en")
         val traduites = LocalePreference.LANGUES - "en"
         // The witness first: were the list empty, the loop below would prove nothing.
-        assertThat(traduites).containsAtLeast("fr", "de", "es", "it")
+        assertThat(traduites).containsAtLeast("fr", "de", "es", "it", "pt-BR", "nl")
 
         for (langue in traduites) {
             val traduction = ressources(langue)

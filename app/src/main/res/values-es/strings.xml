@@ -592,6 +592,10 @@
     <string name="settings_language_changed_de">Sprache auf Deutsch umgestellt</string>
     <string name="settings_language_changed_es">Idioma cambiado a español</string>
     <string name="settings_language_changed_it">Lingua cambiata in italiano</string>
+    <string name="settings_language_pt_br">Português (Brasil)</string>
+    <string name="settings_language_nl">Nederlands</string>
+    <string name="settings_language_changed_pt_br">Idioma alterado para português do Brasil</string>
+    <string name="settings_language_changed_nl">Taal gewijzigd naar Nederlands</string>
 
     <!-- App lock -->
     <string name="app_lock_prompt">Introduzca su PIN</string>

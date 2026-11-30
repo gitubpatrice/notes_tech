@@ -7,6 +7,7 @@ import com.filestech.notes_tech.domain.model.Note
 import com.filestech.notes_tech.domain.model.NoteSortMode
 import com.filestech.notes_tech.ui.common.ConfigurationCompat
 import com.filestech.notes_tech.ui.common.MOTIFS_DE_DATE
+import com.filestech.notes_tech.ui.common.cleDeLangue
 import java.time.Instant
 import java.time.YearMonth
 import java.time.ZoneId
@@ -70,20 +71,23 @@ internal sealed interface LigneDeLArchive {
  * lower case inside a sentence.
  */
 internal fun formateurDeMois(locale: Locale): (YearMonth) -> String {
-    val parlee = if (locale.language in MOTIFS_DE_MOIS) locale else Locale.ENGLISH
-    val formateur = DateTimeFormatter.ofPattern(MOTIFS_DE_MOIS.getValue(parlee.language), parlee)
+    val cle = cleDeLangue(locale, MOTIFS_DE_MOIS)
+    val parlee = if (cle != null) locale else Locale.ENGLISH
+    val formateur = DateTimeFormatter.ofPattern(MOTIFS_DE_MOIS.getValue(cle ?: "en"), parlee)
     return { mois ->
         formateur.format(mois).replaceFirstChar { if (it.isLowerCase()) it.titlecase(parlee) else it.toString() }
     }
 }
 
-/** One pattern per language of the app — the same five as [MOTIFS_DE_DATE], checked by a test. */
+/** One pattern per language of the app — the same languages as [MOTIFS_DE_DATE], checked by a test. */
 internal val MOTIFS_DE_MOIS = mapOf(
     "fr" to "MMMM yyyy",
     "en" to "MMMM yyyy",
     "de" to "MMMM yyyy",
     "es" to "MMMM 'de' yyyy",
     "it" to "MMMM yyyy",
+    "pt-BR" to "MMMM 'de' yyyy",
+    "nl" to "MMMM yyyy",
 )
 
 @Composable

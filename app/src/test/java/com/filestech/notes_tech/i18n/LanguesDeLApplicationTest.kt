@@ -28,9 +28,9 @@ class LanguesDeLApplicationTest {
         val filtre = requireNotNull(Regex("""localeFilters \+= listOf\(([^)]*)\)""").find(gradle)) {
             "localeFilters introuvable dans app/build.gradle.kts"
         }.groupValues[1]
-        val codes = Regex("\"(\\w+)\"").findAll(filtre).map { it.groupValues[1] }.toSet()
+        val codes = Regex("\"([\\w-]+)\"").findAll(filtre).map { it.groupValues[1] }.toSet()
 
-        assertThat(codes).isEqualTo(LocalePreference.LANGUES.toSet())
+        assertThat(codes).isEqualTo(LocalePreference.LANGUES.map(::dossierDeLangue).toSet())
     }
 
     @Test
@@ -131,14 +131,20 @@ class LanguesDeLApplicationTest {
         const val RES = "src/main/res"
         val PAGES_LEGALES = listOf("privacy.md", "terms.md")
 
-        /** CLDR's "many" (1 000 000 notes, "de" in French, "de" in Spanish, "di" in Italian). */
-        val AVEC_MANY = setOf("fr", "es", "it")
+        /**
+         * CLDR's "many" (1 000 000 notes, "de" in French, Spanish and Portuguese, "di" in Italian).
+         * Dutch has "one" and "other" only, as English.
+         */
+        val AVEC_MANY = setOf("fr", "es", "it", "pt-BR")
 
         val ARGUMENT = Regex("""%(\d+\$)?[a-zA-Z]""")
 
-        fun fichierDeChaines(langue: String) =
-            File(if (langue == "en") "$RES/values/strings.xml" else "$RES/values-$langue/strings.xml")
+        fun fichierDeChaines(langue: String) = File(
+            if (langue == "en") "$RES/values/strings.xml" else "$RES/values-${dossierDeLangue(langue)}/strings.xml",
+        )
 
-        fun dossierBrut(langue: String) = File(if (langue == "en") "$RES/raw" else "$RES/raw-$langue")
+        fun dossierBrut(langue: String) = File(
+            if (langue == "en") "$RES/raw" else "$RES/raw-${dossierDeLangue(langue)}",
+        )
     }
 }

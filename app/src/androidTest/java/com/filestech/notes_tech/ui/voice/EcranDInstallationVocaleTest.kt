@@ -158,7 +158,15 @@ class EcranDInstallationVocaleTest {
         regle.onNodeWithText(texte(R.string.voice_setup_error_checksum)).assertIsDisplayed()
         // In every language of the app, each read in its own configuration: the check used to read
         // the device's language only, and a CI emulator in English failed on the French word (3.1.1).
-        mapOf("en" to "deleted", "fr" to "supprimé", "de" to "gelöscht", "it" to "eliminato", "es" to "eliminado")
+        mapOf(
+            "en" to "deleted",
+            "fr" to "supprimé",
+            "de" to "gelöscht",
+            "it" to "eliminato",
+            "es" to "eliminado",
+            "pt-BR" to "excluído",
+            "nl" to "verwijderd",
+        )
             .forEach { (langue, mot) ->
                 val configuration = Configuration(regle.activity.resources.configuration)
                 configuration.setLocale(Locale.forLanguageTag(langue))

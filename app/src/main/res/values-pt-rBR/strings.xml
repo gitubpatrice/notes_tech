@@ -45,10 +45,12 @@
     -->
     <plurals name="common_retry_in_seconds">
         <item quantity="one">Muitas tentativas. Tente novamente em %1$d segundo.</item>
+        <item quantity="many">Muitas tentativas. Tente novamente em %1$d de segundos.</item>
         <item quantity="other">Muitas tentativas. Tente novamente em %1$d segundos.</item>
     </plurals>
     <plurals name="common_retry_in_minutes">
         <item quantity="one">Muitas tentativas. Tente novamente em %1$d minuto.</item>
+        <item quantity="many">Muitas tentativas. Tente novamente em %1$d de minutos.</item>
         <item quantity="other">Muitas tentativas. Tente novamente em %1$d minutos.</item>
     </plurals>
 
@@ -79,6 +81,7 @@
     <string name="home_unfav">Remover dos favoritos</string>
     <plurals name="home_vault_lost_banner">
         <item quantity="one">%1$d nota do cofre perdeu as alterações mais recentes (o cofre foi bloqueado durante o salvamento).</item>
+        <item quantity="many">%1$d de notas do cofre perderam as alterações mais recentes (o cofre foi bloqueado durante o salvamento).</item>
         <item quantity="other">%1$d notas do cofre perderam as alterações mais recentes (o cofre foi bloqueado durante o salvamento).</item>
     </plurals>
     <string name="home_announce_vault_unlocked">Cofre desbloqueado</string>
@@ -110,6 +113,7 @@
     <string name="folder_remove_vault_confirm">Descriptografar e remover</string>
     <plurals name="folder_remove_vault_done">
         <item quantity="one">%1$d nota descriptografada. Esta pasta não é mais um cofre.</item>
+        <item quantity="many">%1$d de notas descriptografadas. Esta pasta não é mais um cofre.</item>
         <item quantity="other">%1$d notas descriptografadas. Esta pasta não é mais um cofre.</item>
     </plurals>
     <string name="folder_delete_vault_choice_body">\"%1$s\" é um cofre. Mover suas notas para a Caixa de entrada descriptografa todas elas e as grava no banco de dados sem criptografia nem proteção por frase-senha. Esta ação é irreversível: elas terão ficado sem criptografia, mesmo que você as coloque novamente em um cofre depois.</string>
@@ -123,6 +127,7 @@
          le contournement qu'on emploie quand on n'a pas de pluriel — et Android en a un. -->
     <plurals name="folder_delete_decrypt_failed">
         <item quantity="one">Não foi possível descriptografar %1$d nota.</item>
+        <item quantity="many">Não foi possível descriptografar %1$d de notas.</item>
         <item quantity="other">Não foi possível descriptografar %1$d notas.</item>
     </plurals>
 
@@ -135,10 +140,12 @@
     <string name="folder_deleted">Pasta excluída.</string>
     <plurals name="folder_deleted_notes_moved">
         <item quantity="one">Pasta excluída; %1$d nota movida para a Caixa de entrada.</item>
+        <item quantity="many">Pasta excluída; %1$d de notas movidas para a Caixa de entrada.</item>
         <item quantity="other">Pasta excluída; %1$d notas movidas para a Caixa de entrada.</item>
     </plurals>
     <plurals name="folder_deleted_notes_removed">
         <item quantity="one">Pasta excluída junto com %1$d nota.</item>
+        <item quantity="many">Pasta excluída junto com %1$d de notas.</item>
         <item quantity="other">Pasta excluída junto com %1$d notas.</item>
     </plurals>
 
@@ -190,42 +197,52 @@
     <string name="selection_pin">Fixar</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d selecionada(s)</item>
+        <item quantity="many">%1$d selecionada(s)</item>
         <item quantity="other">%1$d selecionada(s)</item>
     </plurals>
     <plurals name="notes_archived">
         <item quantity="one">%1$d nota arquivada</item>
+        <item quantity="many">%1$d de notas arquivadas</item>
         <item quantity="other">%1$d notas arquivadas</item>
     </plurals>
     <plurals name="notes_unarchived">
         <item quantity="one">%1$d nota desarquivada</item>
+        <item quantity="many">%1$d de notas desarquivadas</item>
         <item quantity="other">%1$d notas desarquivadas</item>
     </plurals>
     <plurals name="notes_moved_to_trash">
         <item quantity="one">%1$d nota movida para a lixeira</item>
+        <item quantity="many">%1$d de notas movidas para a lixeira</item>
         <item quantity="other">%1$d notas movidas para a lixeira</item>
     </plurals>
     <plurals name="notes_restored">
         <item quantity="one">%1$d nota restaurada</item>
+        <item quantity="many">%1$d de notas restauradas</item>
         <item quantity="other">%1$d notas restauradas</item>
     </plurals>
     <plurals name="notes_moved">
         <item quantity="one">%1$d nota movida</item>
+        <item quantity="many">%1$d de notas movidas</item>
         <item quantity="other">%1$d notas movidas</item>
     </plurals>
     <plurals name="notes_delete_forever_title">
         <item quantity="one">Excluir %1$d nota permanentemente?</item>
+        <item quantity="many">Excluir %1$d de notas permanentemente?</item>
         <item quantity="other">Excluir %1$d notas permanentemente?</item>
     </plurals>
     <plurals name="notes_delete_forever_body">
         <item quantity="one">Esta nota (%1$d) será apagada permanentemente. Esta ação não pode ser desfeita.</item>
+        <item quantity="many">Estas %1$d de notas serão apagadas permanentemente. Esta ação não pode ser desfeita.</item>
         <item quantity="other">Estas %1$d notas serão apagadas permanentemente. Esta ação não pode ser desfeita.</item>
     </plurals>
     <plurals name="notes_exit_vault_title">
         <item quantity="one">Mover %1$d nota para fora do cofre?</item>
+        <item quantity="many">Mover %1$d de notas para fora do cofre?</item>
         <item quantity="other">Mover %1$d notas para fora do cofre?</item>
     </plurals>
     <plurals name="notes_exit_vault_body">
         <item quantity="one">O conteúdo será descriptografado e armazenado sem criptografia no banco de dados, sem proteção por senha. Irreversível: esta nota (%1$d) ficará fora da criptografia, mesmo que você a mova novamente para um cofre depois.</item>
+        <item quantity="many">Os conteúdos serão descriptografados e armazenados sem criptografia no banco de dados, sem proteção por senha. Irreversível: estas %1$d de notas ficarão fora da criptografia, mesmo que você as mova novamente para um cofre depois.</item>
         <item quantity="other">Os conteúdos serão descriptografados e armazenados sem criptografia no banco de dados, sem proteção por senha. Irreversível: estas %1$d notas ficarão fora da criptografia, mesmo que você as mova novamente para um cofre depois.</item>
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
@@ -343,6 +360,7 @@
     -->
     <plurals name="trash_emptied">
         <item quantity="one">%1$d nota excluída permanentemente</item>
+        <item quantity="many">%1$d de notas excluídas permanentemente</item>
         <item quantity="other">%1$d notas excluídas permanentemente</item>
     </plurals>
 
@@ -412,10 +430,10 @@
     <string name="settings_section_about">Sobre</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_language_system">Seguir o sistema</string>
-    <string name="settings_language_fr">Francês</string>
-    <string name="settings_language_en">Inglês</string>
-    <string name="settings_language_changed_fr">Idioma alterado para francês</string>
-    <string name="settings_language_changed_en">Idioma alterado para inglês</string>
+    <string name="settings_language_fr">Français</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_changed_fr">Langue changée en français</string>
+    <string name="settings_language_changed_en">Language switched to English</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_system">Seguir o sistema</string>
     <string name="settings_theme_light">Claro</string>
@@ -463,14 +481,17 @@
     <string name="lifetime_after_reading_phrase">Será apagada após a próxima leitura</string>
     <plurals name="lifetime_left_minutes">
         <item quantity="one">Será apagada em %1$d minuto</item>
+        <item quantity="many">Será apagada em %1$d de minutos</item>
         <item quantity="other">Será apagada em %1$d minutos</item>
     </plurals>
     <plurals name="lifetime_left_hours">
         <item quantity="one">Será apagada em %1$d hora</item>
+        <item quantity="many">Será apagada em %1$d de horas</item>
         <item quantity="other">Será apagada em %1$d horas</item>
     </plurals>
     <plurals name="lifetime_left_days">
         <item quantity="one">Será apagada em %1$d dia</item>
+        <item quantity="many">Será apagada em %1$d de dias</item>
         <item quantity="other">Será apagada em %1$d dias</item>
     </plurals>
     <string name="note_share_sealed">Compartilhar nota lacrada</string>
@@ -500,6 +521,7 @@
     <string name="settings_vault_auto_lock">Bloqueio automático do cofre</string>
     <plurals name="settings_vault_auto_lock_minutes">
         <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d de minutos</item>
         <item quantity="other">%1$d minutos</item>
     </plurals>
     <string name="settings_vault_auto_lock_never">Nunca</string>
@@ -515,18 +537,22 @@
     <string name="settings_import_error">Falha na importação; nada foi importado: %1$s</string>
     <plurals name="settings_import_done">
         <item quantity="one">%1$d nota importada.</item>
+        <item quantity="many">%1$d de notas importadas.</item>
         <item quantity="other">%1$d notas importadas.</item>
     </plurals>
     <plurals name="settings_import_ignored">
         <item quantity="one">%1$d arquivo não foi importado: não é uma nota, não é texto ou é muito grande.</item>
+        <item quantity="many">%1$d de arquivos não foram importados: não são notas, não são texto ou são muito grandes.</item>
         <item quantity="other">%1$d arquivos não foram importados: não são notas, não são texto ou são muito grandes.</item>
     </plurals>
     <plurals name="settings_import_folders_created">
         <item quantity="one">%1$d pasta criada.</item>
+        <item quantity="many">%1$d de pastas criadas.</item>
         <item quantity="other">%1$d pastas criadas.</item>
     </plurals>
     <plurals name="settings_import_to_inbox">
         <item quantity="one">%1$d nota foi enviada para a Caixa de entrada: sua pasta tem o nome de um cofre.</item>
+        <item quantity="many">%1$d de notas foram enviadas para a Caixa de entrada: suas pastas têm o nome de um cofre.</item>
         <item quantity="other">%1$d notas foram enviadas para a Caixa de entrada: suas pastas têm o nome de um cofre.</item>
     </plurals>
     <string name="settings_section_backup">Backup criptografado</string>
@@ -565,38 +591,47 @@
     <string name="backup_error_changed">O arquivo foi alterado desde a verificação: nada foi restaurado. Selecione-o novamente.</string>
     <plurals name="backup_create_notes">
         <item quantity="one">Este backup conterá %1$d nota, incluindo a lixeira.</item>
+        <item quantity="many">Este backup conterá %1$d de notas, incluindo a lixeira.</item>
         <item quantity="other">Este backup conterá %1$d notas, incluindo a lixeira.</item>
     </plurals>
     <plurals name="backup_created">
         <item quantity="one">Backup salvo: %1$d nota.</item>
+        <item quantity="many">Backup salvo: %1$d de notas.</item>
         <item quantity="other">Backup salvo: %1$d notas.</item>
     </plurals>
     <plurals name="backup_restore_add_notes">
         <item quantity="one">%1$d nota será adicionada.</item>
+        <item quantity="many">%1$d de notas serão adicionadas.</item>
         <item quantity="other">%1$d notas serão adicionadas.</item>
     </plurals>
     <plurals name="backup_restore_add_folders">
         <item quantity="one">%1$d pasta será criada.</item>
+        <item quantity="many">%1$d de pastas serão criadas.</item>
         <item quantity="other">%1$d pastas serão criadas.</item>
     </plurals>
     <plurals name="backup_restore_trash">
         <item quantity="one">Dessas, %1$d está na lixeira, assim como no backup.</item>
+        <item quantity="many">Dessas, %1$d estão na lixeira, assim como no backup.</item>
         <item quantity="other">Dessas, %1$d estão na lixeira, assim como no backup.</item>
     </plurals>
     <plurals name="backup_restore_beside">
         <item quantity="one">%1$d nota difere da versão neste telefone: será adicionada como cópia, ao lado dela.</item>
+        <item quantity="many">%1$d de notas diferem das versões neste telefone: serão adicionadas como cópias, ao lado delas.</item>
         <item quantity="other">%1$d notas diferem das versões neste telefone: serão adicionadas como cópias, ao lado delas.</item>
     </plurals>
     <plurals name="backup_restore_already">
         <item quantity="one">%1$d nota já está neste telefone e será mantida como está.</item>
+        <item quantity="many">%1$d de notas já estão neste telefone e serão mantidas como estão.</item>
         <item quantity="other">%1$d notas já estão neste telefone e serão mantidas como estão.</item>
     </plurals>
     <plurals name="backup_restore_ignored">
         <item quantity="one">%1$d nota foi ignorada: está danificada ou é incompatível com os cofres deste telefone.</item>
+        <item quantity="many">%1$d de notas foram ignoradas: estão danificadas ou são incompatíveis com os cofres deste telefone.</item>
         <item quantity="other">%1$d notas foram ignoradas: estão danificadas ou são incompatíveis com os cofres deste telefone.</item>
     </plurals>
     <plurals name="backup_restored">
         <item quantity="one">Restaurado: %1$d nota adicionada.</item>
+        <item quantity="many">Restaurado: %1$d de notas adicionadas.</item>
         <item quantity="other">Restaurado: %1$d notas adicionadas.</item>
     </plurals>
     <string name="backup_code_show">Mostrar o código</string>
@@ -605,18 +640,22 @@
     <string name="backup_secret_hide">Ocultar código ou frase-senha</string>
     <plurals name="backup_create_closed_pin">
         <item quantity="one">Cofre com PIN fechado, excluído junto com suas notas: %1$s. Abra-o primeiro para incluí-lo.</item>
+        <item quantity="many">Cofres com PIN fechados, excluídos junto com suas notas: %1$s. Abra-os primeiro para incluí-los.</item>
         <item quantity="other">Cofres com PIN fechados, excluídos junto com suas notas: %1$s. Abra-os primeiro para incluí-los.</item>
     </plurals>
     <plurals name="backup_create_open_pin">
         <item quantity="one">Cofre com PIN aberto, salvo com sua chave: %1$s. No arquivo, ele é protegido pelo segredo do backup, não pelo PIN.</item>
+        <item quantity="many">Cofres com PIN abertos, salvos com suas chaves: %1$s. No arquivo, eles são protegidos pelo segredo do backup, não pelo PIN.</item>
         <item quantity="other">Cofres com PIN abertos, salvos com suas chaves: %1$s. No arquivo, eles são protegidos pelo segredo do backup, não pelo PIN.</item>
     </plurals>
     <plurals name="backup_created_left_out">
         <item quantity="one">%1$d nota excluída: não foi possível transferir seu cofre (um cofre com PIN só pode ser transferido aberto).</item>
+        <item quantity="many">%1$d de notas excluídas: não foi possível transferir seus cofres (um cofre com PIN só pode ser transferido aberto).</item>
         <item quantity="other">%1$d notas excluídas: não foi possível transferir seus cofres (um cofre com PIN só pode ser transferido aberto).</item>
     </plurals>
     <plurals name="backup_restored_folders">
         <item quantity="one">%1$d pasta criada.</item>
+        <item quantity="many">%1$d de pastas criadas.</item>
         <item quantity="other">%1$d pastas criadas.</item>
     </plurals>
     <string name="settings_export_done">Exportação concluída: %1$d notas</string>
@@ -629,12 +668,16 @@
     <!-- Port additions (2026-09-25): German, Spanish and Italian. Each language is named in itself,
          as Français and English are, and each announcement is spoken in the language chosen: it is
          said as the screen switches to it. The same six values in every language. -->
-    <string name="settings_language_de">Alemão</string>
-    <string name="settings_language_es">Espanhol</string>
+    <string name="settings_language_de">Deutsch</string>
+    <string name="settings_language_es">Español</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_changed_de">Idioma alterado para alemão</string>
-    <string name="settings_language_changed_es">Idioma alterado para espanhol</string>
-    <string name="settings_language_changed_it">Idioma alterado para italiano</string>
+    <string name="settings_language_changed_de">Sprache auf Deutsch umgestellt</string>
+    <string name="settings_language_changed_es">Idioma cambiado a español</string>
+    <string name="settings_language_changed_it">Lingua cambiata in italiano</string>
+    <string name="settings_language_pt_br">Português (Brasil)</string>
+    <string name="settings_language_nl">Nederlands</string>
+    <string name="settings_language_changed_pt_br">Idioma alterado para português do Brasil</string>
+    <string name="settings_language_changed_nl">Taal gewijzigd naar Nederlands</string>
 
     <!-- ── Verrouillage de l'application ───────────────────────────────── -->
     <!--
@@ -673,10 +716,12 @@
     <string name="app_lock_delay_immediately">Imediatamente</string>
     <plurals name="app_lock_delay_seconds">
         <item quantity="one">Após %1$d segundo</item>
+        <item quantity="many">Após %1$d de segundos</item>
         <item quantity="other">Após %1$d segundos</item>
     </plurals>
     <plurals name="app_lock_delay_minutes">
         <item quantity="one">Após %1$d minuto</item>
+        <item quantity="many">Após %1$d de minutos</item>
         <item quantity="other">Após %1$d minutos</item>
     </plurals>
     <!-- Below Android 13, FLAG_SECURE is the only way to keep the notes out of the recent apps
@@ -973,10 +1018,12 @@
     <string name="share_result_failed">Não foi possível salvar o conteúdo compartilhado. Nada foi adicionado.</string>
     <plurals name="share_result_added">
         <item quantity="one">%1$d nota adicionada à Caixa de entrada.</item>
+        <item quantity="many">%1$d de notas adicionadas à Caixa de entrada.</item>
         <item quantity="other">%1$d notas adicionadas à Caixa de entrada.</item>
     </plurals>
     <plurals name="share_result_ignored">
         <item quantity="one">%1$d item compartilhado não pôde ser adicionado: não é texto ou é muito grande.</item>
+        <item quantity="many">%1$d de itens compartilhados não puderam ser adicionados: não são texto, são muito grandes ou são muitos de uma só vez.</item>
         <item quantity="other">%1$d itens compartilhados não puderam ser adicionados: não são texto, são muito grandes ou são muitos de uma só vez.</item>
     </plurals>
     <string name="share_confirm_title">Adicionar ao Notes Tech?</string>
@@ -984,6 +1031,7 @@
     <string name="share_confirm_add">Adicionar</string>
     <plurals name="share_confirm_many">
         <item quantity="one">%1$d nota será adicionada à Caixa de entrada.</item>
+        <item quantity="many">%1$d de notas serão adicionadas à Caixa de entrada.</item>
         <item quantity="other">%1$d notas serão adicionadas à Caixa de entrada.</item>
     </plurals>
 </resources>

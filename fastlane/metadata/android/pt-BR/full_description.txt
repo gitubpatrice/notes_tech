@@ -33,10 +33,10 @@ Notes Tech: aplicativo de anotações em Markdown 100% local, com dados criptogr
 • Importação de arquivos Markdown, texto e ZIP; também é possível compartilhar textos ou arquivos de outros aplicativos com o Notes Tech
 • Backup criptografado de notas e cofres, com restauração sem sobrescrever dados existentes
 
-<b>Cinco idiomas</b>
-• Inglês, francês, alemão, italiano e espanhol — selecionáveis nas configurações
+<b>Sete idiomas</b>
+• Inglês, francês, alemão, italiano, espanhol, português do Brasil e holandês — selecionáveis nas configurações
 • Tema claro, escuro ou conforme as configurações do sistema
-• Política de privacidade e termos disponíveis nos cinco idiomas
+• Política de privacidade e termos disponíveis nos sete idiomas
 
 <b>Permissões</b>
 • Microfone: utilizado exclusivamente para o ditado; a permissão é solicitada quando você ativa esse recurso

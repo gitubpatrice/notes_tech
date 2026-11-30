@@ -16,7 +16,9 @@ enum class ThemePreference { SYSTEM, LIGHT, DARK }
  *
  * [code] is both what is persisted — in the preferences file shared with notes_tech 2.0.9, which
  * knows "fr", "en" and "system" — and the language tag the resources are chosen by. German, Spanish
- * and Italian are the port's (2026-09-25): 2.0.9 reads their codes as "follow the system".
+ * and Italian are the port's (2026-09-25): 2.0.9 reads their codes as "follow the system". Brazilian
+ * Portuguese and Dutch came with 3.6.0, as in Agenda Tech: "pt-BR" is a BCP 47 tag, whose resource
+ * folders Android names `values-pt-rBR` and `raw-pt-rBR`.
  */
 enum class LocalePreference(val code: String?) {
     SYSTEM(null),
@@ -25,6 +27,8 @@ enum class LocalePreference(val code: String?) {
     GERMAN("de"),
     SPANISH("es"),
     ITALIAN("it"),
+    PORTUGUESE_BRAZIL("pt-BR"),
+    DUTCH("nl"),
     ;
 
     companion object {

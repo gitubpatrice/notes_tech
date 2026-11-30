@@ -1,0 +1,50 @@
+Notes Tech: Markdown-notities maken, 100% lokaal en versleuteld opgeslagen. Geschreven in Kotlin.
+
+<b>Radicale privacy</b>
+• Geen INTERNET-toestemming — te controleren met <code>aapt dump permissions app.apk</code>
+• Geen account, geen telemetrie, geen tracker, geen advertenties
+• SQLCipher AES-256-database, sleutel verzegeld door de Android Keystore
+• Paniekmodus in meerdere stappen: wist sleutels, database en dicteermodel in enkele seconden
+• Optionele appvergrendeling: een pincode, plus sterke biometrie als je wilt
+
+<b>Kluizen per map</b>
+• Wachtwoordzin met Argon2id (m=64MB, t=3) of pincode gebonden aan de Keystore (Android 9+)
+• AES-256-GCM per notitie, gebonden aan die notitie (tegen verwisselen)
+• Automatisch wissen na 5 verkeerde pincodes
+• Instelbare automatische vergrendeling (van 5 min tot nooit)
+
+<b>Dicteren op het apparaat</b>
+• whisper.cpp ingebouwd in de app; Whisper-model handmatig geïmporteerd
+• SHA-256 gecontroleerd bij het importeren en voor het laden
+• Opnamen gewist na de transcriptie
+
+<b>Bewerken</b>
+• Notities openen om te lezen (Markdown: koppen, lijsten, links, checklists die je tijdens het lezen afvinkt); “Bewerken” om te schrijven, automatisch opslaan
+• Lang drukken om notities te selecteren, en ze daarna in één keer archiveren, verplaatsen, naar de prullenbak sturen met Ongedaan maken, vastzetten, een kleur geven of verwijderen
+• Een Archief, met een eigen zoekfunctie, voor de notities die je buiten je lijsten houdt
+• Notities die zichzelf wissen: na 1 uur, 24 uur, 7 of 30 dagen, of na het lezen
+• Een notitie verzegeld delen: een versleuteld bestand dat alleen met de bijbehorende code opengaat, te versturen via elke app
+• Snel deponeren: een notitie schrijven zonder de app te ontgrendelen, vanaf een tegel in de snelle instellingen of de snelkoppelingen van het pictogram
+• Het toetsenbord wordt gevraagd niet te leren van wat je typt
+• Een pastelkleur per notitie in de lijsten (bij een kluisnotitie alleen zolang de kluis open is)
+• Backlinks <code>[[Titel]]</code> met automatisch aanvullen + paneel “Notities die hiernaar linken”
+• Direct zoeken met FTS5, zoeken in een notitie met gemarkeerde overeenkomsten, instelbare sortering
+• Markdown-export, één notitie of een ZIP (YAML-frontmatter, compatibel met Obsidian/Logseq)
+• Import van Markdown-, tekst- en ZIP-bestanden; tekst of bestanden delen vanuit andere apps
+• Versleutelde back-up van je notities en kluizen, teruggezet zonder iets te overschrijven
+
+<b>Zeven talen</b>
+• Engels, Frans, Duits, Italiaans, Spaans, Braziliaans Portugees, Nederlands — te kiezen in Instellingen
+• Licht / donker / systeemthema
+• Privacybeleid en voorwaarden in de zeven talen
+
+<b>Toestemmingen</b>
+• Microfoon: alleen voor dicteren, gevraagd wanneer je het inschakelt
+• Biometrie: alleen voor de appvergrendeling, geeft geen toegang tot gegevens
+
+<b>Open source Apache 2.0</b>
+Volledige en controleerbare broncode op GitHub: gitubpatrice/notes_tech
+
+Voor denkers, therapeuten, studenten, onderzoekers, schrijvers en journalisten die gevoelige of uitgebreide notities willen maken zonder dat die ooit hun telefoon verlaten.
+
+Deze vertaling is gemaakt met hulp van automatische vertaling en is nog niet nagelezen door een moedertaalspreker. Verbeteringen zijn welkom: https://github.com/gitubpatrice/notes_tech/issues

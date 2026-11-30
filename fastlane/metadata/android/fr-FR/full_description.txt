@@ -33,10 +33,10 @@ Notes Tech : prise de notes Markdown 100 % locale, chiffrée au repos. Écrite e
 • Import de fichiers Markdown, texte et ZIP ; partage de textes ou de fichiers depuis d'autres applis
 • Sauvegarde chiffrée de vos notes et coffres, restaurée sans rien écraser
 
-<b>Cinq langues</b>
-• Anglais, français, allemand, italien, espagnol — au choix dans les Réglages
+<b>Sept langues</b>
+• Anglais, français, allemand, italien, espagnol, portugais du Brésil, néerlandais — au choix dans les Réglages
 • Thème clair / sombre / système
-• Politique de confidentialité et conditions dans les cinq langues
+• Politique de confidentialité et conditions dans les sept langues
 
 <b>Permissions</b>
 • Micro : pour la dictée seulement, demandé quand vous l'activez

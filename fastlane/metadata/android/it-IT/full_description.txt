@@ -33,10 +33,10 @@ Notes Tech: note Markdown 100% locali, cifrate a riposo. Scritta in Kotlin.
 • Importazione di file Markdown, di testo e ZIP; condivisione di testi o file da altre app
 • Backup cifrato di note e casseforti, ripristinato senza sovrascrivere nulla
 
-<b>Cinque lingue</b>
-• Inglese, francese, tedesco, italiano, spagnolo — a scelta nelle Impostazioni
+<b>Sette lingue</b>
+• Inglese, francese, tedesco, italiano, spagnolo, portoghese brasiliano, olandese — a scelta nelle Impostazioni
 • Tema chiaro / scuro / di sistema
-• Informativa sulla privacy e condizioni nelle cinque lingue
+• Informativa sulla privacy e condizioni nelle sette lingue
 
 <b>Permessi</b>
 • Microfono: solo per la dettatura, richiesto quando la attiva
