@@ -1,0 +1,1 @@
+Neu: brasilianisches Portugiesisch, übersetzt von TraduxBR, und Niederländisch, maschinell unterstützt übersetzt und noch nicht von Muttersprachlern geprüft (Korrekturen auf GitHub willkommen). Wählbar in den Einstellungen, mit Datenschutzerklärung, Nutzungsbedingungen und Store-Eintrag. Im Hintergrund: Android Gradle Plugin 9.5.2, Gradle 9.9.2, KSP 2.3.14.

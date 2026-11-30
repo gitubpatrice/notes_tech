@@ -1,0 +1,1 @@
+Nouveau : le portugais du Brésil, traduit par TraduxBR, et le néerlandais, traduit avec une aide automatique et pas encore relu par un locuteur natif (corrections bienvenues sur GitHub). Au choix dans les Réglages, avec la politique de confidentialité, les conditions et la fiche. En coulisse : Android Gradle Plugin 9.5.2, Gradle 9.9.2, KSP 2.3.14.
