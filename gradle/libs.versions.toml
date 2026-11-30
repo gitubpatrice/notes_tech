@@ -55,7 +55,7 @@ jetbrains-markdown = "0.7.18"
 desugar = "2.1.5"
 
 # Tests
-junit5 = "5.14.4"
+junit5 = "5.14.5"
 mockk = "1.14.12"
 turbine = "1.2.1"
 truth = "1.4.5"
