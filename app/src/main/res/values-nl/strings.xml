@@ -1,0 +1,852 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dutch strings. Added by the Kotlin port for 3.6.0; notes_tech 2.0.9 ships English and French only,
+  so these are written here, not generated from its ARB files.
+
+  Same names, same order, same arguments as `values/strings.xml`: LanguesDeLApplicationTest fails on a
+  missing or extra name, a different argument, or a missing plural form. Informal address (je/jij), as
+  in Agenda Tech, whose Dutch vocabulary is shared (Instellingen, Over, pincode, biometrie, back-up,
+  Recente apps). Notes vocabulary: kluis, wachtwoordzin, pincodekluis, paniekmodus, snel deponeren,
+  verzegelde notitie, levensduur, Archief, Inbox, Checklist, dicteren.
+  Machine-assisted translation, not yet reviewed by a native speaker.
+-->
+<resources>
+
+    <!-- Common -->
+    <string name="common_cancel">Annuleren</string>
+    <string name="common_ok">OK</string>
+    <string name="common_no_picker">Geen app op dit apparaat kan een bestand kiezen.</string>
+    <string name="common_close">Sluiten</string>
+    <string name="common_delete">Verwijderen</string>
+    <string name="common_remove">Verwijderen</string>
+    <string name="common_rename">Naam wijzigen</string>
+    <string name="common_share">Delen</string>
+    <string name="common_error">Fout</string>
+    <string name="common_loading">Laden…</string>
+    <string name="common_validate">Bevestigen</string>
+    <string name="common_restore">Herstellen</string>
+    <string name="common_back">Terug</string>
+    <string name="common_more_options">Meer opties</string>
+    <plurals name="common_retry_in_seconds">
+        <item quantity="one">Te veel pogingen. Probeer het over %1$d seconde opnieuw.</item>
+        <item quantity="other">Te veel pogingen. Probeer het over %1$d seconden opnieuw.</item>
+    </plurals>
+    <plurals name="common_retry_in_minutes">
+        <item quantity="one">Te veel pogingen. Probeer het over %1$d minuut opnieuw.</item>
+        <item quantity="other">Te veel pogingen. Probeer het over %1$d minuten opnieuw.</item>
+    </plurals>
+
+    <!-- Splash screen -->
+    <string name="splash_tagline">Maximale bescherming\nvoor je notities.</string>
+    <string name="splash_skip_hint">Tik op het scherm om door te gaan</string>
+    <string name="splash_logo_content_description">Logo van Notes Tech</string>
+    <string name="splash_semantics_label">Opstartscherm van Notes Tech</string>
+
+    <!-- Home -->
+    <string name="home_all_notes">Alle notities</string>
+    <string name="home_folders">Mappen</string>
+    <string name="home_new_note">Nieuwe notitie</string>
+    <string name="home_search_hint">Een notitie zoeken</string>
+    <string name="home_search_archive_hint">Zoeken in het archief</string>
+    <string name="home_no_notes">Nog geen notities</string>
+    <string name="home_no_notes_in">Geen notities in deze map</string>
+    <string name="home_start_writing">Tik op de knop + om je eerste notitie te maken.</string>
+    <string name="home_sort_mode">Sorteren</string>
+    <string name="home_sort_recent_first">Gewijzigd — nieuwste eerst</string>
+    <string name="home_sort_old_first">Gewijzigd — oudste eerst</string>
+    <string name="home_sort_created_recent_first">Gemaakt — nieuwste eerst</string>
+    <string name="home_sort_created_old_first">Gemaakt — oudste eerst</string>
+    <string name="home_sort_alpha_asc">A → Z</string>
+    <string name="home_sort_alpha_desc">Z → A</string>
+    <string name="home_folder_inbox">Inbox</string>
+    <string name="home_unpin">Losmaken</string>
+    <string name="home_unfav">Verwijderen uit favorieten</string>
+    <plurals name="home_vault_lost_banner">
+        <item quantity="one">%1$d kluisnotitie heeft de laatste wijzigingen verloren (kluis vergrendeld tijdens het opslaan).</item>
+        <item quantity="other">%1$d kluisnotities hebben hun laatste wijzigingen verloren (kluis vergrendeld tijdens het opslaan).</item>
+    </plurals>
+    <string name="home_announce_vault_unlocked">Kluis ontgrendeld</string>
+    <string name="home_vault_create_error">Kluis maken mislukt: %1$s</string>
+    <string name="home_note_created_in_inbox">Notitie gemaakt in de Inbox</string>
+    <string name="home_load_error">Er is een fout opgetreden bij het laden.</string>
+
+    <!-- Folders drawer -->
+    <string name="drawer_trash">Prullenbak</string>
+    <string name="drawer_remove_vault_protection">Bescherming verwijderen</string>
+    <string name="drawer_remove_vault_protection_subtitle">Map behouden, notities ontsleutelen</string>
+    <string name="drawer_header_folders">MAPPEN</string>
+    <string name="drawer_new_folder">Nieuwe map</string>
+    <string name="drawer_folder_options">Mapopties</string>
+    <string name="drawer_convert_to_vault">Kluis inschakelen</string>
+    <string name="drawer_convert_to_vault_subtitle">Deze map vergrendelen met een wachtwoordzin of pincode</string>
+    <string name="drawer_lock_now">Nu vergrendelen</string>
+    <string name="drawer_lock_now_subtitle">Vergrendelt de ontsleutelde kluis opnieuw</string>
+
+    <!-- Folders: creation, renaming, deletion, protection -->
+    <string name="folder_create_title">Nieuwe map</string>
+    <string name="folder_create_field">Mapnaam</string>
+    <string name="folder_rename_title">Naam van map wijzigen</string>
+    <string name="folder_rename_field">Nieuwe naam</string>
+    <string name="folder_delete_title">Map verwijderen?</string>
+    <string name="folder_delete_choice_body">Wat moet er gebeuren met de notities uit “%1$s”?</string>
+    <string name="folder_remove_vault_title">Kluisbescherming verwijderen?</string>
+    <string name="folder_remove_vault_body">De notities in “%1$s” worden ontsleuteld en onversleuteld in de database geschreven. De map en de inhoud ervan blijven bewaard, maar worden niet meer door een wachtwoordzin beschermd. Dit kan niet ongedaan worden gemaakt: de notities hebben dan onversleuteld bestaan, ook als je de map daarna opnieuw beschermt.</string>
+    <string name="folder_remove_vault_confirm">Ontsleutelen en verwijderen</string>
+    <plurals name="folder_remove_vault_done">
+        <item quantity="one">%1$d notitie ontsleuteld. Deze map is geen kluis meer.</item>
+        <item quantity="other">%1$d notities ontsleuteld. Deze map is geen kluis meer.</item>
+    </plurals>
+    <string name="folder_delete_vault_choice_body">“%1$s” is een kluis. Als je de notities ervan naar de Inbox verplaatst, wordt ELKE notitie ONTSLEUTELD en onversleuteld in de database geschreven, zonder bescherming door een wachtwoordzin. Dit kan niet ongedaan worden gemaakt: ze hebben dan onversleuteld bestaan, ook als je ze daarna terugzet in een kluis.</string>
+    <string name="folder_delete_permanent">Definitief verwijderen</string>
+    <string name="folder_delete_move_to_inbox">Naar de Inbox verplaatsen</string>
+    <string name="folder_delete_move_to_inbox_vault">Ontsleutelen en verplaatsen</string>
+    <string name="folder_delete_cancelled_error">Verwijderen geannuleerd: %1$s</string>
+    <string name="folder_convert_progress_title">Kluis wordt omgezet…</string>
+    <string name="folder_convert_progress_body">Vergrendelde notities worden opnieuw versleuteld.</string>
+    <plurals name="folder_delete_decrypt_failed">
+        <item quantity="one">Kan %1$d notitie niet ontsleutelen.</item>
+        <item quantity="other">Kan %1$d notities niet ontsleutelen.</item>
+    </plurals>
+    <string name="folder_deleted">Map verwijderd.</string>
+    <plurals name="folder_deleted_notes_moved">
+        <item quantity="one">Map verwijderd, %1$d notitie naar de Inbox verplaatst.</item>
+        <item quantity="other">Map verwijderd, %1$d notities naar de Inbox verplaatst.</item>
+    </plurals>
+    <plurals name="folder_deleted_notes_removed">
+        <item quantity="one">Map verwijderd, samen met %1$d notitie.</item>
+        <item quantity="other">Map verwijderd, samen met %1$d notities.</item>
+    </plurals>
+
+    <!-- Note editor -->
+    <string name="note_untitled">Zonder titel</string>
+    <string name="note_editor_title">Titel</string>
+    <string name="note_editor_content">Typ je notitie (Markdown wordt ondersteund)</string>
+    <string name="note_editor_saved">Opgeslagen</string>
+    <string name="note_editor_saving">Opslaan…</string>
+    <string name="note_editor_tooltip_pin">Notitie vastzetten</string>
+    <string name="note_editor_tooltip_fav">Als favoriet markeren</string>
+    <string name="note_editor_tooltip_insert_link">Interne link invoegen [[Titel]]</string>
+    <string name="note_editor_tooltip_more">Meer acties</string>
+    <string name="note_editor_tooltip_dictate">Dicteren</string>
+    <string name="note_editor_tooltip_done">Klaar</string>
+    <string name="note_editor_menu_export">Exporteren naar Markdown</string>
+    <string name="note_editor_menu_trash">Naar prullenbak verplaatsen</string>
+    <string name="note_editor_backlinks">Notities die hiernaar linken</string>
+    <string name="note_editor_backlink_dangling">Link naar niet-bestaande notitie: %1$s</string>
+    <string name="note_editor_announce_saved_success">Notitie opgeslagen</string>
+    <string name="note_editor_outgoing_links">Links (%1$d)</string>
+    <string name="note_card_locked">🔒 Vergrendelde notitie</string>
+    <string name="note_editor_error_not_found">Notitie niet gevonden</string>
+    <string name="note_editor_error_vault_folder_missing">Kluismap niet gevonden</string>
+    <string name="note_editor_error_vault_wiped">Kluis automatisch gewist na te veel mislukte pogingen. De notities in deze map zijn definitief verloren.</string>
+    <string name="note_editor_error_vault_relocked">Kluis opnieuw vergrendeld. Open de notitie opnieuw om het nog eens te proberen.</string>
+    <string name="note_editor_error_load_generic">Er is een fout opgetreden bij het laden.</string>
+    <string name="note_editor_error_vault_relocked_during_edit">Kluis opnieuw vergrendeld tijdens het bewerken. Open de notitie opnieuw om verder te gaan.</string>
+    <string name="note_editor_error_save_failed">Opslaan mislukt</string>
+    <string name="note_editor_copied_to_clipboard">Gekopieerd naar klembord</string>
+    <string name="note_editor_export_failed">Exporteren mislukt: %1$s</string>
+    <string name="note_editor_moved">Notitie verplaatst</string>
+    <!-- Long press on a note in a list (3.1.0) -->
+    <string name="note_moved_to_trash">Notitie naar prullenbak verplaatst</string>
+    <string name="common_undo">Ongedaan maken</string>
+    <!-- 3.3.0: the archive, and the selection of the lists. -->
+    <string name="drawer_archive">Archief</string>
+    <string name="archive_title">Archief</string>
+    <string name="archive_empty_title">Geen gearchiveerde notities</string>
+    <string name="archive_empty_subtitle">Gearchiveerde notities blijven hier, buiten je lijsten. Om een notitie te archiveren, houd je deze ingedrukt en tik je daarna op Archiveren.</string>
+    <string name="note_archive">Archiveren</string>
+    <string name="note_unarchive">Uit archief halen</string>
+    <string name="note_editor_archived">Notitie gearchiveerd</string>
+    <string name="note_editor_unarchived">Notitie uit archief gehaald</string>
+    <string name="note_select">Selecteren</string>
+    <string name="note_deselect">Deselecteren</string>
+    <string name="selection_close">Selectie annuleren</string>
+    <string name="selection_select_all">Alles selecteren</string>
+    <string name="selection_pin">Vastzetten</string>
+    <plurals name="selection_count">
+        <item quantity="one">%1$d geselecteerd</item>
+        <item quantity="other">%1$d geselecteerd</item>
+    </plurals>
+    <plurals name="notes_archived">
+        <item quantity="one">%1$d notitie gearchiveerd</item>
+        <item quantity="other">%1$d notities gearchiveerd</item>
+    </plurals>
+    <plurals name="notes_unarchived">
+        <item quantity="one">%1$d notitie uit archief gehaald</item>
+        <item quantity="other">%1$d notities uit archief gehaald</item>
+    </plurals>
+    <plurals name="notes_moved_to_trash">
+        <item quantity="one">%1$d notitie naar prullenbak verplaatst</item>
+        <item quantity="other">%1$d notities naar prullenbak verplaatst</item>
+    </plurals>
+    <plurals name="notes_restored">
+        <item quantity="one">%1$d notitie hersteld</item>
+        <item quantity="other">%1$d notities hersteld</item>
+    </plurals>
+    <plurals name="notes_moved">
+        <item quantity="one">%1$d notitie verplaatst</item>
+        <item quantity="other">%1$d notities verplaatst</item>
+    </plurals>
+    <plurals name="notes_delete_forever_title">
+        <item quantity="one">%1$d notitie definitief verwijderen?</item>
+        <item quantity="other">%1$d notities definitief verwijderen?</item>
+    </plurals>
+    <plurals name="notes_delete_forever_body">
+        <item quantity="one">Deze %1$d notitie wordt definitief gewist. Dit kan niet ongedaan worden gemaakt.</item>
+        <item quantity="other">Deze %1$d notities worden definitief gewist. Dit kan niet ongedaan worden gemaakt.</item>
+    </plurals>
+    <plurals name="notes_exit_vault_title">
+        <item quantity="one">%1$d notitie uit de kluis halen?</item>
+        <item quantity="other">%1$d notities uit hun kluis halen?</item>
+    </plurals>
+    <plurals name="notes_exit_vault_body">
+        <item quantity="one">De inhoud wordt ontsleuteld en onversleuteld in de database opgeslagen, zonder wachtwoordbescherming. Onomkeerbaar — deze %1$d notitie is dan buiten de versleuteling geweest, ook als je deze later terugzet in een kluis.</item>
+        <item quantity="other">Hun inhoud wordt ontsleuteld en onversleuteld in de database opgeslagen, zonder wachtwoordbescherming. Onomkeerbaar — deze %1$d notities zijn dan buiten de versleuteling geweest, ook als je ze later terugzet in een kluis.</item>
+    </plurals>
+    <!-- A note's colour in the lists (3.1.0) -->
+    <string name="note_editor_menu_color">Kleur</string>
+    <string name="note_color_title">Kleur van de notitie</string>
+    <string name="note_color_vault_hint">Alleen zichtbaar in de lijst zolang de kluis open is.</string>
+    <string name="note_color_none">Geen kleur</string>
+    <string name="note_color_yellow">Geel</string>
+    <string name="note_color_orange">Oranje</string>
+    <string name="note_color_green">Groen</string>
+    <string name="note_color_teal">Blauwgroen</string>
+    <string name="note_color_blue">Blauw</string>
+    <string name="note_color_purple">Paars</string>
+    <string name="note_color_pink">Roze</string>
+    <string name="note_color_gray">Grijs</string>
+    <string name="note_editor_move_failed">Verplaatsen mislukt: %1$s</string>
+    <string name="note_editor_exit_vault_title">Notitie uit de kluis halen?</string>
+    <string name="note_editor_exit_vault_body">De inhoud wordt ontsleuteld en onversleuteld in de database opgeslagen, zonder wachtwoordbescherming. Onomkeerbaar — deze notitie is dan buiten de versleuteling geweest, ook als je deze later terugzet in een kluis.</string>
+    <string name="note_editor_exit_vault_confirm">Kluis verlaten</string>
+    <string name="note_editor_menu_copy_markdown">Markdown kopiëren</string>
+    <string name="note_editor_content_hint">Schrijf in Markdown… ([[Titel]] om te linken)</string>
+    <string name="note_editor_mode_edit">Bewerken</string>
+    <string name="note_editor_preview_empty">Nog niets om weer te geven.</string>
+    <string name="note_editor_copy_empty">Niets te kopiëren: deze notitie is leeg</string>
+    <string name="note_editor_copy_failed">Kopiëren niet gelukt: het klembord weigerde deze tekst, waarschijnlijk is die te lang.</string>
+    <string name="move_to_folder_vault">Kluismap: de notitie wordt versleuteld</string>
+    <string name="note_editor_menu_move">Naar een andere map verplaatsen</string>
+    <string name="move_to_folder_title">Naar een andere map verplaatsen</string>
+    <!-- Port addition (2026-09-24): the note info panel. -->
+    <string name="note_editor_menu_info">Info</string>
+    <string name="note_editor_menu_find">Zoeken in notitie</string>
+    <!-- D-048 (3.5.0): puts a task box on the lines of the cursor or the selection, or takes it off. -->
+    <string name="note_editor_menu_checklist">Checklist</string>
+    <string name="note_find_previous">Vorige overeenkomst</string>
+    <string name="note_find_next">Volgende overeenkomst</string>
+    <string name="note_find_close">Zoeken sluiten</string>
+    <string name="note_find_count_description">Overeenkomst %1$d van %2$d</string>
+    <string name="note_find_count_more_description">Overeenkomst %1$d van meer dan %2$d</string>
+    <string name="note_find_none">Geen overeenkomsten</string>
+    <string name="note_find_count">%1$d / %2$d</string>
+    <string name="note_find_count_more">%1$d / %2$d+</string>
+    <string name="note_info_title">Notitie-info</string>
+    <string name="note_info_folder">Map</string>
+    <string name="note_info_created">Gemaakt</string>
+    <string name="note_info_modified">Laatst gewijzigd</string>
+    <string name="note_info_words">Woorden</string>
+    <string name="note_info_characters">Tekens</string>
+    <string name="note_info_characters_hint">Inclusief spaties, zonder regeleinden</string>
+    <!-- Port additions (2026-09-25): the Markdown preview (D-024). -->
+    <string name="note_preview_task_done">Gedaan</string>
+    <string name="note_preview_task_open">Te doen</string>
+    <string name="note_preview_link_no_app">Geen app op dit apparaat kan deze link openen.</string>
+    <!-- Above a note the preview does not parse: too long, or shaped so that parsing it would
+         freeze the screen (MarkdownPreviewReader). Says why the text below is not formatted. -->
+    <string name="note_preview_as_written">Te lang of te complex voor een voorbeeld: weergegeven zoals geschreven.</string>
+    <!-- A note a [[Title]] link would create, in the preview or the links panel, could not be created. -->
+    <string name="note_editor_link_create_failed">De gelinkte notitie kon niet worden gemaakt: %1$s</string>
+    <!-- In the [[ sheet, when the search itself failed (a vault locked meanwhile). -->
+    <string name="link_autocomplete_failed">Je notities konden niet worden doorzocht.</string>
+
+    <!-- [[Title]] links: autocompletion -->
+    <string name="link_autocomplete_title">Link invoegen</string>
+    <string name="link_autocomplete_hint">Titel van de notitie om naar te linken</string>
+    <string name="link_autocomplete_empty">Geen overeenkomende notitie.</string>
+    <string name="link_autocomplete_create_new">Nieuwe notitie “%1$s” maken</string>
+
+    <!-- Search -->
+    <string name="search_title">Zoeken</string>
+    <string name="search_hint">Trefwoord, titel of inhoud van een notitie…</string>
+    <string name="search_empty">Geen resultaten</string>
+    <string name="search_try_other">Probeer een ander trefwoord.</string>
+    <string name="search_clear">Zoekopdracht wissen</string>
+    <string name="search_empty_title">Typ om te zoeken</string>
+    <string name="search_empty_subtitle_fts" formatted="false">Direct zoeken in de volledige tekst, 100% lokaal.</string>
+    <string name="search_error_generic">Er is een fout opgetreden.</string>
+
+    <!-- Trash -->
+    <string name="trash_title">Prullenbak</string>
+    <string name="trash_empty_title">Prullenbak is leeg</string>
+    <string name="trash_empty_subtitle">Verwijderde notities verschijnen hier voordat ze definitief worden gewist.</string>
+    <string name="trash_retention_notice">Notities in de prullenbak worden na %1$d dagen automatisch verwijderd.</string>
+    <string name="trash_restored">Notitie hersteld</string>
+    <string name="trash_delete_forever">Definitief verwijderen</string>
+    <string name="trash_delete_forever_title">Definitief verwijderen?</string>
+    <string name="trash_delete_forever_body">Deze notitie wordt definitief gewist. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="trash_deleted_forever">Notitie definitief verwijderd</string>
+    <string name="trash_empty_all">Prullenbak legen</string>
+    <string name="trash_empty_all_confirm">Alle notities in de prullenbak definitief verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <plurals name="trash_emptied">
+        <item quantity="one">%1$d notitie definitief verwijderd</item>
+        <item quantity="other">%1$d notities definitief verwijderd</item>
+    </plurals>
+
+    <!-- Vaults: passphrase and PIN -->
+    <string name="vault_pass_create_title">Een kluis maken</string>
+    <string name="vault_pass_create_body">Kies een sterke wachtwoordzin voor deze map. Schrijf hem op een veilige plek op — als je hem vergeet, zijn de vergrendelde notities niet meer te herstellen.</string>
+    <string name="vault_pass_field">Wachtwoordzin</string>
+    <string name="vault_pass_confirm_field">Wachtwoordzin bevestigen</string>
+    <string name="vault_pass_min_length">Minimaal %1$d tekens.</string>
+    <string name="vault_pass_mismatch">De twee wachtwoordzinnen komen niet overeen.</string>
+    <string name="vault_pass_warning_lost">Als je deze wachtwoordzin vergeet, zijn de vergrendelde notities in deze map NIET MEER TE HERSTELLEN. Notes Tech slaat de wachtwoordzin niet op en kan hem niet opnieuw aanmaken.</string>
+    <string name="vault_pass_create_action">Kluis maken</string>
+    <string name="vault_pass_unlock_title">Kluis ontgrendelen</string>
+    <string name="vault_pass_unlock_body">Voer de wachtwoordzin in voor de map “%1$s”.</string>
+    <string name="vault_pass_wrong">Onjuiste wachtwoordzin.</string>
+    <string name="vault_pass_deriving">Argon2id-afleiding bezig…</string>
+    <string name="vault_pass_unlock_action">Ontgrendelen</string>
+    <string name="vault_pin_create_title">Een pincodekluis maken</string>
+    <string name="vault_pin_confirm_field">Pincode bevestigen</string>
+    <string name="vault_pin_mismatch">De twee pincodes komen niet overeen.</string>
+    <string name="vault_pin_too_short">De pincode moet %1$d tot %2$d cijfers hebben.</string>
+    <string name="vault_pin_warning_wipe">Let op: na 5 verkeerde pincodes achter elkaar worden de vergrendelde notities in deze map definitief gewist.</string>
+    <string name="vault_pin_unlock_title">Kluis ontgrendelen (pincode)</string>
+    <string name="vault_pin_unlock_body">Pincode voor de map “%1$s”.</string>
+    <string name="vault_pin_wrong">Onjuiste pincode.</string>
+    <string name="vault_pin_attempts_left">Resterende pogingen: %1$d</string>
+    <string name="vault_pin_wiped">Te veel pogingen — de kluis is gewist.</string>
+    <string name="vault_pin_digits_announce">%1$d van %2$d cijfers ingevoerd</string>
+    <string name="vault_pin_key_label">Toets %1$s</string>
+    <string name="vault_pin_key_delete">Laatste cijfer wissen</string>
+    <string name="vault_mode_choose">Ontgrendelmethode kiezen</string>
+    <string name="vault_mode_passphrase">Wachtwoordzin</string>
+    <string name="vault_mode_passphrase_desc">Aanbevolen. Tragere afleiding, maar bestand tegen brute-force-aanvallen buiten het apparaat.</string>
+    <string name="vault_mode_pin">Pincode (4-6 cijfers)</string>
+    <string name="vault_mode_pin_desc">Sneller. Automatisch gewist na 5 mislukte pogingen. Beveiliging gebonden aan het apparaat (Keystore).</string>
+    <string name="vault_convert_partial_fail">%1$d van %2$d notities konden niet worden omgezet.</string>
+    <string name="vault_convert_success">Kluis ingeschakeld.</string>
+    <string name="vault_convert_success_with_count">Kluis ingeschakeld. %1$d notitie(s) versleuteld.</string>
+    <string name="vault_convert_impossible">Omzetten mislukt: %1$s</string>
+    <string name="vault_convert_escaped_cancellation">Te laat geannuleerd: deze map is nu een kluis. De notities worden versleuteld wanneer je de map voor het eerst opent.</string>
+    <!-- Port additions (2026-09-25): when a PIN vault's key is gone. -->
+    <string name="vault_pin_key_missing">De sleutel van deze kluis is niet te vinden op deze telefoon. Android verwijdert hem bijvoorbeeld als de schermvergrendeling wordt uitgeschakeld. Zonder die sleutel kan geen enkele pincode deze kluis openen.</string>
+    <string name="vault_pin_wiped_key_invalidated">Android heeft de sleutel van deze kluis ongeldig gemaakt: de notities konden niet meer worden geopend en zijn gewist. Dit kwam niet door verkeerde pincodes.</string>
+    <string name="vault_mode_pin_screen_lock">Gaat mogelijk niet meer open als de schermvergrendeling van de telefoon wordt uitgeschakeld.</string>
+    <!-- Security audit of 2026-09-26, K4: shown before Android 9 only. -->
+    <string name="vault_mode_pin_old_android">Vereist Android 9 of hoger: daarvoor beschermt een pincode een kluis niet op een in beslag genomen telefoon.</string>
+    <string name="error_vault_pin_needs_android_9">Pincodekluizen vereisen Android 9 of hoger: daarvoor beschermt een pincode een kluis niet op een in beslag genomen telefoon. Gebruik in plaats daarvan een kluis met wachtwoordzin.</string>
+    <string name="vault_pin_unlock_old_android">Op deze Android-versie beschermt deze pincode de kluis niet op een in beslag genomen telefoon. Om hem te beschermen, verwijder je de bescherming en maak je van de map daarna opnieuw een kluis, met een wachtwoordzin.</string>
+    <string name="error_vault_wipe_pending">Een eerdere poging om de kluis van deze map te wissen kon niet worden voltooid: de sleutel staat nog op deze telefoon. Probeer het later opnieuw; de telefoon opnieuw opstarten kan helpen.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_section_appearance">Weergave</string>
+    <string name="settings_section_security">Beveiliging</string>
+    <string name="settings_section_about">Over</string>
+    <string name="settings_language">Taal</string>
+    <string name="settings_language_system">Systeem volgen</string>
+    <string name="settings_language_fr">Français</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_changed_fr">Langue changée en français</string>
+    <string name="settings_language_changed_en">Language switched to English</string>
+    <string name="settings_theme">Thema</string>
+    <string name="settings_theme_system">Systeem volgen</string>
+    <string name="settings_theme_light">Licht</string>
+    <string name="settings_theme_dark">Donker</string>
+    <!-- D-046 (3.5.0, issue #59): the list the app opens on. %1$s = "All notes", or the Inbox's name. -->
+    <string name="settings_home_start">Openingsscherm</string>
+    <string name="settings_home_start_subtitle">%1$s — vanaf de volgende start</string>
+    <string name="settings_secure_window">Verbergen in Recente apps</string>
+    <string name="settings_secure_window_subtitle">Voorkomt screenshots en verbergt de voorvertoning van de app in het Android-overzicht van recente apps.</string>
+    <string name="settings_keyboard_no_learning">Toetsenbord zonder leerfunctie</string>
+    <string name="settings_keyboard_no_learning_subtitle">Vraagt je toetsenbord niet te leren van wat je in Notes Tech typt. Suggesties blijven; een toetsenbord kan het verzoek negeren.</string>
+    <string name="shortcut_new_note">Nieuwe notitie</string>
+    <string name="shortcut_new_note_long">Nieuwe notitie</string>
+    <string name="shortcut_dictation">Dicteren</string>
+    <string name="shortcut_dictation_long">Een notitie dicteren</string>
+    <string name="depot_title">Snel deponeren</string>
+    <string name="depot_explanation">Wordt in de Inbox gezet zonder Notes Tech te ontgrendelen. Niets van wat de app bevat, is hier te lezen.</string>
+    <string name="depot_text">Tekst</string>
+    <string name="depot_action">Deponeren</string>
+    <string name="depot_failed">De notitie kon niet worden gedeponeerd. Je tekst staat er nog.</string>
+    <!-- C-3 (3.5.0): a change refused for its length, a paste above all. %1$,d: the title's bound (200),
+         %2$,d: the text's (500 000), grouped as the language writes numbers. -->
+    <string name="depot_too_long">Niet toegevoegd: te lang. Een titel bevat maximaal %1$,d tekens, een tekst %2$,d.</string>
+    <string name="depot_done">Notitie gedeponeerd in de Inbox</string>
+    <string name="depot_discard_title">Deze tekst weggooien?</string>
+    <string name="depot_discard_body">Deze tekst is niet gedeponeerd, en niets bewaart hem zodra dit scherm wordt gesloten.</string>
+    <string name="depot_discard_confirm">Weggooien</string>
+    <string name="note_lifetime">Levensduur</string>
+    <string name="lifetime_title">Levensduur</string>
+    <string name="lifetime_none">Geen — de notitie blijft</string>
+    <string name="lifetime_1h">1 uur</string>
+    <string name="lifetime_24h">24 uur</string>
+    <string name="lifetime_7d">7 dagen</string>
+    <string name="lifetime_30d">30 dagen</string>
+    <string name="lifetime_after_reading">Na het lezen</string>
+    <string name="lifetime_after_reading_detail">Gewist zodra je de notitie sluit nadat je die opnieuw hebt geopend.</string>
+    <string name="lifetime_explanation">Definitief gewist zodra de tijd om is, bij het volgende openen van de app of de terugkeer naar de lijst — niet op de seconde. Niet opgenomen in back-ups en exports. De tijd volgt de klok van de telefoon: de datum vooruitzetten maakt er een einde aan.</string>
+    <string name="lifetime_set">Levensduur: %1$s</string>
+    <string name="lifetime_read_once_notice">Deze notitie wist zichzelf zodra je deze sluit.</string>
+    <string name="lifetime_left_minutes_short">%1$d min</string>
+    <string name="lifetime_left_hours_short">%1$d u</string>
+    <string name="lifetime_left_days_short">%1$d d</string>
+    <string name="lifetime_soon_short">binnenkort</string>
+    <string name="lifetime_soon">Wist zichzelf binnenkort</string>
+    <string name="lifetime_after_reading_phrase">Wist zichzelf na de volgende keer lezen</string>
+    <plurals name="lifetime_left_minutes">
+        <item quantity="one">Wist zichzelf over %1$d minuut</item>
+        <item quantity="other">Wist zichzelf over %1$d minuten</item>
+    </plurals>
+    <plurals name="lifetime_left_hours">
+        <item quantity="one">Wist zichzelf over %1$d uur</item>
+        <item quantity="other">Wist zichzelf over %1$d uur</item>
+    </plurals>
+    <plurals name="lifetime_left_days">
+        <item quantity="one">Wist zichzelf over %1$d dag</item>
+        <item quantity="other">Wist zichzelf over %1$d dagen</item>
+    </plurals>
+    <string name="note_share_sealed">Verzegeld delen</string>
+    <string name="home_open_sealed">Een verzegelde notitie openen</string>
+    <string name="sealed_title">Verzegelde notitie</string>
+    <string name="sealed_explanation">De notitie wordt versleuteld in een bestand dat alleen met de bijbehorende code opengaat. Verstuur het bestand via een willekeurige app, en de code op een andere manier — mondeling, per sms: wie beide heeft, kan de notitie lezen.</string>
+    <string name="sealed_read_once">Eenmalig te lezen door de ontvanger</string>
+    <string name="sealed_read_once_detail">Gewist na de eerste keer lezen in de Notes Tech van de ontvanger. Het bestand kan die wel bewaren.</string>
+    <string name="sealed_create">Verzegelen</string>
+    <string name="sealed_sealing">Verzegelen…</string>
+    <string name="sealed_code_label">De code — verstuur die op een andere manier dan het bestand:</string>
+    <string name="sealed_code_once">Alleen nu getoond: de code wordt nergens bewaard.</string>
+    <string name="sealed_copy_code">De code kopiëren</string>
+    <string name="sealed_share_file">Het bestand delen</string>
+    <string name="sealed_failed">De notitie kon niet worden verzegeld.</string>
+    <string name="sealed_received_title">Verzegelde notitie ontvangen</string>
+    <string name="sealed_received_body">Typ de code die je op een andere manier dan het bestand hebt ontvangen.</string>
+    <string name="sealed_code_field">Code</string>
+    <string name="sealed_open">Openen</string>
+    <string name="sealed_opening">Openen…</string>
+    <string name="sealed_error_code">Verkeerde code, of beschadigd bestand.</string>
+    <string name="sealed_error_malformed">Een code bestaat uit 24 letters en cijfers.</string>
+    <string name="sealed_error_version">Deze verzegelde notitie komt uit een nieuwere Notes Tech: werk de app bij.</string>
+    <string name="sealed_error_unreadable">Deze verzegelde notitie kan niet worden gelezen.</string>
+    <string name="sealed_not_a_sealed_note">Dit bestand is geen verzegelde notitie van Notes Tech.</string>
+    <string name="sealed_too_big">Dit bestand is te groot om een verzegelde notitie te zijn.</string>
+    <string name="settings_vault_auto_lock">Automatische kluisvergrendeling</string>
+    <plurals name="settings_vault_auto_lock_minutes">
+        <item quantity="one">%1$d minuut</item>
+        <item quantity="other">%1$d minuten</item>
+    </plurals>
+    <string name="settings_vault_auto_lock_never">Nooit</string>
+    <string name="settings_export_all">Al mijn notities exporteren</string>
+    <!-- C-2 (3.5.0): the export and the backup leave out the notes with a lifetime (D-043): said where they are made. -->
+    <string name="settings_export_subtitle">Maakt een ZIP-archief met Markdown-bestanden, geordend per map. Notities met een levensduur worden niet meegenomen.</string>
+    <string name="settings_section_export_import">Exporteren en importeren</string>
+    <string name="settings_import">Notities importeren</string>
+    <string name="settings_import_subtitle">Markdown- of tekstbestanden, of een ZIP daarvan, zoals een export van Notes Tech.</string>
+    <string name="settings_import_result_title">Importeren</string>
+    <string name="settings_import_stopped">Het importeren is gestopt bij een limiet (5.000 bestanden, 100 MB gelezen of 30 miljoen tekens aan notities): wat daarna kwam, is niet geïmporteerd.</string>
+    <string name="settings_import_none">Er is geen notitie geïmporteerd.</string>
+    <string name="settings_import_error">Importeren mislukt, er is niets geïmporteerd: %1$s</string>
+    <plurals name="settings_import_done">
+        <item quantity="one">%1$d notitie geïmporteerd.</item>
+        <item quantity="other">%1$d notities geïmporteerd.</item>
+    </plurals>
+    <plurals name="settings_import_ignored">
+        <item quantity="one">%1$d bestand is niet geïmporteerd: geen notitie, geen tekst of te groot.</item>
+        <item quantity="other">%1$d bestanden zijn niet geïmporteerd: geen notities, geen tekst of te groot.</item>
+    </plurals>
+    <plurals name="settings_import_folders_created">
+        <item quantity="one">%1$d map gemaakt.</item>
+        <item quantity="other">%1$d mappen gemaakt.</item>
+    </plurals>
+    <plurals name="settings_import_to_inbox">
+        <item quantity="one">%1$d notitie is in de Inbox beland: de map ervan heeft de naam van een kluis.</item>
+        <item quantity="other">%1$d notities zijn in de Inbox beland: hun map heeft de naam van een kluis.</item>
+    </plurals>
+    <string name="settings_section_backup">Versleutelde back-up</string>
+    <string name="backup_create">Een back-up maken</string>
+    <string name="backup_create_subtitle">Je notities en mappen, prullenbak inbegrepen, in één versleuteld bestand. Notities met een levensduur worden niet meegenomen.</string>
+    <string name="backup_restore">Een back-up terugzetten</string>
+    <string name="backup_restore_subtitle">Voegt terug wat een back-up bevat. Niets op deze telefoon wordt overschreven.</string>
+    <string name="backup_create_panic">De paniekmodus bereikt dit bestand niet: bewaar het op een veilige plek en verwijder het zelf als je het niet meer nodig hebt.</string>
+    <string name="backup_code_intro">Schrijf deze code op: het is de enige manier om de back-up te openen. Notes Tech bewaart hem niet.</string>
+    <string name="backup_code_retype">Typ de code opnieuw</string>
+    <string name="backup_use_phrase">Een eigen wachtwoordzin gebruiken</string>
+    <string name="backup_use_code">Een gegenereerde code gebruiken</string>
+    <string name="backup_phrase">Wachtwoordzin</string>
+    <string name="backup_phrase_confirm">Wachtwoordzin bevestigen</string>
+    <string name="backup_phrase_too_short">Minimaal %1$d tekens.</string>
+    <string name="backup_phrase_obvious">Te makkelijk te raden: herhalingen, reeksen en veelgebruikte wachtwoorden worden geweigerd.</string>
+    <string name="backup_phrase_mismatch">De twee wachtwoordzinnen komen niet overeen.</string>
+    <string name="backup_save">Opslaan</string>
+    <string name="backup_working">Bezig…</string>
+    <string name="backup_restore_secret">De code of wachtwoordzin van de back-up</string>
+    <string name="backup_restore_check">Doorgaan</string>
+    <string name="backup_restore_nothing">Niets toe te voegen uit deze back-up.</string>
+    <string name="backup_restore_deleted_since">Notities die sinds de back-up van deze telefoon zijn verwijderd, komen ook terug.</string>
+    <string name="backup_restore_pin_vault">Pincodekluis “%1$s”: kies een nieuwe pincode</string>
+    <string name="backup_restore_pin">Nieuwe pincode</string>
+    <string name="backup_restore_pin_confirm">Nieuwe pincode bevestigen</string>
+    <string name="backup_restore_pin_rule">Elke pincode: %1$d tot %2$d cijfers, twee keer hetzelfde ingevoerd.</string>
+    <string name="backup_restore_do">Terugzetten</string>
+    <string name="backup_error_wrong_secret">Deze code of wachtwoordzin opent deze back-up niet, of het bestand is beschadigd. Er is niets teruggezet.</string>
+    <string name="backup_error_not_a_backup">Dit bestand is geen back-up van Notes Tech.</string>
+    <string name="backup_error_newer">Deze back-up komt uit een nieuwere versie van Notes Tech: werk de app bij om hem terug te zetten.</string>
+    <string name="backup_error_too_large">Te groot: een back-up bevat maximaal 64 MB.</string>
+    <string name="backup_error_readback">Het geschreven bestand kon niet worden teruggelezen en is daarom niet bewaard. Probeer een andere locatie.</string>
+    <string name="backup_error_generic">De bewerking kon niet worden voltooid. Probeer het opnieuw.</string>
+    <string name="backup_error_vault_closed">De pincodekluis “%1$s” is intussen vergrendeld: er is niets opgeslagen. Open hem opnieuw en begin dan opnieuw.</string>
+    <string name="backup_error_changed">Het bestand is gewijzigd sinds het werd gecontroleerd: er is niets teruggezet. Kies het opnieuw.</string>
+    <plurals name="backup_create_notes">
+        <item quantity="one">Deze back-up bevat %1$d notitie, prullenbak inbegrepen.</item>
+        <item quantity="other">Deze back-up bevat %1$d notities, prullenbak inbegrepen.</item>
+    </plurals>
+    <plurals name="backup_created">
+        <item quantity="one">Back-up opgeslagen: %1$d notitie.</item>
+        <item quantity="other">Back-up opgeslagen: %1$d notities.</item>
+    </plurals>
+    <plurals name="backup_restore_add_notes">
+        <item quantity="one">%1$d notitie wordt toegevoegd.</item>
+        <item quantity="other">%1$d notities worden toegevoegd.</item>
+    </plurals>
+    <plurals name="backup_restore_add_folders">
+        <item quantity="one">%1$d map wordt gemaakt.</item>
+        <item quantity="other">%1$d mappen worden gemaakt.</item>
+    </plurals>
+    <plurals name="backup_restore_trash">
+        <item quantity="one">Daarvan staat er %1$d in de prullenbak, zoals in de back-up.</item>
+        <item quantity="other">Daarvan staan er %1$d in de prullenbak, zoals in de back-up.</item>
+    </plurals>
+    <plurals name="backup_restore_beside">
+        <item quantity="one">%1$d notitie verschilt van de versie op deze telefoon: die wordt als kopie ernaast toegevoegd.</item>
+        <item quantity="other">%1$d notities verschillen van hun versie op deze telefoon: ze worden als kopieën ernaast toegevoegd.</item>
+    </plurals>
+    <plurals name="backup_restore_already">
+        <item quantity="one">%1$d notitie staat al op deze telefoon en blijft ongewijzigd.</item>
+        <item quantity="other">%1$d notities staan al op deze telefoon en blijven ongewijzigd.</item>
+    </plurals>
+    <plurals name="backup_restore_ignored">
+        <item quantity="one">%1$d notitie wordt overgeslagen: beschadigd, of in strijd met de kluizen van deze telefoon.</item>
+        <item quantity="other">%1$d notities worden overgeslagen: beschadigd, of in strijd met de kluizen van deze telefoon.</item>
+    </plurals>
+    <plurals name="backup_restored">
+        <item quantity="one">Teruggezet: %1$d notitie toegevoegd.</item>
+        <item quantity="other">Teruggezet: %1$d notities toegevoegd.</item>
+    </plurals>
+    <string name="backup_code_show">De code tonen</string>
+    <string name="backup_code_hide">De code verbergen</string>
+    <string name="backup_secret_show">De code of wachtwoordzin tonen</string>
+    <string name="backup_secret_hide">De code of wachtwoordzin verbergen</string>
+    <plurals name="backup_create_closed_pin">
+        <item quantity="one">Gesloten pincodekluis, weggelaten met de notities erin: %1$s. Open hem eerst om hem mee te nemen.</item>
+        <item quantity="other">Gesloten pincodekluizen, weggelaten met de notities erin: %1$s. Open ze eerst om ze mee te nemen.</item>
+    </plurals>
+    <plurals name="backup_create_open_pin">
+        <item quantity="one">Open pincodekluis, opgeslagen met de sleutel: %1$s. In het bestand wordt hij beschermd door het geheim van de back-up, niet door de pincode.</item>
+        <item quantity="other">Open pincodekluizen, opgeslagen met hun sleutels: %1$s. In het bestand worden ze beschermd door het geheim van de back-up, niet door hun pincode.</item>
+    </plurals>
+    <plurals name="backup_created_left_out">
+        <item quantity="one">%1$d notitie weggelaten: de kluis kon niet mee (een pincodekluis gaat alleen mee als hij open is).</item>
+        <item quantity="other">%1$d notities weggelaten: hun kluis kon niet mee (een pincodekluis gaat alleen mee als hij open is).</item>
+    </plurals>
+    <plurals name="backup_restored_folders">
+        <item quantity="one">%1$d map gemaakt.</item>
+        <item quantity="other">%1$d mappen gemaakt.</item>
+    </plurals>
+    <string name="settings_export_done">Export voltooid: %1$d notities</string>
+    <string name="settings_export_done_partial">Export voltooid: %1$d notities (%2$d overgeslagen in vergrendelde kluizen)</string>
+    <string name="settings_export_error">Exporteren mislukt: %1$s</string>
+    <string name="settings_panic">Paniekmodus</string>
+    <string name="settings_panic_subtitle">Wist notities, sleutel, modellen en kluizen definitief.</string>
+    <string name="settings_about">Over Notes Tech</string>
+    <string name="settings_about_subtitle">Privacy, licenties, ondersteuning</string>
+    <!-- Each language is named in itself, and each announcement is spoken in the language chosen.
+         The same values in every language. -->
+    <string name="settings_language_de">Deutsch</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_it">Italiano</string>
+    <string name="settings_language_changed_de">Sprache auf Deutsch umgestellt</string>
+    <string name="settings_language_changed_es">Idioma cambiado a español</string>
+    <string name="settings_language_changed_it">Lingua cambiata in italiano</string>
+    <string name="settings_language_pt_br">Português (Brasil)</string>
+    <string name="settings_language_nl">Nederlands</string>
+    <string name="settings_language_changed_pt_br">Idioma alterado para português do Brasil</string>
+    <string name="settings_language_changed_nl">Taal gewijzigd naar Nederlands</string>
+
+    <!-- App lock -->
+    <string name="app_lock_prompt">Voer je pincode in</string>
+    <string name="app_lock_unlock">Ontgrendelen</string>
+    <string name="app_lock_wrong_pin">Onjuiste pincode.</string>
+    <string name="app_lock_use_biometric">Ontgrendelen met biometrie</string>
+    <string name="app_lock_biometric_prompt_title">Notes Tech ontgrendelen</string>
+    <string name="app_lock_biometric_prompt_use_pin">Pincode gebruiken</string>
+    <string name="app_lock_biometric_failed">Biometrisch ontgrendelen is niet gelukt. Gebruik je pincode.</string>
+    <string name="app_lock_biometric_invalidated">De vingerafdrukken of gezichten op dit apparaat zijn gewijzigd, daarom is biometrische ontgrendeling uitgeschakeld. Ontgrendel met je pincode en zet die ontgrendeling daarna weer aan in Instellingen.</string>
+    <string name="app_lock_keystore_unavailable">De pincode kon nu niet worden gecontroleerd. Probeer het zo meteen opnieuw.</string>
+    <string name="app_lock_forgot_pin">Pincode vergeten?</string>
+    <string name="app_lock_forgot_body">De pincode kan niet worden hersteld of gereset: hij verlaat dit apparaat nooit. De enige manier om Notes Tech weer te gebruiken, is al je notities en instellingen wissen met de paniekmodus.</string>
+    <string name="app_lock_forgot_erase">Alles wissen…</string>
+    <string name="app_lock_unverifiable">De pincode kan op dit apparaat niet meer worden gecontroleerd: de sleutel die hem verifieert, ontbreekt of is beschadigd. Je notities zijn niet gewijzigd, maar de enige weg terug naar Notes Tech is alles wissen met de paniekmodus.</string>
+    <string name="app_lock_unverifiable_biometric">De pincode kan op dit apparaat niet meer worden gecontroleerd: de sleutel die hem verifieert, ontbreekt of is beschadigd. Je notities zijn niet gewijzigd. Biometrische ontgrendeling werkt nog; zonder die ontgrendeling is de enige weg terug naar Notes Tech alles wissen met de paniekmodus.</string>
+    <!-- A count that cannot be written means the attempt is not made (external review, 2026-09-24). -->
+    <string name="app_lock_not_recorded">Deze poging kon niet op het apparaat worden vastgelegd, daarom is de pincode niet gecontroleerd. Maak wat opslagruimte vrij en probeer het daarna opnieuw.</string>
+
+    <string name="app_lock_settings_title">Appvergrendeling</string>
+    <string name="app_lock_settings_toggle">De app vergrendelen</string>
+    <string name="app_lock_settings_toggle_subtitle">Bij het openen van Notes Tech: een pincode, plus biometrie als je wilt</string>
+    <string name="app_lock_settings_change_pin">Pincode wijzigen</string>
+    <string name="app_lock_settings_biometric">Ontgrendelen met biometrie</string>
+    <string name="app_lock_settings_biometric_subtitle">Vingerafdruk, of gezicht als het apparaat de gezichtsontgrendeling als veilig beoordeelt</string>
+    <string name="app_lock_settings_biometric_not_enrolled">Voeg eerst een vingerafdruk toe in de instellingen van het apparaat.</string>
+    <string name="app_lock_settings_biometric_unavailable">Dit apparaat heeft geen biometrische sensor die veilig genoeg is.</string>
+    <string name="app_lock_settings_delay">Vergrendelen na het verlaten van de app</string>
+    <string name="app_lock_delay_immediately">Direct</string>
+    <plurals name="app_lock_delay_seconds">
+        <item quantity="one">Na %1$d seconde</item>
+        <item quantity="other">Na %1$d seconden</item>
+    </plurals>
+    <plurals name="app_lock_delay_minutes">
+        <item quantity="one">Na %1$d minuut</item>
+        <item quantity="other">Na %1$d minuten</item>
+    </plurals>
+    <!-- Below Android 13, FLAG_SECURE is the only way to keep the notes out of the recent apps
+         screen, so the lock forces it: the switch must not claim that screenshots are allowed. -->
+    <string name="app_lock_secure_window_forced">Altijd aan zolang de appvergrendeling aan staat: op deze Android-versie is dit wat je notities verbergt in het scherm met recente apps.</string>
+
+    <string name="app_lock_pin_current_title">Voer je huidige pincode in</string>
+    <string name="app_lock_pin_new_title">Kies een pincode</string>
+    <string name="app_lock_pin_confirm_title">Bevestig de pincode</string>
+    <string name="app_lock_pin_new_warning">Als je deze pincode vergeet, is de enige weg terug naar Notes Tech al je notities wissen.</string>
+    <!-- Security audit of 2026-09-26, K5: a PIN reused as the screen lock's or a card's would fall with it. -->
+    <string name="app_lock_pin_new_not_reused">Kies een pincode die je nergens anders gebruikt — niet die van je telefoon, niet die van een pas.</string>
+
+    <string name="app_lock_enabled">Appvergrendeling aan.</string>
+    <string name="app_lock_disabled">Appvergrendeling uit.</string>
+    <string name="app_lock_pin_changed">Pincode gewijzigd.</string>
+    <string name="app_lock_biometric_enabled">Biometrische ontgrendeling aan.</string>
+    <string name="app_lock_not_saved">De wijziging kon niet worden opgeslagen. Probeer het opnieuw.</string>
+    <string name="app_lock_proof_expired">Er is te veel tijd verstreken. Voer je pincode opnieuw in.</string>
+    <string name="app_lock_biometric_setup_failed">Biometrische ontgrendeling kon op dit apparaat niet worden ingesteld.</string>
+
+    <!-- Markdown / ZIP export -->
+    <string name="export_note_from_vault">Notitie uit kluis: %1$s</string>
+    <string name="export_share_subject">Notes Tech — export van %1$d notities</string>
+
+    <!-- Panic mode -->
+    <string name="panic_confirm_title">Alle gegevens definitief wissen?</string>
+    <string name="panic_confirm_keyword">WISSEN</string>
+    <string name="panic_confirm_yes">Alles wissen</string>
+    <string name="panic_progress">Wissen…</string>
+    <string name="panic_progress_subtitle">Even geduld.</string>
+    <string name="panic_announce_done">Wissen voltooid</string>
+    <string name="panic_complete_title">Wissen voltooid</string>
+    <string name="panic_complete_body">Alle gegevens zijn gewist. Notes Tech start opnieuw zoals de eerste keer.</string>
+    <string name="panic_complete_close">De app sluiten</string>
+    <string name="panic_complete_footer">Bij de volgende start begint Notes Tech met een schone lei.</string>
+    <string name="panic_complete_bullet_1">Hoofdsleutel in de Keystore: vernietigd</string>
+    <string name="panic_complete_bullet_2">Notitiedatabase: gewist en overschreven</string>
+    <string name="panic_complete_bullet_3">Dicteermodel: verwijderd</string>
+    <string name="panic_complete_bullet_4">Voorkeuren: gereset</string>
+    <string name="panic_confirm_destroy_intro">Je staat op het punt ONHERROEPELIJK TE VERNIETIGEN:</string>
+    <string name="panic_confirm_item_1">Al je notities (versleuteling vernietigd + bestand overschreven)</string>
+    <string name="panic_confirm_item_2">Het geïnstalleerde dicteermodel</string>
+    <string name="panic_confirm_item_3">Alle voorkeuren en geschiedenis</string>
+    <string name="panic_confirm_irreversible">Deze actie kan NIET ongedaan worden gemaakt. Geen back-up, geen prullenbak, geen forensisch herstel mogelijk.</string>
+    <string name="panic_confirm_type_prompt">Typ ter bevestiging precies: %1$s</string>
+    <string name="panic_confirm_field_label">Bevestigingswoord</string>
+    <!--
+        Three outcomes, not two. `panic_key_survived*` is the only one that means "you are NOT
+        protected": the key survived, so the notes are still decryptable. `panic_incomplete` is the
+        far milder case where the key IS gone and only a cleanup step failed.
+    -->
+    <string name="panic_key_survived_title">De sleutel is NIET vernietigd</string>
+    <string name="panic_key_survived">Je notities kunnen op dit apparaat nog worden ontsleuteld. %1$d stap(pen) mislukt. Geef het apparaat niet uit handen.</string>
+    <string name="panic_incomplete">Sleutel vernietigd: je notities kunnen niet meer worden ontsleuteld. Wel zijn %1$d opruimstap(pen) mislukt — er kunnen onleesbare bestanden op het apparaat achterblijven.</string>
+
+    <!-- An export archive, a dictation recording and the clipboard are cleartext: when one of them may
+         remain, the screen says so instead of reassuring. No counter: this residue is measured at the end. -->
+    <string name="panic_incomplete_plaintext">Sleutel vernietigd: de database kan niet meer worden ontsleuteld. Wel kan er LEESBARE inhoud op dit apparaat achterblijven — een exportarchief, een dicteeropname of een naar het klembord gekopieerde notitie. Geef het apparaat niet uit handen voordat je dat hebt gecontroleerd.</string>
+    <!-- Security audit of 2026-09-26, P4: the keyboard's own clipboard history, which no app can reach. -->
+    <string name="panic_complete_keyboard_history">Een notitie die je hebt gekopieerd, kan nog in de klembordgeschiedenis van je toetsenbord staan, waar de app niet bij kan: wis die via het toetsenbord.</string>
+
+    <!-- Voice dictation -->
+    <string name="voice_mic_initializing">Microfoon wordt gestart…</string>
+    <string name="voice_transcribing_hint">Even geduld…</string>
+    <string name="voice_open_system_settings">Instellingen openen</string>
+    <string name="voice_setup_title">Dicteren</string>
+    <string name="voice_setup_enable">Dicteren inschakelen</string>
+    <string name="voice_setup_choose_model">Kies een Whisper-model</string>
+    <string name="voice_setup_download">Downloaden naar deze telefoon</string>
+    <string name="voice_setup_select_file">Het .bin-bestand kiezen</string>
+    <string name="voice_setup_verifying">Vingerafdruk controleren…</string>
+    <string name="voice_setup_install_ok">Model geïnstalleerd: %1$s</string>
+    <string name="voice_setup_install_fail">Installeren mislukt: %1$s</string>
+    <string name="voice_setup_remove">Geïnstalleerd model verwijderen</string>
+    <string name="voice_recording_title">Opnemen</string>
+    <string name="voice_recording_hint">Spreek. Tik op “Stoppen” om te transcriberen.</string>
+    <string name="voice_recording_stop">Stoppen</string>
+    <string name="voice_transcribing">Transcriberen…</string>
+    <string name="voice_transcribed">Tekst ingevoegd.</string>
+    <string name="voice_permission_denied">Microfoontoestemming geweigerd.</string>
+    <string name="voice_setup_app_bar_title">Dicteren</string>
+    <string name="voice_setup_how_to_title">Zo schakel je dicteren in</string>
+    <string name="voice_setup_step_1_title">1. Kies een model</string>
+    <string name="voice_setup_step_1_text">Whisper Base (57 MB) aanbevolen.</string>
+    <string name="voice_setup_step_2_title">2. Downloaden</string>
+    <string name="voice_setup_step_2_text">Je browser downloadt het .bin-bestand naar /Downloads. Notes Tech heeft nog steeds geen internettoestemming.</string>
+    <string name="voice_setup_step_3_title">3. Importeren</string>
+    <string name="voice_setup_step_3_text">Kies het gedownloade .bin-bestand. De app controleert de SHA-256 en kopieert het daarna naar zijn privéopslag.</string>
+    <string name="voice_setup_copy_link_tooltip">Link kopiëren</string>
+    <string name="voice_setup_link_copied">Link gekopieerd naar klembord</string>
+    <string name="voice_setup_path_unavailable">Bestandspad niet beschikbaar</string>
+    <string name="voice_setup_import_error_title">Importeren mislukt</string>
+    <string name="voice_setup_browser_open_failed">Geen browser beschikbaar</string>
+    <string name="voice_setup_browser_open_error">Kan de browser niet openen: %1$s</string>
+    <string name="voice_setup_copying">Kopiëren…</string>
+    <string name="voice_setup_import_in_progress">Bezig met importeren, even geduld.</string>
+    <string name="voice_setup_picker_dialog_title">Kies het .bin-bestand voor %1$s</string>
+    <string name="voice_model_base_name">Whisper Base (meertalig, 57 MB)</string>
+    <string name="voice_model_base_notes">Aanbevolen. Goede kwaliteit, ongeveer 3 s om 5 s audio te transcriberen op een middenklassetelefoon.</string>
+    <string name="voice_model_tiny_name">Whisper Tiny (meertalig, 32 MB)</string>
+    <string name="voice_model_tiny_notes">Licht en snel, maar minder nauwkeurig. Voor eenvoudige telefoons of snelle notities.</string>
+    <string name="voice_permission_denied_permanent_body">Toegang tot de microfoon is permanent geweigerd. Sta die toe in de instellingen van de app.</string>
+    <!-- The engine reads a FILE, so the voice is written to disk while it is transcribed: "wiped as
+         soon as the transcription comes back", never "never stored". Same wording as privacy.md. -->
+    <string name="voice_setup_subtitle">Whisper, op dit apparaat. De audio wordt gewist zodra de transcriptie terug is.</string>
+    <!-- No lone percent sign here: the string has no argument. -->
+    <string name="voice_setup_offline_banner">Volledig offline. De audio wordt gewist zodra de transcriptie terug is.</string>
+    <string name="voice_setup_security_footer_label">Hoe er met je gegevens wordt omgegaan</string>
+    <string name="voice_setup_security_footer_body">Audio gewist zodra de transcriptie terug is, transcriptie lokaal uitgevoerd door whisper.cpp dat in de app is ingebouwd, SHA-256 van het model gecontroleerd voor elke keer laden.</string>
+
+    <!-- The upstream file is NAMED: the source page lists some thirty variants. -->
+    <string name="voice_setup_upstream_file">Te downloaden bestand: %1$s</string>
+    <string name="voice_setup_model_installed">Geïnstalleerd</string>
+    <string name="voice_setup_model_not_installed">Niet geïnstalleerd</string>
+
+    <!-- The progress covers the copy AND the check: one single pass over the file. -->
+    <string name="voice_setup_copying_progress">Kopiëren en controleren: %1$d%%</string>
+
+    <!-- One message per CAUSE, never `exception.message`: each case calls for a different gesture. -->
+    <string name="voice_setup_error_source_invalid">Dit bestand komt niet overeen met het gekozen model. Heb je het juiste .bin-bestand gekozen?</string>
+    <string name="voice_setup_error_storage_full">Niet genoeg ruimte op dit apparaat. Maak wat ruimte vrij en probeer het daarna opnieuw.</string>
+    <string name="voice_setup_error_checksum">De vingerafdruk van het bestand komt niet overeen. Misschien is de download onderbroken, of komt het bestand van een andere bron. Het is verwijderd.</string>
+    <string name="voice_setup_error_import_failed">Het importeren is mislukt. Probeer het opnieuw.</string>
+
+    <!-- Silence is NOT a failure: someone who said nothing is not told "Transcription failed". -->
+    <string name="voice_nothing_heard">Er is niets gehoord, geen tekst ingevoegd.</string>
+
+    <!-- A SIMPLE refusal of the microphone used to show nothing at all. -->
+    <string name="voice_permission_needed">Om te dicteren is toestemming voor de microfoon nodig. Tik nogmaals op de microfoon om die te geven.</string>
+
+    <string name="voice_system_settings_unavailable">Dit apparaat biedt dat instellingenscherm niet. Open de Android-instellingen, zoek Notes Tech en sta de microfoon toe.</string>
+
+    <string name="voice_setup_remove_confirm_title">Het model verwijderen?</string>
+    <string name="voice_setup_remove_confirm_body">Je moet het opnieuw downloaden en importeren om te dicteren. Je notities blijven onaangetast.</string>
+    <!-- The capture is bounded to 2 min; the argument is the formatted duration ("2:00"). -->
+    <string name="voice_limit_reached">Tekst ingevoegd. Limiet van %1$s bereikt: de rest is niet opgenomen.</string>
+
+    <!-- About -->
+    <string name="about_title">Over</string>
+    <string name="about_tagline">Je notities blijven in je broekzak. Versleuteld, en offline.</string>
+    <string name="about_check_updates">Updates bekijken</string>
+    <string name="about_check_updates_hint">Opent de releasepagina op GitHub in je browser — de app zelf maakt nooit verbinding met internet.</string>
+    <string name="about_section_privacy">Privacy</string>
+    <string name="about_privacy_card_title" formatted="false">100% privé — geen surveillance</string>
+    <string name="about_privacy_1">Geen netwerkverbinding — controleerbaar in het manifest</string>
+    <string name="about_privacy_2">Geen account, geen registratie</string>
+    <string name="about_privacy_3">Geen tracker, geen advertenties</string>
+    <string name="about_privacy_4">Notities lokaal versleuteld (SQLCipher + Android Keystore)</string>
+    <string name="about_privacy_5">Modus “Verbergen in Recente apps” beschikbaar</string>
+    <string name="about_section_voice">Dicteren</string>
+    <string name="about_notice_title">Zo schakel je dicteren in</string>
+    <string name="about_notice_step_1">Instellingen → Dicteren → Dicteren inschakelen.</string>
+    <string name="about_notice_step_2">Kies een model (Whisper Base 57 MB aanbevolen).</string>
+    <string name="about_notice_step_3">Tik op “Downloaden naar deze telefoon” — de systeembrowser downloadt het .bin-bestand naar Downloads. Notes Tech heeft nog steeds geen internettoestemming: het is je browser die downloadt, niet de app.</string>
+    <string name="about_notice_step_4">Tik op “Het .bin-bestand kiezen” — de app controleert de cryptografische vingerafdruk en kopieert het model daarna naar zijn privéruimte.</string>
+    <string name="about_notice_step_5">Tik in een notitie op het microfoonpictogram 🎤 in de bovenbalk. Spreek en tik daarna op “Stoppen”. De getranscribeerde tekst wordt bij de cursor ingevoegd.</string>
+    <string name="about_section_licenses">Bronnen, licenties en open code</string>
+    <string name="about_link_repo">Notes Tech (deze app)</string>
+    <string name="about_link_whisper">Bron van de Whisper-modellen (.bin)</string>
+    <string name="about_license">Apache License 2.0 — opensourcecode, controleerbaar</string>
+    <string name="about_free">Gratis — geen premiumversie, geen abonnement</string>
+    <string name="about_section_contact">Auteur &amp; contact</string>
+    <string name="about_contact_email">Stuur ons een e-mail</string>
+    <string name="about_support">Het project steunen</string>
+    <string name="about_contact_questions">Vragen, suggesties, feedback</string>
+    <string name="about_section_legal">Juridisch</string>
+    <string name="about_legal_link">Volledige juridische informatie bekijken</string>
+    <string name="about_legal_subtitle">Uitgever, verzamelde gegevens, toestemmingen, rechten, licentie</string>
+    <!-- D-050 (3.5.0, Patrice): thanks to the contributors, without names. The same sentence as SMS Tech's. -->
+    <string name="about_thanks_body">Dank aan iedereen die een probleem meldt, een nieuwe versie test of een idee voorstelt: dankzij jullie hulp wordt Notes Tech steeds beter.</string>
+    <string name="about_link_copied">Link gekopieerd — plak hem in je browser.</string>
+    <string name="about_voice_1">Whisper op het apparaat (whisper.cpp, ingebouwd in de app)</string>
+    <string name="about_voice_2">SHA-256 van het model gecontroleerd bij het importeren en voor elke keer laden</string>
+    <string name="about_voice_3">Opnamen gewist zodra ze zijn getranscribeerd</string>
+    <string name="about_link_voice">whisper.cpp (spraakherkenningsengine)</string>
+
+    <!-- Legal notice -->
+    <string name="legal_title">Juridische informatie</string>
+    <string name="legal_tab_privacy">Privacy</string>
+    <string name="legal_tab_terms">Voorwaarden</string>
+
+    <!-- Miscellaneous -->
+    <string name="app_title">Notes Tech</string>
+    <string name="passphrase_show_tooltip">Wachtwoordzin tonen</string>
+    <string name="passphrase_hide_tooltip">Wachtwoordzin verbergen</string>
+    <string name="move_to_folder_empty">Geen andere map beschikbaar.</string>
+    <string name="ai_chat_model_loaded">Model klaar</string>
+    <string name="error_vault_locked">Kluis vergrendeld.</string>
+    <string name="error_voice_no_model_installed">Geen transcriptiemodel geïnstalleerd.</string>
+    <string name="error_voice_start_capture_failed">Opnemen via de microfoon kon niet worden gestart.</string>
+    <string name="error_voice_transcribe_failed">Transcriptie mislukt.</string>
+    <string name="error_voice_mic_capture_error">Fout bij het opnemen via de microfoon.</string>
+    <string name="error_folder_name_required">Een mapnaam is verplicht.</string>
+    <string name="error_inbox_not_deletable">De map “Inbox” kan niet worden verwijderd.</string>
+    <string name="error_note_title_too_long">Titel te lang (max. 200 tekens).</string>
+    <string name="error_vault_already_enabled">Deze map is al een kluis.</string>
+    <string name="error_vault_passphrase_too_short">Wachtwoordzin te kort (minimaal 8 tekens).</string>
+    <string name="error_vault_passphrase_wrong">Verkeerde wachtwoordzin.</string>
+    <string name="error_vault_pin_too_short">Ongeldige pincode: 4 tot 6 cijfers.</string>
+    <string name="error_vault_pin_not_digits">Ongeldige pincode: alleen cijfers.</string>
+    <string name="error_vault_pin_wrong">Verkeerde pincode.</string>
+    <string name="error_vault_pin_wiped">De kluis heeft zichzelf gewist na te veel mislukte pogingen.</string>
+    <string name="error_vault_not_pin_vault">Deze map is geen pincodekluis.</string>
+    <string name="error_vault_not_avault">Deze map is geen kluis.</string>
+    <string name="error_vault_encrypted_content_invalid">Versleutelde inhoud ongeldig (te kort).</string>
+    <string name="error_vault_wrap_invalid">Versleutelde verpakking ongeldig (GCM-tag afgekapt).</string>
+    <string name="error_unexpected">Er ging iets mis. Probeer het opnieuw.</string>
+    <string name="error_clipboard_secure_unavailable">Kopiëren geweigerd: het beveiligde klembord is niet beschikbaar.</string>
+    <string name="error_vault_pin_hardware_unavailable">Pincodekluizen hebben sleutelopslag in de hardware nodig, en die biedt dit apparaat niet. Gebruik in plaats daarvan een kluis met wachtwoordzin.</string>
+    <string name="error_vault_pin_needs_screen_lock">Pincodekluizen hebben een schermvergrendeling op deze telefoon nodig. Stel een pincode, patroon of wachtwoord in via de Android-instellingen, of gebruik een kluis met wachtwoordzin.</string>
+    <string name="pin_show_tooltip">Pincode tonen</string>
+    <string name="pin_hide_tooltip">Pincode verbergen</string>
+
+    <!-- Startup failure: a screen of the port, for the user whose database does not open. -->
+    <string name="startup_failure_title">Je notities konden niet worden ontgrendeld</string>
+    <string name="startup_failure_notes_are_safe">Je notities staan nog op dit apparaat en zijn niet gewijzigd.</string>
+    <string name="startup_failure_missing_key">De versleutelingssleutel van deze database is niet gevonden. Verwijder de app niet en wis de gegevens ervan niet: dan zou je je notities voorgoed kwijtraken. Schrijf naar contact@files-tech.com.</string>
+    <string name="startup_failure_key_unavailable">De sleutelopslag van het apparaat is tijdelijk niet beschikbaar. Start de app opnieuw; als het probleem blijft, start dan het apparaat opnieuw op.</string>
+    <string name="startup_failure_unknown">De sleutel is gevonden maar kon niet worden gebruikt. Probeer het opnieuw; als het probleem blijft, meld het dan — je notities worden niet gewijzigd.</string>
+    <string name="startup_failure_retry">Opnieuw proberen</string>
+
+    <!-- 3.2.0 — "Share → Notes Tech" (docs/13-VERSION-3.2.md §4) -->
+    <string name="share_result_title">Gedeeld met Notes Tech</string>
+    <string name="share_result_failed">Wat er gedeeld is, kon niet worden opgeslagen. Er is niets toegevoegd.</string>
+    <plurals name="share_result_added">
+        <item quantity="one">%1$d notitie toegevoegd aan de Inbox.</item>
+        <item quantity="other">%1$d notities toegevoegd aan de Inbox.</item>
+    </plurals>
+    <plurals name="share_result_ignored">
+        <item quantity="one">%1$d gedeeld item kon niet worden toegevoegd: geen tekst, of te groot.</item>
+        <item quantity="other">%1$d gedeelde items konden niet worden toegevoegd: geen tekst, te groot, of te veel tegelijk.</item>
+    </plurals>
+    <string name="share_confirm_title">Toevoegen aan Notes Tech?</string>
+    <string name="share_confirm_one">“%1$s” wordt toegevoegd aan de Inbox.</string>
+    <string name="share_confirm_add">Toevoegen</string>
+    <plurals name="share_confirm_many">
+        <item quantity="one">%1$d notitie wordt toegevoegd aan de Inbox.</item>
+        <item quantity="other">%1$d notities worden toegevoegd aan de Inbox.</item>
+    </plurals>
+</resources>

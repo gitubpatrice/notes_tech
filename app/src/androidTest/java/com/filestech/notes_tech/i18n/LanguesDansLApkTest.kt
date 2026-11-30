@@ -44,7 +44,7 @@ class LanguesDansLApkTest {
         val anglais = ressources("en")
         val traduites = LocalePreference.LANGUES - "en"
         // The witness first: were the list empty, the loop below would prove nothing.
-        assertThat(traduites).containsAtLeast("fr", "de", "es", "it")
+        assertThat(traduites).containsAtLeast("fr", "de", "es", "it", "pt-BR", "nl")
 
         for (langue in traduites) {
             val traduction = ressources(langue)
@@ -57,5 +57,19 @@ class LanguesDansLApkTest {
                     .isNotEqualTo(lire(anglais, page))
             }
         }
+    }
+
+    /**
+     * A phone in European Portuguese is shown the Brazilian strings, there being no `values-pt`: Android
+     * (7.0 and later) takes a resource of the same language when its region has none. `cleDeLangue`
+     * follows it for the dates and the Archive's headings — this test is what that choice rests on (3.6.0).
+     */
+    @Test
+    fun un_telephone_en_portugais_du_portugal_lit_le_portugais_du_bresil() {
+        val portugal = ressources("pt-PT")
+        assertThat(portugal.getString(R.string.common_cancel))
+            .isEqualTo(ressources("pt-BR").getString(R.string.common_cancel))
+        assertThat(portugal.getString(R.string.common_cancel))
+            .isNotEqualTo(ressources("en").getString(R.string.common_cancel))
     }
 }

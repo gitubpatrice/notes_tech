@@ -151,6 +151,8 @@ fun SettingsRoute(onBack: () -> Unit, onOpenAbout: () -> Unit, onOpenVoiceSetup:
                     LocalePreference.GERMAN -> R.string.settings_language_changed_de
                     LocalePreference.SPANISH -> R.string.settings_language_changed_es
                     LocalePreference.ITALIAN -> R.string.settings_language_changed_it
+                    LocalePreference.PORTUGUESE_BRAZIL -> R.string.settings_language_changed_pt_br
+                    LocalePreference.DUTCH -> R.string.settings_language_changed_nl
                     LocalePreference.SYSTEM -> null
                 }
                 // `announceForAccessibility` est déprécié et reste le seul moyen d'annoncer un
@@ -877,6 +879,8 @@ private fun libelleDeLangue(value: LocalePreference): Int = when (value) {
     LocalePreference.GERMAN -> R.string.settings_language_de
     LocalePreference.SPANISH -> R.string.settings_language_es
     LocalePreference.ITALIAN -> R.string.settings_language_it
+    LocalePreference.PORTUGUESE_BRAZIL -> R.string.settings_language_pt_br
+    LocalePreference.DUTCH -> R.string.settings_language_nl
 }
 
 /**

@@ -43,13 +43,28 @@ fun rememberNoteDateFormatter(): (Instant) -> String {
  * Portuguese months (found while adding German, Spanish and Italian, 2026-09-25).
  */
 internal fun formateurDeDate(locale: Locale): DateTimeFormatter {
-    val parlee = if (locale.language in MOTIFS_DE_DATE) locale else Locale.ENGLISH
-    return DateTimeFormatter.ofPattern(MOTIFS_DE_DATE.getValue(parlee.language), parlee)
+    val cle = cleDeLangue(locale, MOTIFS_DE_DATE)
+    val parlee = if (cle != null) locale else Locale.ENGLISH
+    return DateTimeFormatter.ofPattern(MOTIFS_DE_DATE.getValue(cle ?: "en"), parlee)
 }
 
 /**
+ * The key of [motifs] that [locale] speaks, or null: its full tag, then its language alone, then any key
+ * of the same language — "de-AT" → "de", "nl-BE" → "nl", "pt-PT" → "pt-BR".
+ *
+ * The last step follows Android's own choice of resources (7.0 and later): a phone in European
+ * Portuguese, with no `values-pt`, is shown `values-pt-rBR` — Portuguese screens, so Portuguese dates.
+ * A first version sent it to English, and so put English dates under Portuguese screens (i18n audit of
+ * 3.6.0).
+ */
+internal fun cleDeLangue(locale: Locale, motifs: Map<String, String>): String? =
+    locale.toLanguageTag().takeIf { it in motifs }
+        ?: locale.language.takeIf { it in motifs }
+        ?: motifs.keys.firstOrNull { Locale.forLanguageTag(it).language == locale.language }
+
+/**
  * One pattern per language of the app (`LocalePreference.LANGUES`, checked by a test). French and
- * English are 2.0.9's; German, Spanish and Italian keep its order — day, month, year, 24-hour time.
+ * English are 2.0.9's; the others keep its order — day, month, year, 24-hour time.
  */
 internal val MOTIFS_DE_DATE = mapOf(
     "fr" to "dd MMM yyyy · HH:mm",
@@ -57,6 +72,8 @@ internal val MOTIFS_DE_DATE = mapOf(
     "de" to "d. MMM yyyy · HH:mm",
     "es" to "d MMM yyyy · HH:mm",
     "it" to "d MMM yyyy · HH:mm",
+    "pt-BR" to "d MMM yyyy · HH:mm",
+    "nl" to "d MMM yyyy · HH:mm",
 )
 
 /**

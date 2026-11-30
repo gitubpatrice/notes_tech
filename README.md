@@ -4,11 +4,11 @@
 
 🇫🇷 [Version française](README.fr.md)
 
-**v3.5.0 — November 2026** · [Privacy policy](PRIVACY.md) · [Terms of use](TERMS.md) · [Security](SECURITY.md)
+**v3.6.0 — December 2026** · [Privacy policy](PRIVACY.md) · [Terms of use](TERMS.md) · [Security](SECURITY.md)
 
 Encrypted Markdown note-taking app for Android, written in **Kotlin** with Jetpack Compose.
-**100% local, no Internet permission.** Interface in **English, French, German, Italian and
-Spanish**. Per-folder vaults (Argon2id passphrase or Keystore-bound PIN), an app lock with PIN and
+**100% local, no Internet permission.** Interface in **English, French, German, Italian, Spanish,
+Brazilian Portuguese and Dutch**. Per-folder vaults (Argon2id passphrase or Keystore-bound PIN), an app lock with PIN and
 strong biometrics, FTS5 full-text search, on-device Whisper voice dictation, `[[note]]` backlinks,
 notes read as cards in their colour, multi-step panic mode.
 
@@ -19,6 +19,30 @@ sensitive or dense notes without them ever leaving their phone.
 technically unable to send anything, and you can check that in its manifest.**
 
 ---
+
+## What's new in 3.6.0
+
+- **Brazilian Portuguese and Dutch**, chosen in Settings › Language, with the privacy policy, the
+  terms and the store listing. The Brazilian Portuguese interface and store listing were translated
+  by [TraduxBR](https://github.com/TraduxBR) ([#81](https://github.com/gitubpatrice/notes_tech/pull/81)),
+  thank you! Dutch, and the Brazilian Portuguese legal pages, were translated with machine
+  assistance and are not yet reviewed by a native speaker: corrections are welcome in the
+  [issues](https://github.com/gitubpatrice/notes_tech/issues). The legal pages say, in every
+  language, that the French version prevails.
+- **Build**: Android Gradle Plugin 9.5.2, Gradle 9.9.2, KSP 2.3.14. Nothing else changes: still no
+  network permission, the same four permissions.
+
+## What's new in 3.5.0
+
+- **Checklists**: a box is ticked with a tap while reading; ⋮ › Checklist puts boxes in front of the
+  lines, or takes them away; Enter continues a list, Enter on an empty item ends it.
+- **Home screen**: Settings › Home screen opens the app on All notes or on the Inbox
+  ([#59](https://github.com/gitubpatrice/notes_tech/issues/59)).
+- **A search of its own in the Archive**
+  ([#72](https://github.com/gitubpatrice/notes_tech/issues/72)); Back in the Archive returns to the
+  list shown before, instead of closing the app.
+- **Fixed**: export and backup say they leave out notes with a lifetime; the quick drop says when a
+  paste or a title is too long; a text or file shared to Notes Tech is read within a time limit.
 
 ## What's new in 3.4.0
 

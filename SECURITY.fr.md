@@ -2,7 +2,7 @@
 
 *English version: [SECURITY.md](SECURITY.md)*
 
-**Version actuelle : v3.5.0 — novembre 2026.** Notes Tech 3.0 est une réécriture en Kotlin. Le journal
+**Version actuelle : v3.6.0 — décembre 2026** (deux langues et outils de construction, aucun changement de sécurité). Notes Tech 3.0 est une réécriture en Kotlin. Le journal
 de sécurité des versions Flutter 1.x et 2.x est conservé tel quel, dans
 [`SECURITY.fr.md` au tag v2.0.9](https://github.com/gitubpatrice/notes_tech/blob/v2.0.9/SECURITY.fr.md).
 

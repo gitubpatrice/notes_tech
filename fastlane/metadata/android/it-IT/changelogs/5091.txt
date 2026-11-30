@@ -1,0 +1,1 @@
+Novità: portoghese brasiliano, tradotto da TraduxBR, e olandese, tradotto con l'aiuto della traduzione automatica e non ancora rivisto da un madrelingua (correzioni benvenute su GitHub). A scelta nelle Impostazioni, con l'informativa sulla privacy, le condizioni e la scheda. Dietro le quinte: Android Gradle Plugin 9.5.2, Gradle 9.9.2, KSP 2.3.14.

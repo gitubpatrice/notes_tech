@@ -1,0 +1,1035 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Brazilian Portuguese strings, translated by TraduxBR (PR #81, 2026-11-28), shipped in 3.6.0. Not
+  generated: written here. The comments below are the English file's, kept by the translator.
+
+  Same names, same order, same arguments as `values/strings.xml`: LanguesDeLApplicationTest fails on a
+  missing or extra name, a different argument, or a missing plural form. Plurals: one, many (exact
+  millions, "%1$d de notas", added for 3.6.0), other. The language names stay in their own language,
+  identical in every file. This vocabulary (Modo de emergência, Envio rápido, Nota lacrada,
+  frase-senha, Prazo de validade) is also the one of raw-pt-rBR and fastlane/pt-BR.
+-->
+<resources>
+
+    <!-- ── Commun — boutons et libellés partagés ───────────────────────── -->
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_ok">OK</string>
+    <string name="common_no_picker">Nenhum app neste dispositivo pode selecionar um arquivo.</string>
+    <string name="common_close">Fechar</string>
+    <string name="common_delete">Excluir</string>
+    <string name="common_remove">Remover</string>
+    <string name="common_rename">Renomear</string>
+    <string name="common_share">Compartilhar</string>
+    <string name="common_error">Erro</string>
+    <string name="common_loading">Carregando…</string>
+    <string name="common_validate">Confirmar</string>
+    <string name="common_restore">Restaurar</string>
+    <!-- Ajout du portage : Compose pose une fleche de retour la ou Flutter s'appuie sur le
+         retour implicite de l'AppBar. « Fermer » decrivait mal ce geste. -->
+    <string name="common_back">Voltar</string>
+    <!--
+      Ajout du portage, et REPARATION d'une divergence : le bouton ⋮ de l'accueil portait
+      « Reglages » comme description, c'est-a-dire le nom d'UNE des deux entrees de son menu. Un
+      lecteur d'ecran annoncait donc « Reglages, bouton » pour un bouton qui ouvre un menu.
+      L'application publiee y met « moreButtonTooltip », la chaine de la plateforme
+      (home_screen.dart:361). Compose n'expose pas d'equivalent public : d'ou cette chaine.
+      Cf. 04-PIEGES.md §73.
+    -->
+    <string name="common_more_options">Mais opções</string>
+    <!--
+      Port addition (2026-09-24): the wait imposed after too many wrong attempts, for a vault and
+      for the app lock. notes_tech 2.0.9 removed `common_error_with`, through which the vault
+      sheets showed "Error: 12 s"; it shows "Vault locked." instead, which drops how long to wait.
+    -->
+    <plurals name="common_retry_in_seconds">
+        <item quantity="one">Muitas tentativas. Tente novamente em %1$d segundo.</item>
+        <item quantity="many">Muitas tentativas. Tente novamente em %1$d de segundos.</item>
+        <item quantity="other">Muitas tentativas. Tente novamente em %1$d segundos.</item>
+    </plurals>
+    <plurals name="common_retry_in_minutes">
+        <item quantity="one">Muitas tentativas. Tente novamente em %1$d minuto.</item>
+        <item quantity="many">Muitas tentativas. Tente novamente em %1$d de minutos.</item>
+        <item quantity="other">Muitas tentativas. Tente novamente em %1$d minutos.</item>
+    </plurals>
+
+    <!-- ── Écran de démarrage ──────────────────────────────────────────── -->
+    <string name="splash_tagline">Proteção máxima\npara suas notas.</string>
+    <string name="splash_skip_hint">Toque na tela para continuar</string>
+    <string name="splash_logo_content_description">Logotipo do Notes Tech</string>
+    <string name="splash_semantics_label">Tela inicial do Notes Tech</string>
+
+    <!-- ── Accueil — liste des notes ───────────────────────────────────── -->
+    <string name="home_all_notes">Todas as notas</string>
+    <string name="home_folders">Pastas</string>
+    <string name="home_new_note">Nova nota</string>
+    <string name="home_search_hint">Pesquisar nota</string>
+    <string name="home_search_archive_hint">Pesquisar no arquivo</string>
+    <string name="home_no_notes">Nenhuma nota ainda</string>
+    <string name="home_no_notes_in">Nenhuma nota nesta pasta</string>
+    <string name="home_start_writing">Toque no botão + para criar sua primeira nota.</string>
+    <string name="home_sort_mode">Ordenar</string>
+    <string name="home_sort_recent_first">Modificadas — mais recentes primeiro</string>
+    <string name="home_sort_old_first">Modificadas — mais antigas primeiro</string>
+    <string name="home_sort_created_recent_first">Criadas — mais recentes primeiro</string>
+    <string name="home_sort_created_old_first">Criadas — mais antigas primeiro</string>
+    <string name="home_sort_alpha_asc">A → Z</string>
+    <string name="home_sort_alpha_desc">Z → A</string>
+    <string name="home_folder_inbox">Caixa de entrada</string>
+    <string name="home_unpin">Desafixar</string>
+    <string name="home_unfav">Remover dos favoritos</string>
+    <plurals name="home_vault_lost_banner">
+        <item quantity="one">%1$d nota do cofre perdeu as alterações mais recentes (o cofre foi bloqueado durante o salvamento).</item>
+        <item quantity="many">%1$d de notas do cofre perderam as alterações mais recentes (o cofre foi bloqueado durante o salvamento).</item>
+        <item quantity="other">%1$d notas do cofre perderam as alterações mais recentes (o cofre foi bloqueado durante o salvamento).</item>
+    </plurals>
+    <string name="home_announce_vault_unlocked">Cofre desbloqueado</string>
+    <string name="home_vault_create_error">Falha ao criar o cofre: %1$s</string>
+    <string name="home_note_created_in_inbox">Nota criada na Caixa de entrada</string>
+    <string name="home_load_error">Ocorreu um erro durante o carregamento.</string>
+
+    <!-- ── Tiroir des dossiers ─────────────────────────────────────────── -->
+    <string name="drawer_trash">Lixeira</string>
+    <string name="drawer_remove_vault_protection">Remover proteção</string>
+    <string name="drawer_remove_vault_protection_subtitle">Manter a pasta e descriptografar suas notas</string>
+    <string name="drawer_header_folders">PASTAS</string>
+    <string name="drawer_new_folder">Nova pasta</string>
+    <string name="drawer_folder_options">Opções da pasta</string>
+    <string name="drawer_convert_to_vault">Ativar cofre</string>
+    <string name="drawer_convert_to_vault_subtitle">Bloquear esta pasta com uma frase-senha ou PIN</string>
+    <string name="drawer_lock_now">Bloquear agora</string>
+    <string name="drawer_lock_now_subtitle">Bloqueia novamente o cofre descriptografado</string>
+
+    <!-- ── Dossiers — création, renommage, suppression, protection ─────── -->
+    <string name="folder_create_title">Nova pasta</string>
+    <string name="folder_create_field">Nome da pasta</string>
+    <string name="folder_rename_title">Renomear pasta</string>
+    <string name="folder_rename_field">Novo nome</string>
+    <string name="folder_delete_title">Excluir pasta?</string>
+    <string name="folder_delete_choice_body">O que fazer com as notas de “%1$s”?</string>
+    <string name="folder_remove_vault_title">Remover a proteção do cofre?</string>
+    <string name="folder_remove_vault_body">As notas de \"%1$s\" serão descriptografadas e gravadas no banco de dados sem criptografia. A pasta e seu conteúdo serão mantidos, mas deixarão de ser protegidos por uma frase-senha. Esta ação é irreversível: as notas terão ficado sem criptografia, mesmo que você proteja a pasta novamente depois.</string>
+    <string name="folder_remove_vault_confirm">Descriptografar e remover</string>
+    <plurals name="folder_remove_vault_done">
+        <item quantity="one">%1$d nota descriptografada. Esta pasta não é mais um cofre.</item>
+        <item quantity="many">%1$d de notas descriptografadas. Esta pasta não é mais um cofre.</item>
+        <item quantity="other">%1$d notas descriptografadas. Esta pasta não é mais um cofre.</item>
+    </plurals>
+    <string name="folder_delete_vault_choice_body">\"%1$s\" é um cofre. Mover suas notas para a Caixa de entrada descriptografa todas elas e as grava no banco de dados sem criptografia nem proteção por frase-senha. Esta ação é irreversível: elas terão ficado sem criptografia, mesmo que você as coloque novamente em um cofre depois.</string>
+    <string name="folder_delete_permanent">Excluir permanentemente</string>
+    <string name="folder_delete_move_to_inbox">Mover para a Caixa de entrada</string>
+    <string name="folder_delete_move_to_inbox_vault">Descriptografar e mover</string>
+    <string name="folder_delete_cancelled_error">Exclusão cancelada: %1$s</string>
+    <string name="folder_convert_progress_title">Convertendo cofre…</string>
+    <string name="folder_convert_progress_body">Criptografando novamente as notas bloqueadas.</string>
+    <!-- ⚠️⚠️ REECRITURE, pas un ajout : voir REMPLACEES. La version Flutter ecrit « {n} note(s) »,
+         le contournement qu'on emploie quand on n'a pas de pluriel — et Android en a un. -->
+    <plurals name="folder_delete_decrypt_failed">
+        <item quantity="one">Não foi possível descriptografar %1$d nota.</item>
+        <item quantity="many">Não foi possível descriptografar %1$d de notas.</item>
+        <item quantity="other">Não foi possível descriptografar %1$d notas.</item>
+    </plurals>
+
+    <!-- Ajouts du portage : SUPPRIMER un dossier a une consequence qu'on ne VOIT pas.
+         Renommer ou creer se lit dans le tiroir, sous les yeux de l'utilisateur, et n'a donc
+         besoin d'aucun message — c'est le choix de l'application publiee, et il se tient.
+         Supprimer, non : le dossier disparait de l'ecran, mais le sort de ses notes — deplacees
+         vers la boite de reception, ou detruites avec lui — n'apparait nulle part. Le publie se
+         taisait sur les deux. Cf. 04-PIEGES.md §97. -->
+    <string name="folder_deleted">Pasta excluída.</string>
+    <plurals name="folder_deleted_notes_moved">
+        <item quantity="one">Pasta excluída; %1$d nota movida para a Caixa de entrada.</item>
+        <item quantity="many">Pasta excluída; %1$d de notas movidas para a Caixa de entrada.</item>
+        <item quantity="other">Pasta excluída; %1$d notas movidas para a Caixa de entrada.</item>
+    </plurals>
+    <plurals name="folder_deleted_notes_removed">
+        <item quantity="one">Pasta excluída junto com %1$d nota.</item>
+        <item quantity="many">Pasta excluída junto com %1$d de notas.</item>
+        <item quantity="other">Pasta excluída junto com %1$d notas.</item>
+    </plurals>
+
+    <!-- ── Éditeur de note ─────────────────────────────────────────────── -->
+    <string name="note_untitled">Sem título</string>
+    <string name="note_editor_title">Título</string>
+    <string name="note_editor_content">Digite sua nota (Markdown compatível)</string>
+    <string name="note_editor_saved">Salvo</string>
+    <string name="note_editor_saving">Salvando…</string>
+    <string name="note_editor_tooltip_pin">Fixar nota</string>
+    <string name="note_editor_tooltip_fav">Marcar como favorita</string>
+    <string name="note_editor_tooltip_insert_link">Inserir link interno [[Título]]</string>
+    <string name="note_editor_tooltip_more">Mais ações</string>
+    <string name="note_editor_tooltip_dictate">Ditado por voz</string>
+    <string name="note_editor_tooltip_done">Concluído</string>
+    <string name="note_editor_menu_export">Exportar para Markdown</string>
+    <string name="note_editor_menu_trash">Mover para a lixeira</string>
+    <string name="note_editor_backlinks">Notas com links para esta</string>
+    <string name="note_editor_backlink_dangling">Link para nota inexistente: %1$s</string>
+    <string name="note_editor_announce_saved_success">Nota salva</string>
+    <string name="note_editor_outgoing_links">Links (%1$d)</string>
+    <string name="note_card_locked">🔒 Nota bloqueada</string>
+    <string name="note_editor_error_not_found">Nota não encontrada</string>
+    <string name="note_editor_error_vault_folder_missing">Pasta do cofre não encontrada</string>
+    <string name="note_editor_error_vault_wiped">O cofre foi apagado automaticamente após muitas tentativas incorretas. As notas desta pasta foram perdidas permanentemente.</string>
+    <string name="note_editor_error_vault_relocked">O cofre foi bloqueado novamente. Reabra a nota para tentar de novo.</string>
+    <string name="note_editor_error_load_generic">Ocorreu um erro durante o carregamento.</string>
+    <string name="note_editor_error_vault_relocked_during_edit">O cofre foi bloqueado durante a edição. Reabra a nota para continuar.</string>
+    <string name="note_editor_error_save_failed">Falha ao salvar</string>
+    <string name="note_editor_copied_to_clipboard">Copiado para a área de transferência</string>
+    <string name="note_editor_export_failed">Falha na exportação: %1$s</string>
+    <string name="note_editor_moved">Nota movida</string>
+    <!-- Long press on a note in a list (3.1.0) -->
+    <string name="note_moved_to_trash">Nota movida para a lixeira</string>
+    <string name="common_undo">Desfazer</string>
+    <!-- 3.3.0: the archive, and the selection of the lists. -->
+    <string name="drawer_archive">Arquivo</string>
+    <string name="archive_title">Arquivo</string>
+    <string name="archive_empty_title">Nenhuma nota arquivada</string>
+    <string name="archive_empty_subtitle">As notas arquivadas ficam aqui, fora das suas listas. Para arquivar uma nota, mantenha-a pressionada e toque em Arquivar.</string>
+    <string name="note_archive">Arquivar</string>
+    <string name="note_unarchive">Desarquivar</string>
+    <string name="note_editor_archived">Nota arquivada</string>
+    <string name="note_editor_unarchived">Nota desarquivada</string>
+    <string name="note_select">Selecionar</string>
+    <string name="note_deselect">Desmarcar</string>
+    <string name="selection_close">Cancelar seleção</string>
+    <string name="selection_select_all">Selecionar tudo</string>
+    <string name="selection_pin">Fixar</string>
+    <plurals name="selection_count">
+        <item quantity="one">%1$d selecionada(s)</item>
+        <item quantity="many">%1$d selecionada(s)</item>
+        <item quantity="other">%1$d selecionada(s)</item>
+    </plurals>
+    <plurals name="notes_archived">
+        <item quantity="one">%1$d nota arquivada</item>
+        <item quantity="many">%1$d de notas arquivadas</item>
+        <item quantity="other">%1$d notas arquivadas</item>
+    </plurals>
+    <plurals name="notes_unarchived">
+        <item quantity="one">%1$d nota desarquivada</item>
+        <item quantity="many">%1$d de notas desarquivadas</item>
+        <item quantity="other">%1$d notas desarquivadas</item>
+    </plurals>
+    <plurals name="notes_moved_to_trash">
+        <item quantity="one">%1$d nota movida para a lixeira</item>
+        <item quantity="many">%1$d de notas movidas para a lixeira</item>
+        <item quantity="other">%1$d notas movidas para a lixeira</item>
+    </plurals>
+    <plurals name="notes_restored">
+        <item quantity="one">%1$d nota restaurada</item>
+        <item quantity="many">%1$d de notas restauradas</item>
+        <item quantity="other">%1$d notas restauradas</item>
+    </plurals>
+    <plurals name="notes_moved">
+        <item quantity="one">%1$d nota movida</item>
+        <item quantity="many">%1$d de notas movidas</item>
+        <item quantity="other">%1$d notas movidas</item>
+    </plurals>
+    <plurals name="notes_delete_forever_title">
+        <item quantity="one">Excluir %1$d nota permanentemente?</item>
+        <item quantity="many">Excluir %1$d de notas permanentemente?</item>
+        <item quantity="other">Excluir %1$d notas permanentemente?</item>
+    </plurals>
+    <plurals name="notes_delete_forever_body">
+        <item quantity="one">Esta nota (%1$d) será apagada permanentemente. Esta ação não pode ser desfeita.</item>
+        <item quantity="many">Estas %1$d de notas serão apagadas permanentemente. Esta ação não pode ser desfeita.</item>
+        <item quantity="other">Estas %1$d notas serão apagadas permanentemente. Esta ação não pode ser desfeita.</item>
+    </plurals>
+    <plurals name="notes_exit_vault_title">
+        <item quantity="one">Mover %1$d nota para fora do cofre?</item>
+        <item quantity="many">Mover %1$d de notas para fora do cofre?</item>
+        <item quantity="other">Mover %1$d notas para fora do cofre?</item>
+    </plurals>
+    <plurals name="notes_exit_vault_body">
+        <item quantity="one">O conteúdo será descriptografado e armazenado sem criptografia no banco de dados, sem proteção por senha. Irreversível: esta nota (%1$d) ficará fora da criptografia, mesmo que você a mova novamente para um cofre depois.</item>
+        <item quantity="many">Os conteúdos serão descriptografados e armazenados sem criptografia no banco de dados, sem proteção por senha. Irreversível: estas %1$d de notas ficarão fora da criptografia, mesmo que você as mova novamente para um cofre depois.</item>
+        <item quantity="other">Os conteúdos serão descriptografados e armazenados sem criptografia no banco de dados, sem proteção por senha. Irreversível: estas %1$d notas ficarão fora da criptografia, mesmo que você as mova novamente para um cofre depois.</item>
+    </plurals>
+    <!-- A note's colour in the lists (3.1.0) -->
+    <string name="note_editor_menu_color">Cor</string>
+    <string name="note_color_title">Cor da nota</string>
+    <string name="note_color_vault_hint">Exibida na lista somente enquanto o cofre estiver desbloqueado.</string>
+    <string name="note_color_none">Sem cor</string>
+    <string name="note_color_yellow">Amarelo</string>
+    <string name="note_color_orange">Laranja</string>
+    <string name="note_color_green">Verde</string>
+    <string name="note_color_teal">Verde-azulado</string>
+    <string name="note_color_blue">Azul</string>
+    <string name="note_color_purple">Roxo</string>
+    <string name="note_color_pink">Rosa</string>
+    <string name="note_color_gray">Cinza</string>
+    <string name="note_editor_move_failed">Falha ao mover: %1$s</string>
+    <string name="note_editor_exit_vault_title">Mover nota para fora do cofre?</string>
+    <string name="note_editor_exit_vault_body">O conteúdo será descriptografado e armazenado sem criptografia no banco de dados, sem proteção por senha. Irreversível: esta nota ficará fora da criptografia, mesmo que você a mova novamente para um cofre depois.</string>
+    <string name="note_editor_exit_vault_confirm">Sair do cofre</string>
+    <string name="note_editor_menu_copy_markdown">Copiar Markdown</string>
+    <string name="note_editor_content_hint">Escreva em Markdown… ([[Título]] para criar um link)</string>
+    <string name="note_editor_mode_edit">Editar</string>
+    <string name="note_editor_preview_empty">Nada para visualizar ainda.</string>
+    <!--
+      Ajout du portage : la note publiee copiait une chaine vide, ce qui EFFACE ce que
+      l'utilisateur avait dans son presse-papiers. Meme decision que l'archive vide qui ne se
+      partage plus.
+    -->
+    <string name="note_editor_copy_empty">Nada para copiar: esta nota está vazia</string>
+    <string name="note_editor_copy_failed">Não foi possível copiar: a área de transferência recusou o texto, provavelmente por ser muito longo.</string>
+    <!--
+      Ajout du portage. La feuille de deplacement reutilisait `note_card_locked` pour signaler
+      un dossier coffre : elle disait donc « Note verrouillee » a propos d un DOSSIER, sur
+      l ecran ou l on choisit ou envoyer une note. L application publiee, elle, ne signale le
+      coffre que par une icone — invisible a un lecteur d ecran. Cette chaine dit la bonne
+      chose et dit la CONSEQUENCE, qui est la raison d etre du signal.
+    -->
+    <string name="move_to_folder_vault">Pasta do cofre: a nota será criptografada</string>
+    <string name="note_editor_menu_move">Mover para outra pasta</string>
+    <string name="move_to_folder_title">Mover para outra pasta</string>
+    <!--
+      Port addition (2026-09-24): the note info panel. Planned for notes_tech after issue #10
+      (dates of creation and modification), never shipped there. Read-only; the counts are taken
+      from the text on screen, so a vault note is counted as the user reads it.
+    -->
+    <string name="note_editor_menu_info">Informações</string>
+    <string name="note_editor_menu_find">Localizar na nota</string>
+    <!-- D-048 (3.5.0): puts a task box on the lines of the cursor or the selection, or takes it off. -->
+    <string name="note_editor_menu_checklist">Lista de tarefas</string>
+    <string name="note_find_previous">Ocorrência anterior</string>
+    <string name="note_find_next">Próxima ocorrência</string>
+    <string name="note_find_close">Fechar pesquisa</string>
+    <string name="note_find_count_description">Ocorrência %1$d de %2$d</string>
+    <string name="note_find_count_more_description">Ocorrência %1$d de mais de %2$d</string>
+    <string name="note_find_none">Nenhuma ocorrência</string>
+    <string name="note_find_count">%1$d / %2$d</string>
+    <string name="note_find_count_more">%1$d / %2$d+</string>
+    <string name="note_info_title">Informações da nota</string>
+    <string name="note_info_folder">Pasta</string>
+    <string name="note_info_created">Criada em</string>
+    <string name="note_info_modified">Última modificação</string>
+    <string name="note_info_words">Palavras</string>
+    <string name="note_info_characters">Caracteres</string>
+    <string name="note_info_characters_hint">Inclui espaços; não inclui quebras de linha</string>
+    <!--
+      Port additions (2026-09-25): the Markdown preview (D-024). A task box is read by a screen
+      reader as its state — notes_tech 2.0.9 draws the icon with no label, so TalkBack said nothing
+      of it. And a web link that no app can open says so, instead of doing nothing when tapped.
+    -->
+    <string name="note_preview_task_done">Concluído</string>
+    <string name="note_preview_task_open">A fazer</string>
+    <string name="note_preview_link_no_app">Nenhum app neste dispositivo pode abrir este link.</string>
+    <!-- Above a note the preview does not parse: too long, or shaped so that parsing it would
+         freeze the screen (MarkdownPreviewReader). Says why the text below is not formatted. -->
+    <string name="note_preview_as_written">Muito longo ou complexo para visualizar: exibido como foi escrito.</string>
+    <!-- A note a [[Title]] link would create, in the preview or the links panel, could not be
+         created. notes_tech 2.0.9 says "Vault creation failed" here, of any note, in a vault or not. -->
+    <string name="note_editor_link_create_failed">Não foi possível criar a nota vinculada: %1$s</string>
+    <!-- In the [[ sheet, when the search itself failed (a vault locked meanwhile): nothing is
+         offered, creation included, since the search could not see whether the note exists. -->
+    <string name="link_autocomplete_failed">Não foi possível pesquisar suas notas.</string>
+
+    <!-- ── Liens [[titre]] — autocomplétion ────────────────────────────── -->
+    <string name="link_autocomplete_title">Inserir link</string>
+    <string name="link_autocomplete_hint">Título da nota para vincular</string>
+    <string name="link_autocomplete_empty">Nenhuma nota correspondente.</string>
+    <string name="link_autocomplete_create_new">Criar uma nova nota “%1$s”</string>
+
+    <!-- ── Recherche ───────────────────────────────────────────────────── -->
+    <string name="search_title">Pesquisar</string>
+    <string name="search_hint">Palavra-chave, título ou conteúdo da nota…</string>
+    <string name="search_empty">Nenhum resultado</string>
+    <string name="search_try_other">Tente outra palavra-chave.</string>
+    <string name="search_clear">Limpar pesquisa</string>
+    <string name="search_empty_title">Digite para pesquisar</string>
+    <string name="search_empty_subtitle_fts" formatted="false">Pesquisa de texto completo instantânea e 100% local.</string>
+    <string name="search_error_generic">Ocorreu um erro.</string>
+
+    <!-- ── Corbeille ───────────────────────────────────────────────────── -->
+    <string name="trash_title">Lixeira</string>
+    <string name="trash_empty_title">A lixeira está vazia</string>
+    <string name="trash_empty_subtitle">As notas excluídas aparecem aqui antes da remoção permanente.</string>
+    <string name="trash_retention_notice">As notas na lixeira são excluídas automaticamente após %1$d dias.</string>
+    <string name="trash_restored">Nota restaurada</string>
+    <string name="trash_delete_forever">Excluir permanentemente</string>
+    <string name="trash_delete_forever_title">Excluir permanentemente?</string>
+    <string name="trash_delete_forever_body">Esta nota será apagada permanentemente. Esta ação não pode ser desfeita.</string>
+    <string name="trash_deleted_forever">Nota excluída permanentemente</string>
+    <string name="trash_empty_all">Esvaziar lixeira</string>
+    <string name="trash_empty_all_confirm">Excluir permanentemente todas as notas da lixeira? Esta ação não pode ser desfeita.</string>
+    <!--
+      Ecart assume avec l'application publiee : elle affiche « Note supprimee definitivement » au
+      singulier apres avoir vide une corbeille de douze notes (trash_screen.dart:90). Rapporter le
+      compte mesure est le seul retour honnete apres un geste irreversible.
+    -->
+    <plurals name="trash_emptied">
+        <item quantity="one">%1$d nota excluída permanentemente</item>
+        <item quantity="many">%1$d de notas excluídas permanentemente</item>
+        <item quantity="other">%1$d notas excluídas permanentemente</item>
+    </plurals>
+
+    <!-- ── Coffres — passphrase et code PIN ────────────────────────────── -->
+    <string name="vault_pass_create_title">Criar um cofre</string>
+    <string name="vault_pass_create_body">Escolha uma frase-senha forte para esta pasta. Anote-a e guarde-a em local seguro: se esquecê-la, não será possível recuperar as notas bloqueadas.</string>
+    <string name="vault_pass_field">Frase-senha</string>
+    <string name="vault_pass_confirm_field">Confirmar frase-senha</string>
+    <string name="vault_pass_min_length">Mínimo de %1$d caracteres.</string>
+    <string name="vault_pass_mismatch">As frases-senha não coincidem.</string>
+    <string name="vault_pass_warning_lost">Se você esquecer esta frase-senha, as notas bloqueadas nesta pasta serão IRRECUPERÁVEIS. O Notes Tech não armazena a frase-senha nem pode recuperá-la.</string>
+    <string name="vault_pass_create_action">Criar cofre</string>
+    <string name="vault_pass_unlock_title">Desbloquear cofre</string>
+    <string name="vault_pass_unlock_body">Digite a frase-senha da pasta “%1$s”.</string>
+    <string name="vault_pass_wrong">Frase-senha incorreta.</string>
+    <string name="vault_pass_deriving">Derivação Argon2id em andamento…</string>
+    <string name="vault_pass_unlock_action">Desbloquear</string>
+    <string name="vault_pin_create_title">Criar cofre com PIN</string>
+    <string name="vault_pin_confirm_field">Confirmar PIN</string>
+    <string name="vault_pin_mismatch">Os PINs não coincidem.</string>
+    <string name="vault_pin_too_short">O PIN deve ter de %1$d a %2$d dígitos.</string>
+    <string name="vault_pin_warning_wipe">Aviso: 5 tentativas consecutivas de PIN incorreto apagarão permanentemente as notas bloqueadas nesta pasta.</string>
+    <string name="vault_pin_unlock_title">Desbloquear cofre (PIN)</string>
+    <string name="vault_pin_unlock_body">PIN da pasta “%1$s”.</string>
+    <string name="vault_pin_wrong">PIN incorreto.</string>
+    <string name="vault_pin_attempts_left">Tentativas restantes: %1$d</string>
+    <string name="vault_pin_wiped">Muitas tentativas — o cofre foi apagado.</string>
+    <string name="vault_pin_digits_announce">%1$d de %2$d dígitos inseridos</string>
+    <string name="vault_pin_key_label">Tecla %1$s</string>
+    <string name="vault_pin_key_delete">Apagar último dígito</string>
+    <string name="vault_mode_choose">Escolher método de desbloqueio</string>
+    <string name="vault_mode_passphrase">Frase-senha</string>
+    <string name="vault_mode_passphrase_desc">Recomendado. Derivação mais lenta, mas resistente a ataques de força bruta fora do dispositivo.</string>
+    <string name="vault_mode_pin">PIN (4 a 6 dígitos)</string>
+    <string name="vault_mode_pin_desc">Mais rápido. Apagamento automático após 5 falhas. Segurança vinculada ao dispositivo (Keystore).</string>
+    <string name="vault_convert_partial_fail">Não foi possível converter %1$d de %2$d notas.</string>
+    <string name="vault_convert_success">Cofre ativado.</string>
+    <string name="vault_convert_success_with_count">Cofre ativado. %1$d nota(s) criptografada(s).</string>
+    <string name="vault_convert_impossible">Falha na conversão: %1$s</string>
+    <!-- Ajout du portage : la version publiee n'offre pas d'annuler pendant la derivation, donc
+         elle n'a pas cette course a annoncer. Ici l'annulation peut arriver APRES l'ecriture du
+         materiel du coffre : le dossier EST un coffre, et le taire serait le defaut que
+         `onConversionIncomplete` a deja ferme une fois — un cadenas dont personne ne dit qu'il ne
+         protege pas encore. -->
+    <string name="vault_convert_escaped_cancellation">Cancelamento tardio: esta pasta agora é um cofre. Suas notas serão criptografadas na primeira vez que você a abrir.</string>
+    <!--
+      Port additions (2026-09-25): when a PIN vault's key is gone. Removing the screen lock deletes
+      it (measured on API 34), and 2.0.9 then says "Vault locked." for ever; if Android invalidates
+      it instead, 2.0.9 says "Too many attempts" to someone who typed one correct PIN. Each case
+      gets its own sentence, and the mode chooser warns before it happens: appended to
+      `vault_mode_pin_desc`, whose terse style it follows.
+    -->
+    <string name="vault_pin_key_missing">A chave deste cofre não foi encontrada neste telefone. O Android pode excluí-la, por exemplo, quando o bloqueio de tela é removido. Sem ela, nenhum PIN pode abrir este cofre.</string>
+    <string name="vault_pin_wiped_key_invalidated">O Android invalidou a chave deste cofre: suas notas não podiam mais ser abertas e foram apagadas. Isso não foi causado por PINs incorretos.</string>
+    <string name="vault_mode_pin_screen_lock">Pode deixar de abrir se o bloqueio de tela do telefone for removido.</string>
+    <!-- Security audit of 2026-09-26, K4: before Android 9 the PIN key cannot require an unlocked
+         phone, so a seized phone lets its code be searched offline. Shown there only. -->
+    <string name="vault_mode_pin_old_android">Requer Android 9 ou superior: nas versões anteriores, um PIN não protege o cofre se o telefone for apreendido.</string>
+    <string name="error_vault_pin_needs_android_9">Cofres com PIN exigem Android 9 ou superior: nas versões anteriores, o PIN não protege o cofre se o telefone for apreendido. Use um cofre com frase-senha.</string>
+    <string name="vault_pin_unlock_old_android">Nesta versão do Android, este PIN não protege o cofre se o telefone for apreendido. Para protegê-lo, remova a proteção e transforme a pasta em cofre novamente, usando uma frase-senha.</string>
+    <string name="error_vault_wipe_pending">Não foi possível concluir uma tentativa anterior de apagar o cofre desta pasta: a chave ainda está neste telefone. Tente novamente mais tarde; reiniciar o telefone pode ajudar.</string>
+
+    <!-- ── Réglages ────────────────────────────────────────────────────── -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_section_appearance">Aparência</string>
+    <string name="settings_section_security">Segurança</string>
+    <string name="settings_section_about">Sobre</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_system">Seguir o sistema</string>
+    <string name="settings_language_fr">Français</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_changed_fr">Langue changée en français</string>
+    <string name="settings_language_changed_en">Language switched to English</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Seguir o sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Escuro</string>
+    <!-- D-046 (3.5.0, issue #59): the list the app opens on. %1$s = "All notes", or the Inbox's name. -->
+    <string name="settings_home_start">Tela inicial</string>
+    <string name="settings_home_start_subtitle">%1$s — a partir da próxima abertura</string>
+    <string name="settings_secure_window">Ocultar nos apps recentes</string>
+    <string name="settings_secure_window_subtitle">Impede capturas de tela e oculta a prévia do app na tela de apps recentes do Android.</string>
+    <string name="settings_keyboard_no_learning">Teclado sem aprendizado</string>
+    <string name="settings_keyboard_no_learning_subtitle">Solicita ao teclado que não aprenda o que você digita no Notes Tech. As sugestões continuam disponíveis; o teclado pode ignorar essa solicitação.</string>
+    <string name="shortcut_new_note">Nova nota</string>
+    <string name="shortcut_new_note_long">Nova nota</string>
+    <string name="shortcut_dictation">Ditar</string>
+    <string name="shortcut_dictation_long">Ditar uma nota</string>
+    <string name="depot_title">Envio rápido</string>
+    <string name="depot_explanation">Salvo na Caixa de entrada sem desbloquear o Notes Tech. Nenhum dado armazenado pelo app pode ser lido nesta tela.</string>
+    <string name="depot_text">Texto</string>
+    <string name="depot_action">Enviar</string>
+    <string name="depot_failed">Não foi possível salvar a nota. Seu texto continua aqui.</string>
+    <!-- C-3 (3.5.0): a change refused for its length, a paste above all. %1$,d: the title's bound (200),
+         %2$,d: the text's (500 000), grouped as the language writes numbers. -->
+    <string name="depot_too_long">Não adicionado: texto muito longo. O título aceita até %1$,d caracteres; o conteúdo, até %2$,d.</string>
+    <string name="depot_done">Nota enviada para a Caixa de entrada</string>
+    <string name="depot_discard_title">Descartar este texto?</string>
+    <string name="depot_discard_body">Ele não foi salvo e será perdido quando esta tela for fechada.</string>
+    <string name="depot_discard_confirm">Descartar</string>
+    <string name="note_lifetime">Prazo de validade</string>
+    <string name="lifetime_title">Prazo de validade</string>
+    <string name="lifetime_none">Nenhum — a nota será mantida</string>
+    <string name="lifetime_1h">1 hora</string>
+    <string name="lifetime_24h">24 horas</string>
+    <string name="lifetime_7d">7 dias</string>
+    <string name="lifetime_30d">30 dias</string>
+    <string name="lifetime_after_reading">Após a leitura</string>
+    <string name="lifetime_after_reading_detail">Apagada ao fechá-la depois de abri-la novamente.</string>
+    <string name="lifetime_explanation">Apagada permanentemente quando o prazo terminar, na próxima abertura do app ou retorno à lista — não exatamente no segundo previsto. Não é incluída em backups nem exportações. O prazo segue o relógio do telefone: adiantar a data o encerra.</string>
+    <string name="lifetime_set">Prazo de validade: %1$s</string>
+    <string name="lifetime_read_once_notice">Esta nota será apagada ao fechá-la.</string>
+    <string name="lifetime_left_minutes_short">%1$d min</string>
+    <string name="lifetime_left_hours_short">%1$d h</string>
+    <string name="lifetime_left_days_short">%1$d d</string>
+    <string name="lifetime_soon_short">em breve</string>
+    <string name="lifetime_soon">Será apagada em breve</string>
+    <string name="lifetime_after_reading_phrase">Será apagada após a próxima leitura</string>
+    <plurals name="lifetime_left_minutes">
+        <item quantity="one">Será apagada em %1$d minuto</item>
+        <item quantity="many">Será apagada em %1$d de minutos</item>
+        <item quantity="other">Será apagada em %1$d minutos</item>
+    </plurals>
+    <plurals name="lifetime_left_hours">
+        <item quantity="one">Será apagada em %1$d hora</item>
+        <item quantity="many">Será apagada em %1$d de horas</item>
+        <item quantity="other">Será apagada em %1$d horas</item>
+    </plurals>
+    <plurals name="lifetime_left_days">
+        <item quantity="one">Será apagada em %1$d dia</item>
+        <item quantity="many">Será apagada em %1$d de dias</item>
+        <item quantity="other">Será apagada em %1$d dias</item>
+    </plurals>
+    <string name="note_share_sealed">Compartilhar nota lacrada</string>
+    <string name="home_open_sealed">Abrir nota lacrada</string>
+    <string name="sealed_title">Nota lacrada</string>
+    <string name="sealed_explanation">A nota é criptografada em um arquivo que só pode ser aberto com seu código. Envie o arquivo por qualquer app e compartilhe o código por outro meio — verbalmente ou por mensagem. Quem tiver os dois poderá ler a nota.</string>
+    <string name="sealed_read_once">Leitura única pelo destinatário</string>
+    <string name="sealed_read_once_detail">Apagada após a primeira leitura no Notes Tech do destinatário. Ele ainda poderá manter o arquivo.</string>
+    <string name="sealed_create">Lacrar</string>
+    <string name="sealed_sealing">Lacrando…</string>
+    <string name="sealed_code_label">Código — envie-o por um meio diferente do arquivo:</string>
+    <string name="sealed_code_once">Exibido somente agora; não é armazenado em nenhum lugar.</string>
+    <string name="sealed_copy_code">Copiar código</string>
+    <string name="sealed_share_file">Compartilhar arquivo</string>
+    <string name="sealed_failed">Não foi possível lacrar a nota.</string>
+    <string name="sealed_received_title">Nota lacrada recebida</string>
+    <string name="sealed_received_body">Digite o código recebido por um meio diferente do arquivo.</string>
+    <string name="sealed_code_field">Código</string>
+    <string name="sealed_open">Abrir</string>
+    <string name="sealed_opening">Abrindo…</string>
+    <string name="sealed_error_code">Código incorreto ou arquivo danificado.</string>
+    <string name="sealed_error_malformed">O código contém 24 letras e números.</string>
+    <string name="sealed_error_version">Esta nota lacrada foi criada em uma versão mais recente do Notes Tech. Atualize o app.</string>
+    <string name="sealed_error_unreadable">Não é possível ler esta nota lacrada.</string>
+    <string name="sealed_not_a_sealed_note">Este arquivo não é uma nota lacrada do Notes Tech.</string>
+    <string name="sealed_too_big">Este arquivo é grande demais para ser uma nota lacrada.</string>
+    <string name="settings_vault_auto_lock">Bloqueio automático do cofre</string>
+    <plurals name="settings_vault_auto_lock_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d de minutos</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
+    <string name="settings_vault_auto_lock_never">Nunca</string>
+    <string name="settings_export_all">Exportar todas as minhas notas</string>
+    <!-- C-2 (3.5.0): the export and the backup leave out the notes with a lifetime (D-043): said where they are made. -->
+    <string name="settings_export_subtitle">Gera um arquivo ZIP em Markdown, organizado por pasta. Notas com prazo de validade não são incluídas.</string>
+    <string name="settings_section_export_import">Exportar e importar</string>
+    <string name="settings_import">Importar notas</string>
+    <string name="settings_import_subtitle">Arquivos Markdown ou de texto, ou um ZIP contendo esses arquivos, como uma exportação do Notes Tech.</string>
+    <string name="settings_import_result_title">Importar</string>
+    <string name="settings_import_stopped">A importação atingiu um limite (5.000 arquivos, 100 MB lidos ou 30 milhões de caracteres em notas). O conteúdo restante não foi importado.</string>
+    <string name="settings_import_none">Nenhuma nota foi importada.</string>
+    <string name="settings_import_error">Falha na importação; nada foi importado: %1$s</string>
+    <plurals name="settings_import_done">
+        <item quantity="one">%1$d nota importada.</item>
+        <item quantity="many">%1$d de notas importadas.</item>
+        <item quantity="other">%1$d notas importadas.</item>
+    </plurals>
+    <plurals name="settings_import_ignored">
+        <item quantity="one">%1$d arquivo não foi importado: não é uma nota, não é texto ou é muito grande.</item>
+        <item quantity="many">%1$d de arquivos não foram importados: não são notas, não são texto ou são muito grandes.</item>
+        <item quantity="other">%1$d arquivos não foram importados: não são notas, não são texto ou são muito grandes.</item>
+    </plurals>
+    <plurals name="settings_import_folders_created">
+        <item quantity="one">%1$d pasta criada.</item>
+        <item quantity="many">%1$d de pastas criadas.</item>
+        <item quantity="other">%1$d pastas criadas.</item>
+    </plurals>
+    <plurals name="settings_import_to_inbox">
+        <item quantity="one">%1$d nota foi enviada para a Caixa de entrada: sua pasta tem o nome de um cofre.</item>
+        <item quantity="many">%1$d de notas foram enviadas para a Caixa de entrada: suas pastas têm o nome de um cofre.</item>
+        <item quantity="other">%1$d notas foram enviadas para a Caixa de entrada: suas pastas têm o nome de um cofre.</item>
+    </plurals>
+    <string name="settings_section_backup">Backup criptografado</string>
+    <string name="backup_create">Criar backup</string>
+    <string name="backup_create_subtitle">Suas notas e pastas, incluindo a lixeira, em um único arquivo criptografado. Notas com prazo de validade não são incluídas.</string>
+    <string name="backup_restore">Restaurar backup</string>
+    <string name="backup_restore_subtitle">Restaura o conteúdo do backup. Nada neste telefone é sobrescrito.</string>
+    <string name="backup_create_panic">O modo de emergência não apaga este arquivo: guarde-o em local seguro e exclua-o manualmente quando não precisar mais dele.</string>
+    <string name="backup_code_intro">Anote este código: é a única maneira de abrir o backup. O Notes Tech não o armazena.</string>
+    <string name="backup_code_retype">Digite o código novamente</string>
+    <string name="backup_use_phrase">Usar minha própria frase-senha</string>
+    <string name="backup_use_code">Usar um código gerado</string>
+    <string name="backup_phrase">Frase-senha</string>
+    <string name="backup_phrase_confirm">Confirmar frase-senha</string>
+    <string name="backup_phrase_too_short">Pelo menos %1$d caracteres.</string>
+    <string name="backup_phrase_obvious">Muito fácil de adivinhar: repetições, sequências e senhas comuns não são aceitas.</string>
+    <string name="backup_phrase_mismatch">As frases-senha não coincidem.</string>
+    <string name="backup_save">Salvar</string>
+    <string name="backup_working">Processando…</string>
+    <string name="backup_restore_secret">Código ou frase-senha do backup</string>
+    <string name="backup_restore_check">Continuar</string>
+    <string name="backup_restore_nothing">Não há nada para adicionar deste backup.</string>
+    <string name="backup_restore_deleted_since">As notas excluídas deste telefone desde a criação do backup também serão restauradas.</string>
+    <string name="backup_restore_pin_vault">Cofre com PIN “%1$s”: escolha um novo PIN</string>
+    <string name="backup_restore_pin">Novo PIN</string>
+    <string name="backup_restore_pin_confirm">Confirme o novo PIN</string>
+    <string name="backup_restore_pin_rule">Cada PIN deve ter de %1$d a %2$d dígitos e ser digitado duas vezes, exatamente igual.</string>
+    <string name="backup_restore_do">Restaurar</string>
+    <string name="backup_error_wrong_secret">Este código ou frase-senha não abre o backup, ou o arquivo está danificado. Nada foi restaurado.</string>
+    <string name="backup_error_not_a_backup">Este arquivo não é um backup do Notes Tech.</string>
+    <string name="backup_error_newer">Este backup foi criado em uma versão mais recente do Notes Tech. Atualize o app para restaurá-lo.</string>
+    <string name="backup_error_too_large">Arquivo muito grande: um backup pode ter no máximo 64 MB.</string>
+    <string name="backup_error_readback">Não foi possível ler o arquivo gravado; por isso, ele não foi mantido. Tente outro local.</string>
+    <string name="backup_error_generic">Não foi possível concluir a operação. Tente novamente.</string>
+    <string name="backup_error_vault_closed">O cofre com PIN “%1$s” foi bloqueado durante a operação: nada foi salvo. Abra-o novamente e recomece.</string>
+    <string name="backup_error_changed">O arquivo foi alterado desde a verificação: nada foi restaurado. Selecione-o novamente.</string>
+    <plurals name="backup_create_notes">
+        <item quantity="one">Este backup conterá %1$d nota, incluindo a lixeira.</item>
+        <item quantity="many">Este backup conterá %1$d de notas, incluindo a lixeira.</item>
+        <item quantity="other">Este backup conterá %1$d notas, incluindo a lixeira.</item>
+    </plurals>
+    <plurals name="backup_created">
+        <item quantity="one">Backup salvo: %1$d nota.</item>
+        <item quantity="many">Backup salvo: %1$d de notas.</item>
+        <item quantity="other">Backup salvo: %1$d notas.</item>
+    </plurals>
+    <plurals name="backup_restore_add_notes">
+        <item quantity="one">%1$d nota será adicionada.</item>
+        <item quantity="many">%1$d de notas serão adicionadas.</item>
+        <item quantity="other">%1$d notas serão adicionadas.</item>
+    </plurals>
+    <plurals name="backup_restore_add_folders">
+        <item quantity="one">%1$d pasta será criada.</item>
+        <item quantity="many">%1$d de pastas serão criadas.</item>
+        <item quantity="other">%1$d pastas serão criadas.</item>
+    </plurals>
+    <plurals name="backup_restore_trash">
+        <item quantity="one">Dessas, %1$d está na lixeira, assim como no backup.</item>
+        <item quantity="many">Dessas, %1$d estão na lixeira, assim como no backup.</item>
+        <item quantity="other">Dessas, %1$d estão na lixeira, assim como no backup.</item>
+    </plurals>
+    <plurals name="backup_restore_beside">
+        <item quantity="one">%1$d nota difere da versão neste telefone: será adicionada como cópia, ao lado dela.</item>
+        <item quantity="many">%1$d de notas diferem das versões neste telefone: serão adicionadas como cópias, ao lado delas.</item>
+        <item quantity="other">%1$d notas diferem das versões neste telefone: serão adicionadas como cópias, ao lado delas.</item>
+    </plurals>
+    <plurals name="backup_restore_already">
+        <item quantity="one">%1$d nota já está neste telefone e será mantida como está.</item>
+        <item quantity="many">%1$d de notas já estão neste telefone e serão mantidas como estão.</item>
+        <item quantity="other">%1$d notas já estão neste telefone e serão mantidas como estão.</item>
+    </plurals>
+    <plurals name="backup_restore_ignored">
+        <item quantity="one">%1$d nota foi ignorada: está danificada ou é incompatível com os cofres deste telefone.</item>
+        <item quantity="many">%1$d de notas foram ignoradas: estão danificadas ou são incompatíveis com os cofres deste telefone.</item>
+        <item quantity="other">%1$d notas foram ignoradas: estão danificadas ou são incompatíveis com os cofres deste telefone.</item>
+    </plurals>
+    <plurals name="backup_restored">
+        <item quantity="one">Restaurado: %1$d nota adicionada.</item>
+        <item quantity="many">Restaurado: %1$d de notas adicionadas.</item>
+        <item quantity="other">Restaurado: %1$d notas adicionadas.</item>
+    </plurals>
+    <string name="backup_code_show">Mostrar o código</string>
+    <string name="backup_code_hide">Ocultar o código</string>
+    <string name="backup_secret_show">Mostrar código ou frase-senha</string>
+    <string name="backup_secret_hide">Ocultar código ou frase-senha</string>
+    <plurals name="backup_create_closed_pin">
+        <item quantity="one">Cofre com PIN fechado, excluído junto com suas notas: %1$s. Abra-o primeiro para incluí-lo.</item>
+        <item quantity="many">Cofres com PIN fechados, excluídos junto com suas notas: %1$s. Abra-os primeiro para incluí-los.</item>
+        <item quantity="other">Cofres com PIN fechados, excluídos junto com suas notas: %1$s. Abra-os primeiro para incluí-los.</item>
+    </plurals>
+    <plurals name="backup_create_open_pin">
+        <item quantity="one">Cofre com PIN aberto, salvo com sua chave: %1$s. No arquivo, ele é protegido pelo segredo do backup, não pelo PIN.</item>
+        <item quantity="many">Cofres com PIN abertos, salvos com suas chaves: %1$s. No arquivo, eles são protegidos pelo segredo do backup, não pelo PIN.</item>
+        <item quantity="other">Cofres com PIN abertos, salvos com suas chaves: %1$s. No arquivo, eles são protegidos pelo segredo do backup, não pelo PIN.</item>
+    </plurals>
+    <plurals name="backup_created_left_out">
+        <item quantity="one">%1$d nota excluída: não foi possível transferir seu cofre (um cofre com PIN só pode ser transferido aberto).</item>
+        <item quantity="many">%1$d de notas excluídas: não foi possível transferir seus cofres (um cofre com PIN só pode ser transferido aberto).</item>
+        <item quantity="other">%1$d notas excluídas: não foi possível transferir seus cofres (um cofre com PIN só pode ser transferido aberto).</item>
+    </plurals>
+    <plurals name="backup_restored_folders">
+        <item quantity="one">%1$d pasta criada.</item>
+        <item quantity="many">%1$d de pastas criadas.</item>
+        <item quantity="other">%1$d pastas criadas.</item>
+    </plurals>
+    <string name="settings_export_done">Exportação concluída: %1$d notas</string>
+    <string name="settings_export_done_partial">Exportação concluída: %1$d notas (%2$d ignoradas em cofres bloqueados)</string>
+    <string name="settings_export_error">Falha na exportação: %1$s</string>
+    <string name="settings_panic">Modo de emergência</string>
+    <string name="settings_panic_subtitle">Apaga permanentemente notas, chave, modelos e cofres.</string>
+    <string name="settings_about">Sobre o Notes Tech</string>
+    <string name="settings_about_subtitle">Privacidade, licenças e suporte</string>
+    <!-- Port additions (2026-09-25): German, Spanish and Italian. Each language is named in itself,
+         as Français and English are, and each announcement is spoken in the language chosen: it is
+         said as the screen switches to it. The same six values in every language. -->
+    <string name="settings_language_de">Deutsch</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_it">Italiano</string>
+    <string name="settings_language_changed_de">Sprache auf Deutsch umgestellt</string>
+    <string name="settings_language_changed_es">Idioma cambiado a español</string>
+    <string name="settings_language_changed_it">Lingua cambiata in italiano</string>
+    <string name="settings_language_pt_br">Português (Brasil)</string>
+    <string name="settings_language_nl">Nederlands</string>
+    <string name="settings_language_changed_pt_br">Idioma alterado para português do Brasil</string>
+    <string name="settings_language_changed_nl">Taal gewijzigd naar Nederlands</string>
+
+    <!-- ── Verrouillage de l'application ───────────────────────────────── -->
+    <!--
+      Port addition (2026-09-24): the app lock, decision D-023. notes_tech never had one - the
+      Flutter app has no `local_auth`. Two lessons of the portfolio are in the words: the biometric
+      labels never promise the face (Class 3 only, which most Samsung face unlock is not), and
+      forgetting the PIN is stated for what it costs.
+    -->
+    <string name="app_lock_prompt">Digite seu PIN</string>
+    <string name="app_lock_unlock">Desbloquear</string>
+    <string name="app_lock_wrong_pin">PIN incorreto.</string>
+    <string name="app_lock_use_biometric">Desbloquear com biometria</string>
+    <string name="app_lock_biometric_prompt_title">Desbloquear o Notes Tech</string>
+    <string name="app_lock_biometric_prompt_use_pin">Usar PIN</string>
+    <string name="app_lock_biometric_failed">O desbloqueio biométrico não funcionou. Use seu PIN.</string>
+    <string name="app_lock_biometric_invalidated">As impressões digitais ou os rostos cadastrados neste dispositivo foram alterados; por isso, o desbloqueio biométrico foi desativado. Desbloqueie com seu PIN e reative-o nas Configurações.</string>
+    <string name="app_lock_keystore_unavailable">Não foi possível verificar o PIN agora. Tente novamente em instantes.</string>
+    <string name="app_lock_forgot_pin">Esqueceu seu PIN?</string>
+    <string name="app_lock_forgot_body">Não é possível recuperar nem redefinir o PIN: ele nunca sai deste dispositivo. A única maneira de voltar a usar o Notes Tech é apagar todas as notas e configurações pelo modo de emergência.</string>
+    <string name="app_lock_forgot_erase">Apagar tudo…</string>
+    <string name="app_lock_unverifiable">Não é mais possível verificar o PIN neste dispositivo: a chave usada na verificação está ausente ou danificada. Suas notas não foram alteradas, mas a única maneira de voltar ao Notes Tech é apagar tudo pelo modo de emergência.</string>
+    <string name="app_lock_unverifiable_biometric">Não é mais possível verificar o PIN neste dispositivo: a chave usada na verificação está ausente ou danificada. Suas notas não foram alteradas. O desbloqueio biométrico ainda funciona; sem ele, a única maneira de voltar ao Notes Tech é apagar tudo pelo modo de emergência.</string>
+    <!-- A count that cannot be written means the attempt is not made: counted after the check, it
+         was a free guess after every force-stop on a full disk (external review, 2026-09-24). -->
+    <string name="app_lock_not_recorded">Esta tentativa não pôde ser registrada no dispositivo, portanto o PIN não foi verificado. Libere espaço de armazenamento e tente novamente.</string>
+
+    <string name="app_lock_settings_title">Bloqueio do app</string>
+    <string name="app_lock_settings_toggle">Bloquear o app</string>
+    <string name="app_lock_settings_toggle_subtitle">Ao abrir o Notes Tech: PIN e, se desejar, biometria</string>
+    <string name="app_lock_settings_change_pin">Alterar PIN</string>
+    <string name="app_lock_settings_biometric">Desbloquear com biometria</string>
+    <string name="app_lock_settings_biometric_subtitle">Impressão digital ou reconhecimento facial, quando o dispositivo o considera seguro</string>
+    <string name="app_lock_settings_biometric_not_enrolled">Primeiro, cadastre uma impressão digital nas configurações do dispositivo.</string>
+    <string name="app_lock_settings_biometric_unavailable">Este dispositivo não possui um sensor biométrico com nível de segurança suficiente.</string>
+    <string name="app_lock_settings_delay">Bloquear após sair do app</string>
+    <string name="app_lock_delay_immediately">Imediatamente</string>
+    <plurals name="app_lock_delay_seconds">
+        <item quantity="one">Após %1$d segundo</item>
+        <item quantity="many">Após %1$d de segundos</item>
+        <item quantity="other">Após %1$d segundos</item>
+    </plurals>
+    <plurals name="app_lock_delay_minutes">
+        <item quantity="one">Após %1$d minuto</item>
+        <item quantity="many">Após %1$d de minutos</item>
+        <item quantity="other">Após %1$d minutos</item>
+    </plurals>
+    <!-- Below Android 13, FLAG_SECURE is the only way to keep the notes out of the recent apps
+         screen, so the lock forces it: the switch must not claim that screenshots are allowed. -->
+    <string name="app_lock_secure_window_forced">Sempre ativado enquanto o bloqueio do app estiver ligado: nesta versão do Android, é isso que oculta suas notas na tela de apps recentes.</string>
+
+    <string name="app_lock_pin_current_title">Digite seu PIN atual</string>
+    <string name="app_lock_pin_new_title">Escolha um PIN</string>
+    <string name="app_lock_pin_confirm_title">Confirme o PIN</string>
+    <string name="app_lock_pin_new_warning">Se esquecer este PIN, a única maneira de voltar ao Notes Tech será apagar todas as suas notas.</string>
+    <!-- Security audit of 2026-09-26, K5: on a seized phone the app PIN can be searched offline; it
+         opens no vault, but a PIN reused as the screen lock's or a card's would fall with it. -->
+    <string name="app_lock_pin_new_not_reused">Escolha um PIN que não use em nenhum outro lugar — nem no telefone nem em cartões.</string>
+
+    <string name="app_lock_enabled">Bloqueio do app ativado.</string>
+    <string name="app_lock_disabled">Bloqueio do app desativado.</string>
+    <string name="app_lock_pin_changed">PIN alterado.</string>
+    <string name="app_lock_biometric_enabled">Desbloqueio biométrico ativado.</string>
+    <string name="app_lock_not_saved">Não foi possível salvar a alteração. Tente novamente.</string>
+    <string name="app_lock_proof_expired">Tempo excedido. Digite seu PIN novamente.</string>
+    <string name="app_lock_biometric_setup_failed">Não foi possível configurar o desbloqueio biométrico neste dispositivo.</string>
+
+    <!-- ── Export Markdown / ZIP ───────────────────────────────────────── -->
+    <string name="export_note_from_vault">Nota do cofre: %1$s</string>
+    <string name="export_share_subject">Notes Tech — exportação de %1$d notas</string>
+
+    <!-- ── Mode panique ────────────────────────────────────────────────── -->
+    <string name="panic_confirm_title">Apagar permanentemente todos os dados?</string>
+    <string name="panic_confirm_keyword">APAGAR</string>
+    <string name="panic_confirm_yes">Apagar tudo</string>
+    <string name="panic_progress">Apagando…</string>
+    <string name="panic_progress_subtitle">Aguarde.</string>
+    <string name="panic_announce_done">Apagamento concluído</string>
+    <string name="panic_complete_title">Apagamento concluído</string>
+    <string name="panic_complete_body">Todos os dados foram apagados. O Notes Tech será reiniciado como na primeira inicialização.</string>
+    <string name="panic_complete_close">Fechar o app</string>
+    <string name="panic_complete_footer">Na próxima abertura, o Notes Tech será iniciado do zero.</string>
+    <string name="panic_complete_bullet_1">Chave mestra do Keystore: destruída</string>
+    <string name="panic_complete_bullet_2">Banco de dados das notas: apagado e sobrescrito</string>
+    <string name="panic_complete_bullet_3">Modelo de ditado por voz: desinstalado</string>
+    <string name="panic_complete_bullet_4">Preferências: redefinidas</string>
+    <string name="panic_confirm_destroy_intro">Você está prestes a DESTRUIR IRREVERSIVELMENTE:</string>
+    <string name="panic_confirm_item_1">Todas as suas notas (criptografia destruída e arquivo sobrescrito)</string>
+    <string name="panic_confirm_item_2">O modelo de ditado por voz instalado</string>
+    <string name="panic_confirm_item_3">Todas as preferências e o histórico</string>
+    <string name="panic_confirm_irreversible">Esta ação NÃO PODE ser desfeita. Não há backup, lixeira nem possibilidade de recuperação forense.</string>
+    <string name="panic_confirm_type_prompt">Para confirmar, digite exatamente: %1$s</string>
+    <string name="panic_confirm_field_label">Palavra de confirmação</string>
+    <!--
+        Three outcomes, not two. `panic_key_survived*` is the only one that means "you are NOT
+        protected": the key survived, so the notes are still decryptable. `panic_incomplete` is the
+        far milder case where the key IS gone and only a cleanup step failed — saying "your data may
+        have survived" there would frighten someone who is in fact safe.
+    -->
+    <string name="panic_key_survived_title">A chave NÃO foi destruída</string>
+    <string name="panic_key_survived">Suas notas ainda podem ser descriptografadas neste dispositivo. %1$d etapa(s) falharam. Não se desfaça do dispositivo.</string>
+    <string name="panic_incomplete">Chave destruída: suas notas não podem mais ser descriptografadas. No entanto, %1$d etapa(s) de limpeza falharam — arquivos ilegíveis podem permanecer no dispositivo.</string>
+
+    <!-- Ajout du portage, 2026-08-15. La phrase ci-dessus dit « unreadable », ce qui est vrai de
+         toutes les etapes SAUF une : une archive d'export est du CLAIR. Quand c'est celle-la qui
+         echoue, rassurer serait decrire l'inverse de la situation.
+
+         ⚠️⚠️ REECRITE le 2026-08-19, pour DEUX raisons independantes.
+
+         1. Elle ne nommait que les archives d'export, alors que le predicat qui la declenche
+            — `PanicReport.clairPeutSubsister` — couvre TROIS sources : l'archive, l'enregistrement
+            de dictee, et le presse-papiers. Dans le cas « seul le presse-papiers a resiste », cette
+            phrase envoyait quelqu'un inspecter des fichiers qu'il ne trouverait pas, pour en
+            conclure qu'il est tire d'affaire — pendant qu'une note reste lisible par toute
+            application au premier plan. Le KDoc du predicat raconte lui-meme que son inventaire
+            s'est trompe DEUX fois par omission ; il a ete corrige les deux fois, et la phrase
+            affichee n'a jamais suivi. *Un inventaire corrige dans le code et pas dans le texte
+            n'est corrige nulle part, puisque c'est le texte qu'on lit.*
+
+         2. Le compteur `%1$d` est retire. Ce residu-la se MESURE a la fin de la sequence, il ne se
+            deduit pas des etapes : il vaut vrai avec ZERO etape en echec — c'est exactement l'etat
+            que construit `PanicReportTest.clairRestantEstSignale`. L'ecran annoncait donc
+            « 0 etape(s) de nettoyage ont echoue » juste avant d'avertir qu'il reste du clair. Une
+            phrase qui se contredit elle-meme ne sera pas crue, au moment ou elle doit l'etre. -->
+    <string name="panic_incomplete_plaintext">Chave destruída: o banco de dados não pode mais ser descriptografado. No entanto, conteúdo LEGÍVEL pode permanecer neste dispositivo — um arquivo de exportação, uma gravação de ditado ou uma nota copiada para a área de transferência. Não se desfaça dele antes de verificar.</string>
+    <!-- Security audit of 2026-09-26, P4: "All data has been wiped" said nothing of the keyboard\'s
+         own clipboard history, which keeps a copied note and which no app can reach. -->
+    <string name="panic_complete_keyboard_history">Uma nota copiada ainda pode estar no histórico da área de transferência do teclado, ao qual o app não tem acesso. Limpe esse histórico nas configurações do teclado.</string>
+
+    <!-- ── Dictée vocale ───────────────────────────────────────────────── -->
+    <string name="voice_mic_initializing">Inicializando microfone…</string>
+    <string name="voice_transcribing_hint">Aguarde…</string>
+    <string name="voice_open_system_settings">Abrir configurações</string>
+    <string name="voice_setup_title">Ditado por voz</string>
+    <string name="voice_setup_enable">Ativar ditado por voz</string>
+    <string name="voice_setup_choose_model">Escolher um modelo Whisper</string>
+    <string name="voice_setup_download">Baixar para este telefone</string>
+    <string name="voice_setup_select_file">Selecionar o arquivo .bin</string>
+    <string name="voice_setup_verifying">Verificando a impressão digital…</string>
+    <string name="voice_setup_install_ok">Modelo instalado: %1$s</string>
+    <string name="voice_setup_install_fail">Falha na instalação: %1$s</string>
+    <string name="voice_setup_remove">Remover modelo instalado</string>
+    <string name="voice_recording_title">Gravando</string>
+    <string name="voice_recording_hint">Fale. Toque em “Parar” para transcrever.</string>
+    <string name="voice_recording_stop">Parar</string>
+    <string name="voice_transcribing">Transcrevendo…</string>
+    <string name="voice_transcribed">Texto inserido.</string>
+    <string name="voice_permission_denied">Permissão de acesso ao microfone negada.</string>
+    <string name="voice_setup_app_bar_title">Ditado por voz</string>
+    <string name="voice_setup_how_to_title">Como ativar o ditado</string>
+    <string name="voice_setup_step_1_title">1. Escolha um modelo</string>
+    <string name="voice_setup_step_1_text">Whisper Base (57 MB), recomendado.</string>
+    <string name="voice_setup_step_2_title">2. Baixe</string>
+    <string name="voice_setup_step_2_text">O navegador baixa o arquivo .bin para /Downloads. O Notes Tech continua sem permissão de acesso à Internet.</string>
+    <string name="voice_setup_step_3_title">3. Importe</string>
+    <string name="voice_setup_step_3_text">Selecione o arquivo .bin baixado. O app verifica o SHA-256 e depois o copia para seu armazenamento privado.</string>
+    <string name="voice_setup_copy_link_tooltip">Copiar link</string>
+    <string name="voice_setup_link_copied">Link copiado para a área de transferência</string>
+    <string name="voice_setup_path_unavailable">Caminho do arquivo indisponível</string>
+    <string name="voice_setup_import_error_title">Falha na importação</string>
+    <string name="voice_setup_browser_open_failed">Nenhum navegador disponível</string>
+    <string name="voice_setup_browser_open_error">Não foi possível abrir o navegador: %1$s</string>
+    <string name="voice_setup_copying">Copiando…</string>
+    <string name="voice_setup_import_in_progress">Importação em andamento. Aguarde.</string>
+    <string name="voice_setup_picker_dialog_title">Selecione o arquivo .bin de %1$s</string>
+    <string name="voice_model_base_name">Whisper Base (multilíngue, 57 MB)</string>
+    <string name="voice_model_base_notes">Recomendado. Boa qualidade; leva cerca de 3 s para transcrever 5 s de áudio em um telefone intermediário.</string>
+    <string name="voice_model_tiny_name">Whisper Tiny (multilíngue, 32 MB)</string>
+    <string name="voice_model_tiny_notes">Leve e rápido, porém menos preciso. Para telefones básicos ou notas rápidas.</string>
+    <string name="voice_permission_denied_permanent_body">O acesso ao microfone foi negado permanentemente. Permita-o nas configurações do app.</string>
+    <!-- ⚠️⚠️ REECRITURES, pas des ajouts. Les trois chaines d'origine affirmaient que l'audio
+         n'est « jamais persiste ». C'est FAUX : le moteur de transcription lit un FICHIER, donc la
+         voix est ecrite sur le disque le temps de la transcription. « Efface des la transcription
+         obtenue » est exact et se tient ; « jamais persiste » ne se tient pas, et l'ecran aurait
+         contredit la politique de confidentialite, corrigee le meme jour pour la meme raison.
+         Cf. `res/raw*/privacy.md` et 04-PIEGES.md. -->
+    <string name="voice_setup_subtitle">Whisper executado neste dispositivo. O áudio é apagado assim que a transcrição é concluída.</string>
+    <!-- ⚠️ Sans signe « % » : Android lit un pourcentage isole comme un format invalide, et
+         lint le refuse. L'echapper en « %% » l'afficherait tel quel, la chaine n'ayant aucun argument. -->
+    <string name="voice_setup_offline_banner">Totalmente offline. O áudio é apagado assim que a transcrição é concluída.</string>
+    <string name="voice_setup_security_footer_label">Como seus dados são tratados</string>
+    <string name="voice_setup_security_footer_body">O áudio é apagado assim que a transcrição é concluída; a transcrição é feita localmente pelo whisper.cpp incluído no app; o SHA-256 do modelo é verificado antes de cada carregamento.</string>
+
+    <!-- Ajouts du portage : le fichier amont doit etre NOMME. La page source publie une trentaine
+         de variantes dont les noms ne different que par un suffixe, et se tromper coute un
+         telechargement de plusieurs dizaines de mega-octets pour finir sur une empreinte fausse. -->
+    <string name="voice_setup_upstream_file">Arquivo para baixar: %1$s</string>
+    <string name="voice_setup_model_installed">Instalado</string>
+    <string name="voice_setup_model_not_installed">Não instalado</string>
+
+    <!-- ⚠️ La progression couvre la copie ET la verification : le portage ne fait qu'un seul
+         passage sur le fichier, la ou la version publiee en faisait deux. -->
+    <string name="voice_setup_copying_progress">Copiando e verificando: %1$d%%</string>
+
+    <!--
+      🔴 Un message par CAUSE, et jamais `exception.message`.
+      C'est la lecon deja payee par `VaultAttempt` : elle transportait le message interne de
+      l'exception, non traduit, et l'ecran le montrait tel quel dans les deux langues. Ici chaque
+      cas appelle en plus un geste different — choisir un autre fichier, liberer de la place,
+      retelecharger, reessayer — qu'un message unique rendrait impossible a proposer.
+    -->
+    <string name="voice_setup_error_source_invalid">Este arquivo não corresponde ao modelo selecionado. Você escolheu o arquivo .bin correto?</string>
+    <string name="voice_setup_error_storage_full">Espaço insuficiente neste dispositivo. Libere espaço e tente novamente.</string>
+    <string name="voice_setup_error_checksum">A impressão digital do arquivo não corresponde. O download pode ter sido interrompido ou o arquivo pode vir de outra fonte. Ele foi excluído.</string>
+    <string name="voice_setup_error_import_failed">A importação falhou. Tente novamente.</string>
+
+    <!-- 🔴 La description de chaque modele etait un champ du CATALOGUE, donc du francais en dur
+         affiche tel quel dans l'application anglaise. Un texte vu par l'utilisateur se traduit ;
+         un catalogue de domaine ne connait pas les ressources Android. La correspondance se fait
+         donc dans l'ecran, seul endroit qui connait les deux.
+
+         2026-09-24: `voice_model_base_notes` and `voice_model_tiny_notes` are no longer added
+         here. notes_tech 2.0.9 fixed the same defect on its side (`voice_localize.dart`) and
+         ships both keys in its ARB, with its own wording. Keeping ours made the generator refuse
+         to write (duplicate names) — which is the guard doing its job. The published wording
+         wins: these are shared strings, and the ARB is their source. -->
+
+    <!--
+      🔴 Le silence n'est PAS un echec. L'ecran affichait « Transcription failed » a
+      quelqu'un qui n'avait simplement rien dit : un echec systeme et un geste de l'utilisateur
+      ne se classent pas ensemble — c'est deja la regle du `null` de `VoiceCapture`. Ne rien
+      afficher serait pire : apres un appui sur « Arreter », l'absence de retour se lit comme
+      une panne.
+    -->
+    <string name="voice_nothing_heard">Nenhum áudio foi detectado; nenhum texto foi inserido.</string>
+
+    <!-- Un refus SIMPLE du micro n'affichait rien du tout : le bouton revenait, sans un mot.
+         Seul le refus definitif etait traite. -->
+    <string name="voice_permission_needed">É necessária permissão de acesso ao microfone para ditar. Toque novamente no microfone para concedê-la.</string>
+
+    <string name="voice_system_settings_unavailable">Este dispositivo não disponibiliza essa tela de configurações. Abra as configurações do Android, localize o Notes Tech e permita o acesso ao microfone.</string>
+
+    <string name="voice_setup_remove_confirm_title">Remover o modelo?</string>
+    <string name="voice_setup_remove_confirm_body">Será necessário baixar e importar o modelo novamente para ditar. Suas notas não serão afetadas.</string>
+    <!-- Ajout du portage : la capture est bornee a 2 min (VoiceCapture.DUREE_MAX_SECONDES), la ou
+         l'application publiee n'a AUCUNE borne. Elle s'appliquait en SILENCE : rien ne distinguait
+         « la limite est atteinte » de « l'utilisateur a appuye sur Arreter », si bien qu'on dictait
+         trois minutes et qu'il en manquait une. Cf. 04-PIEGES.md §96. L'argument porte la duree
+         formatee (« 2:00 »), exactement celle que le compteur affichait pendant la dictee. -->
+    <string name="voice_limit_reached">Texto inserido. Limite de %1$s atingido: o restante não foi gravado.</string>
+
+    <!-- ── À propos ────────────────────────────────────────────────────── -->
+    <string name="about_title">Sobre</string>
+    <string name="about_tagline">Suas notas sempre com você. Criptografadas e offline.</string>
+    <string name="about_check_updates">Verificar atualizações</string>
+    <string name="about_check_updates_hint">Abre a página de versões no GitHub pelo navegador — o próprio app nunca se conecta à Internet.</string>
+    <string name="about_section_privacy">Privacidade</string>
+    <string name="about_privacy_card_title" formatted="false">100% privado — vigilância zero</string>
+    <string name="about_privacy_1">Sem conexão de rede — verificável no manifesto</string>
+    <string name="about_privacy_2">Sem conta nem cadastro</string>
+    <string name="about_privacy_3">Sem rastreadores nem anúncios</string>
+    <string name="about_privacy_4">Notas criptografadas localmente (SQLCipher + Android Keystore)</string>
+    <string name="about_privacy_5">Modo “Ocultar nos apps recentes” disponível</string>
+    <string name="about_section_voice">Ditado por voz</string>
+    <string name="about_notice_title">Como ativar o ditado</string>
+    <string name="about_notice_step_1">Configurações → Ditado por voz → Ativar ditado por voz.</string>
+    <string name="about_notice_step_2">Escolha um modelo (Whisper Base de 57 MB recomendado).</string>
+    <string name="about_notice_step_3">Toque em “Baixar para este telefone” — o navegador do sistema baixa o arquivo .bin para Downloads. O Notes Tech continua sem permissão de Internet: quem faz o download é o navegador, não o app.</string>
+    <string name="about_notice_step_4">Toque em “Selecionar o arquivo .bin” — o app verifica a impressão digital criptográfica e copia o modelo para sua área privada.</string>
+    <string name="about_notice_step_5">Em uma nota, toque no ícone do microfone 🎤 na barra superior. Fale e toque em “Parar”. O texto transcrito será inserido na posição do cursor.</string>
+    <string name="about_section_licenses">Fontes, licenças e código aberto</string>
+    <string name="about_link_repo">Notes Tech (este app)</string>
+    <string name="about_link_whisper">Origem dos modelos Whisper (.bin)</string>
+    <string name="about_license">Apache License 2.0 — código-fonte aberto e verificável</string>
+    <string name="about_free">Gratuito — sem versão premium nem assinatura</string>
+    <string name="about_section_contact">Autor e contato</string>
+    <string name="about_contact_email">Enviar e-mail</string>
+    <string name="about_support">Apoie o projeto</string>
+    <string name="about_contact_questions">Dúvidas, sugestões e comentários</string>
+    <string name="about_section_legal">Jurídico</string>
+    <string name="about_legal_link">Ver aviso legal completo</string>
+    <string name="about_legal_subtitle">Editor, dados coletados, permissões, direitos e licença</string>
+    <!-- D-050 (3.5.0, Patrice): thanks to the contributors, without names — nobody agreed to appear in the
+         app, and a list of names would have to be kept up to date (and incomplete) at every version. The
+         same sentence as SMS Tech's. -->
+    <string name="about_thanks_body">Agradecemos a todos que relatam problemas, testam novas versões ou sugerem ideias: sua ajuda torna o Notes Tech cada vez melhor.</string>
+    <string name="about_link_copied">Link copiado — cole-o no navegador.</string>
+    <!-- ⚠️⚠️ REECRITURE, pas un ajout : voir REMPLACEES (aboutVoice1-3, aboutLinkVoice). -->
+    <string name="about_voice_1">Whisper no próprio dispositivo (whisper.cpp, integrado ao app)</string>
+    <string name="about_voice_2">SHA-256 do modelo verificado na importação e antes de cada carregamento</string>
+    <string name="about_voice_3">Gravações excluídas após a transcrição</string>
+    <string name="about_link_voice">whisper.cpp (mecanismo de reconhecimento de fala)</string>
+
+    <!-- ── Mentions légales ────────────────────────────────────────────── -->
+    <string name="legal_title">Aviso legal</string>
+    <string name="legal_tab_privacy">Privacidade</string>
+    <string name="legal_tab_terms">Termos</string>
+
+    <!-- ── Divers ──────────────────────────────────────────────────────── -->
+    <string name="app_title">Notes Tech</string>
+    <string name="passphrase_show_tooltip">Mostrar frase-senha</string>
+    <string name="passphrase_hide_tooltip">Ocultar frase-senha</string>
+    <string name="move_to_folder_empty">Nenhuma outra pasta disponível.</string>
+    <string name="ai_chat_model_loaded">Modelo pronto</string>
+    <string name="error_vault_locked">Cofre bloqueado.</string>
+    <string name="error_voice_no_model_installed">Nenhum modelo de transcrição instalado.</string>
+    <string name="error_voice_start_capture_failed">Falha ao iniciar a captura do microfone.</string>
+    <string name="error_voice_transcribe_failed">Falha na transcrição.</string>
+    <string name="error_voice_mic_capture_error">Erro na captura do microfone.</string>
+    <string name="error_folder_name_required">O nome da pasta é obrigatório.</string>
+    <string name="error_inbox_not_deletable">A pasta “Caixa de entrada” não pode ser excluída.</string>
+    <string name="error_note_title_too_long">Título muito longo (máximo de 200 caracteres).</string>
+    <string name="error_vault_already_enabled">Esta pasta já é um cofre.</string>
+    <string name="error_vault_passphrase_too_short">Frase-senha muito curta (mínimo de 8 caracteres).</string>
+    <string name="error_vault_passphrase_wrong">Frase-senha incorreta.</string>
+    <string name="error_vault_pin_too_short">PIN inválido: de 4 a 6 dígitos.</string>
+    <string name="error_vault_pin_not_digits">PIN inválido: somente números.</string>
+    <string name="error_vault_pin_wrong">PIN incorreto.</string>
+    <string name="error_vault_pin_wiped">O cofre foi destruído após muitas tentativas incorretas.</string>
+    <string name="error_vault_not_pin_vault">Esta pasta não é um cofre protegido por PIN.</string>
+    <string name="error_vault_not_avault">Esta pasta não é um cofre.</string>
+    <string name="error_vault_encrypted_content_invalid">Conteúdo criptografado inválido (muito curto).</string>
+    <string name="error_vault_wrap_invalid">Envelope criptografado inválido (tag GCM truncada).</string>
+    <string name="error_unexpected">Algo deu errado. Tente novamente.</string>
+    <string name="error_clipboard_secure_unavailable">Cópia recusada: a área de transferência segura está indisponível.</string>
+    <string name="error_vault_pin_hardware_unavailable">Cofres com PIN exigem armazenamento de chaves respaldado por hardware, indisponível neste dispositivo. Use um cofre com frase-senha.</string>
+    <string name="error_vault_pin_needs_screen_lock">Cofres com PIN exigem bloqueio de tela neste telefone. Defina um PIN, padrão ou senha nas configurações do Android, ou use um cofre com frase-senha.</string>
+    <!-- Ajout du portage : l'application publiee n'offre pas de reveler le code. -->
+    <string name="pin_show_tooltip">Mostrar PIN</string>
+    <string name="pin_hide_tooltip">Ocultar PIN</string>
+
+    <!-- ── Écran d'échec au démarrage ─────────────────────────────────────────
+         Ces chaînes n'ont PAS d'équivalent dans la version Flutter : l'écran qu'elles servent est
+         une addition du portage, pour l'utilisateur dont la base ne s'ouvre pas. Un message vague
+         à ce moment-là transforme une situation récupérable en abandon. -->
+    <string name="startup_failure_title">Não foi possível desbloquear suas notas</string>
+    <string name="startup_failure_notes_are_safe">Suas notas continuam neste dispositivo e não foram modificadas.</string>
+    <!-- 2026-09-24: the advice "install Notes Tech 2.0.4 first, then update again" had become
+         impossible. Since 2.0.5 every published version is above 2.0.4, and so is this one: going
+         back is a downgrade Android refuses, and uninstalling to get there deletes the notes. What
+         stays true, and matters most, is what NOT to do. -->
+    <string name="startup_failure_missing_key">A chave de criptografia deste banco de dados não foi encontrada. Não desinstale o app nem limpe seus dados: isso excluiria suas notas definitivamente. Escreva para contact@files-tech.com.</string>
+    <string name="startup_failure_key_unavailable">O Keystore do dispositivo está temporariamente indisponível. Reinicie o app; se o problema persistir, reinicie o dispositivo.</string>
+    <string name="startup_failure_unknown">A chave foi encontrada, mas não pôde ser usada. Tente novamente; se o problema persistir, relate o problema — suas notas não foram modificadas.</string>
+    <string name="startup_failure_retry">Tentar novamente</string>
+
+    <!-- 3.2.0 — "Share → Notes Tech" (docs/13-VERSION-3.2.md §4) -->
+    <string name="share_result_title">Compartilhado com o Notes Tech</string>
+    <string name="share_result_failed">Não foi possível salvar o conteúdo compartilhado. Nada foi adicionado.</string>
+    <plurals name="share_result_added">
+        <item quantity="one">%1$d nota adicionada à Caixa de entrada.</item>
+        <item quantity="many">%1$d de notas adicionadas à Caixa de entrada.</item>
+        <item quantity="other">%1$d notas adicionadas à Caixa de entrada.</item>
+    </plurals>
+    <plurals name="share_result_ignored">
+        <item quantity="one">%1$d item compartilhado não pôde ser adicionado: não é texto ou é muito grande.</item>
+        <item quantity="many">%1$d de itens compartilhados não puderam ser adicionados: não são texto, são muito grandes ou são muitos de uma só vez.</item>
+        <item quantity="other">%1$d itens compartilhados não puderam ser adicionados: não são texto, são muito grandes ou são muitos de uma só vez.</item>
+    </plurals>
+    <string name="share_confirm_title">Adicionar ao Notes Tech?</string>
+    <string name="share_confirm_one">“%1$s” será adicionada à Caixa de entrada.</string>
+    <string name="share_confirm_add">Adicionar</string>
+    <plurals name="share_confirm_many">
+        <item quantity="one">%1$d nota será adicionada à Caixa de entrada.</item>
+        <item quantity="many">%1$d de notas serão adicionadas à Caixa de entrada.</item>
+        <item quantity="other">%1$d notas serão adicionadas à Caixa de entrada.</item>
+    </plurals>
+</resources>

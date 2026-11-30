@@ -2,7 +2,7 @@
 
 *Version française : [SECURITY.fr.md](SECURITY.fr.md)*
 
-**Current version: v3.5.0 — November 2026.** Notes Tech 3.0 is a rewrite in Kotlin. The security log
+**Current version: v3.6.0 — December 2026** (two languages and build tools, no security change). Notes Tech 3.0 is a rewrite in Kotlin. The security log
 of the Flutter versions 1.x and 2.x is kept as it was, in
 [`SECURITY.md` at tag v2.0.9](https://github.com/gitubpatrice/notes_tech/blob/v2.0.9/SECURITY.md).
 

@@ -4,11 +4,11 @@
 
 🇬🇧 [English version](README.md)
 
-**v3.5.0 — novembre 2026** · [Politique de confidentialité](PRIVACY.md) · [Conditions d'utilisation](TERMS.md) · [Sécurité](SECURITY.fr.md)
+**v3.6.0 — décembre 2026** · [Politique de confidentialité](PRIVACY.md) · [Conditions d'utilisation](TERMS.md) · [Sécurité](SECURITY.fr.md)
 
 Application de prise de notes Markdown chiffrée pour Android, écrite en **Kotlin** avec Jetpack
 Compose. **100 % locale, sans permission Internet.** Interface en **anglais, français, allemand,
-italien et espagnol**. Coffres par dossier (phrase secrète Argon2id ou code lié au Keystore),
+italien, espagnol, portugais du Brésil et néerlandais**. Coffres par dossier (phrase secrète Argon2id ou code lié au Keystore),
 verrouillage de l'application par code et biométrie forte, recherche plein texte FTS5, dictée
 Whisper sur l'appareil, rétroliens `[[note]]`, notes lues en fiche à leur couleur, mode panique en plusieurs étapes.
 
@@ -20,6 +20,32 @@ l'application est techniquement incapable d'envoyer quoi que ce soit, et son man
 vérifier.**
 
 ---
+
+## Nouveautés de la 3.6.0
+
+- **Portugais du Brésil et néerlandais**, au choix dans Réglages › Langue, avec la politique de
+  confidentialité, les conditions et la fiche de l'application. L'interface et la fiche en portugais
+  du Brésil ont été traduites par [TraduxBR](https://github.com/TraduxBR)
+  ([#81](https://github.com/gitubpatrice/notes_tech/pull/81)), merci ! Le néerlandais, et les pages
+  légales en portugais du Brésil, ont été traduits avec une aide automatique et ne sont pas encore relus
+  par un locuteur natif : les corrections sont bienvenues dans les
+  [issues](https://github.com/gitubpatrice/notes_tech/issues). Les pages légales disent, dans chaque
+  langue, que la version française fait foi.
+- **Construction** : Android Gradle Plugin 9.5.2, Gradle 9.9.2, KSP 2.3.14. Rien d'autre ne change :
+  toujours aucune permission réseau, les mêmes quatre permissions.
+
+## Nouveautés de la 3.5.0
+
+- **Listes à cocher** : une case se coche d'un toucher en lecture ; ⋮ › Liste à cocher met des cases
+  devant les lignes, ou les retire ; Entrée continue une liste, Entrée sur un élément vide la termine.
+- **Écran d'accueil** : Réglages › Écran d'accueil ouvre l'appli sur Toutes les notes ou sur la Boîte
+  de réception ([#59](https://github.com/gitubpatrice/notes_tech/issues/59)).
+- **Une recherche propre aux Archives**
+  ([#72](https://github.com/gitubpatrice/notes_tech/issues/72)) ; Retour dans les Archives ramène à la
+  liste affichée avant, au lieu de fermer l'appli.
+- **Corrigé** : l'export et la sauvegarde disent qu'ils omettent les notes à durée de vie ; le dépôt
+  rapide signale un collage ou un titre trop long ; un texte ou un fichier partagé vers Notes Tech est
+  lu dans un délai borné.
 
 ## Nouveautés de la 3.4.0
 

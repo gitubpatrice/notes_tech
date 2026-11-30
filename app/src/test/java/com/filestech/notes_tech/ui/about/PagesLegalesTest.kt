@@ -5,6 +5,7 @@ import com.filestech.notes_tech.domain.markdown.LinkTarget
 import com.filestech.notes_tech.domain.markdown.MarkdownPreviewReader
 import com.filestech.notes_tech.domain.markdown.PreviewBlock
 import com.filestech.notes_tech.domain.markdown.TextRun
+import com.filestech.notes_tech.i18n.dossierDeLangue
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import org.junit.jupiter.api.Test
@@ -110,9 +111,11 @@ class PagesLegalesTest {
 
     private companion object {
         /** Gradle runs the JVM tests from the module's directory. */
-        val PAGES = LocalePreference.LANGUES.map { if (it == "en") "raw" else "raw-$it" }.flatMap { dossier ->
-            listOf("privacy.md", "terms.md").map { File("src/main/res/$dossier/$it") }
-        }
+        val PAGES = LocalePreference.LANGUES
+            .map { if (it == "en") "raw" else "raw-${dossierDeLangue(it)}" }
+            .flatMap { dossier ->
+                listOf("privacy.md", "terms.md").map { File("src/main/res/$dossier/$it") }
+            }
 
         /** The three copyright lines of the MIT notice, one under the other as in the licence. */
         const val COPYRIGHTS = "Copyright (c) 2023-2024 The ggml authors\n" +

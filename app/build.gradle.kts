@@ -152,7 +152,8 @@ android {
         // time, without an error — the app would offer it and then speak English. It must be
         // `LocalePreference.LANGUES`, which `LanguesDeLApplicationTest` checks (Pass Tech lost its
         // German, Spanish and Italian this way, 2026-09-20: only `aapt2` on the APK showed it).
-        localeFilters += listOf("en", "fr", "de", "es", "it")
+        // AGP writes a region as Android's folders do: "pt-rBR" for the tag "pt-BR", as Agenda Tech.
+        localeFilters += listOf("en", "fr", "de", "es", "it", "pt-rBR", "nl")
     }
 
     bundle {
