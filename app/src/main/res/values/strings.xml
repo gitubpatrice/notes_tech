@@ -626,9 +626,10 @@
     <string name="settings_panic_subtitle">Permanently wipes notes, key, models and vaults.</string>
     <string name="settings_about">About Notes Tech</string>
     <string name="settings_about_subtitle">Privacy, licenses, support</string>
-    <!-- Port additions (2026-09-25): German, Spanish and Italian. Each language is named in itself,
-         as Français and English are, and each announcement is spoken in the language chosen: it is
-         said as the screen switches to it. The same six values in every language. -->
+    <!-- Port additions: German, Spanish and Italian (2026-09-25), Brazilian Portuguese and Dutch (3.6.0).
+         Each language is named in itself, as Français and English are, and each announcement is spoken
+         in the language chosen: it is said as the screen switches to it. These ten values are the same
+         in every language. -->
     <string name="settings_language_de">Deutsch</string>
     <string name="settings_language_es">Español</string>
     <string name="settings_language_it">Italiano</string>
