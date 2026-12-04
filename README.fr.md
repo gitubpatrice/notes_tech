@@ -31,7 +31,7 @@ vérifier.**
   par un locuteur natif : les corrections sont bienvenues dans les
   [issues](https://github.com/gitubpatrice/notes_tech/issues). Les pages légales disent, dans chaque
   langue, que la version française fait foi.
-- **Construction** : Android Gradle Plugin 9.5.2, Gradle 9.9.2, KSP 2.3.14. Rien d'autre ne change :
+- **Construction** : Android Gradle Plugin 9.5.3, Gradle 9.9.3, KSP 2.3.14. Rien d'autre ne change :
   toujours aucune permission réseau, les mêmes quatre permissions.
 
 ## Nouveautés de la 3.5.0

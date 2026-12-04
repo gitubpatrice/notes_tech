@@ -29,7 +29,7 @@ technically unable to send anything, and you can check that in its manifest.**
   assistance and are not yet reviewed by a native speaker: corrections are welcome in the
   [issues](https://github.com/gitubpatrice/notes_tech/issues). The legal pages say, in every
   language, that the French version prevails.
-- **Build**: Android Gradle Plugin 9.5.2, Gradle 9.9.2, KSP 2.3.14. Nothing else changes: still no
+- **Build**: Android Gradle Plugin 9.5.3, Gradle 9.9.3, KSP 2.3.14. Nothing else changes: still no
   network permission, the same four permissions.
 
 ## What's new in 3.5.0
