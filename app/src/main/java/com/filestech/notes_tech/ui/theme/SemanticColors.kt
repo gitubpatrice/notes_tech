@@ -121,6 +121,24 @@ object SemanticColors {
     /** The text and icon of [primaryButton]. */
     val onPrimaryButton: Color = Color.White
 
+    /**
+     * The gold of the folded hands at the bottom of "About" (Patrice, 2026-12-04: « remplace le gris par la
+     * couleur or », « les mains couleur OR pas blanche »): the hands are filled with it, their outline and
+     * the line between them nearly black (the gold pushed 85 % towards black).
+     *
+     * Decorative: the hands carry no state, so no contrast threshold binds them. The switch on the real
+     * surface, as for [favoriteIcon], keeps the gold a gold on both: a bright goldenrod on a light surface,
+     * where a light gold would melt into the background, and a lighter gold on a dark one, where dark
+     * goldenrod would turn brown.
+     */
+    val thanksGold: Color
+        @Composable @ReadOnlyComposable
+        get() = thanksGoldOn(MaterialTheme.colorScheme)
+
+    /** See [thanksGold]. Extracted to be testable without composition. */
+    fun thanksGoldOn(scheme: ColorScheme): Color =
+        if (scheme.surface.luminance() < DARK_SURFACE_THRESHOLD) GOLD_ON_DARK else GOLD_ON_LIGHT
+
     private val AMBER_200 = Color(0xFFFFCC80)
 
     /**
@@ -145,6 +163,12 @@ object SemanticColors {
 
     /** Material green 800 — foncée, pour un fond clair. */
     private val GREEN_800 = Color(0xFF2E7D32)
+
+    /** Goldenrod, for a light surface — brightened on 2026-12-04 (« éclairci »): dark goldenrod #B8860B read as bronze. */
+    private val GOLD_ON_LIGHT = Color(0xFFDAA520)
+
+    /** A light metallic gold, for a dark surface. */
+    private val GOLD_ON_DARK = Color(0xFFE0B84A)
 
     /**
      * Seuil de bascule. `0.5` serait le milieu arithmétique ; `0.35` place la frontière là où la
