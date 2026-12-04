@@ -1,9 +1,35 @@
 # Reprise — portage Kotlin de Notes Tech
 
-> Écrit le 2026-08-15 au soir, mis à jour le 2026-08-19, le 2026-09-24, le 2026-09-25, le 2026-10-05, puis le 2026-10-10, puis le 2026-10-30 (deux fois), le 2026-10-31, le 2026-11-09, le 2026-11-17, **puis le 2026-11-27**. À lire en premier, avant `docs/00-PLAN.md`.
+> Écrit le 2026-08-15 au soir, mis à jour le 2026-08-19, le 2026-09-24, le 2026-09-25, le 2026-10-05, puis le 2026-10-10, puis le 2026-10-30 (deux fois), le 2026-10-31, le 2026-11-09, le 2026-11-17, le 2026-11-27, **puis le 2026-12-04**. À lire en premier, avant `docs/00-PLAN.md`.
 > Ce fichier ne remplace pas les docs : il dit **où on en est** et **quoi faire ensuite**.
 
-## 🧭 À LA REPRISE (écrit le 2026-11-27) — la 3.5.0 est PUBLIÉE
+## 🧭 À LA REPRISE (écrit le 2026-12-04) — la 3.6.0 est PUBLIÉE
+
+- **Publiée le 2026-12-04**, à la date fixée par Patrice le 11-30 (« ok fais comme ça pour le 4 décembre », puis
+  « fais tout ce qu'il faut !, fusionne si besoin aussi »). Condition remplie : F-Droid servait la 3.5.0
+  (5081-5083, index du 12-02). Contenu : portugais du Brésil (**traduction de TraduxBR, PR #81**, complétée),
+  néerlandais (traduction assistée, dite non relue), pages légales pt-BR (assistées), dépendances. Décisions et
+  détail : `docs/17-VERSION-3.6.md` (D-052).
+- **Dependabot du jour J proposées puis retenues** (règle « Dependabot avant le tag ») : #84 JUnit 5.14.5, #85
+  wrapper 9.9.3 (somme = transparency log F-Droid), #86 AGP 9.5.3, regroupées en **PR #87** (`17230d4`, CI verte) ;
+  journaux 5091-5093 × 7 et README passés à « AGP 9.5.3, Gradle 9.9.3 ». **#83** (Compose BOM 2026.11.01 :
+  compileSdk 37.1) écartée : `@dependabot ignore` posté.
+- **Construite AVANT le tag** depuis `17230d4` : `--no-build-cache clean assembleRelease
+  -Pnotestech.replaceInstalledApp=true` ; `signer_notes_tech.py` contre l'universel 3.5.0 retéléchargé : **TOUT
+  OK** (cert `ddb385de…`, v2 + v3, 5090-5093, mêmes 4 permissions, pas d'INTERNET) ; `verifier_apk.py notes
+  3.6.0 … --reference-tag v3.5.0` : **CONFORME**.
+- **Mise à jour essayée** sur `emu-test-api34` : 3.5.0 publiée → 3.6.0 (5080 → 5090), notes, note de coffre et
+  note archivée gardées ; version signée passée en pt-BR (« Pesquisar no arquivo », « Novembro de 2026 ») puis en
+  nl, remise sur le système ; aucun plantage.
+- **CI de `main` verte sur `17230d4`** (4 jobs + CodeQL) AVANT le **tag léger `v3.6.0`**. **Release « Latest »** à
+  11 h 27 UTC, APK retéléchargés = fichiers locaux : universel `78c0d11f…dced`, arm64 `dd591a3f…0b5b`,
+  armeabi-v7a `60bf782c…f46f`, x86_64 `60361980…01fa`. Notes EN puis FR, TraduxBR crédité.
+- **Site files-tech** : PR #54 (carte « Sept langues », étiquettes 3.5.0 retirées, entrée `apps.php` à
+  2026-12-04T11:27:07Z, résumés 5091 fr/en/de). « 3.6.0 is out » posté sur #81.
+- **Ensuite** : F-Droid doit SERVIR la 3.6.0 (5091-5093) ; réponse de TraduxBR sur #81 (relecture des pages
+  légales pt-BR ? SMS Tech ?) ; relecteur natif pour le néerlandais.
+
+## Précédemment (écrit le 2026-11-27) — la 3.5.0 est PUBLIÉE
 
 - **Publiée le 2026-11-27** sur le feu vert de Patrice (« enchaine ok pour la release 3.5.0 »), quatre jours
   après la date prévue (lundi 23). Condition Q6 remplie : F-Droid servait la 3.4.0 (API lue le 11-27 :

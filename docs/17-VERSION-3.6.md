@@ -89,7 +89,8 @@ version après la 1.32.0.
 - [x] Fiches F-Droid des cinq langues existantes, journaux 5091-5093 × 5, README, version 3.6.0 (509)
 - [x] Traductions : pt-BR de TraduxBR (PR #81) complété ; nl et pages légales pt-BR assistés (chaînes,
   pages légales, fiches, journaux 5091-5093 × 7)
-- [ ] Contrôles : tests JVM, lint, detekt, ktlint ; agent `android-i18n-strings-cleaner` ; essai sur
-  émulateur dans les deux langues
-- [ ] PR, CI verte, fusion
-- [ ] Publication
+- [x] Contrôles : tests JVM, lint, detekt, ktlint ; audit i18n (défauts corrigés, `da6b7d6`) ; audit 3 axes
+  (rien de Critical/High/Medium) ; essai sur émulateur dans les deux langues
+- [x] PR #82, CI verte, fusionnée (`13b49ed`) ; dépendances du jour J, PR #87 (`17230d4`)
+- [x] **Publiée le 2026-12-04** : tag léger `v3.6.0` sur `17230d4`, release « Latest », site PR #54
+- [ ] F-Droid sert la 3.6.0 (5091-5093)
