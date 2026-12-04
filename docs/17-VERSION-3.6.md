@@ -11,6 +11,7 @@
 |---|---|---|
 | **D-052** Portugais du Brésil (`pt-BR`) et néerlandais (`nl`) : interface, pages légales, fiche F-Droid | Patrice, 2026-11-30 | décidé |
 | Dépendances : wrapper Gradle 9.9.2, KSP 2.3.14, AGP 9.5.2 | PR #80 (`1e8beca`, reprend #75-#77) | fusionné |
+| Dépendances du jour J : wrapper Gradle 9.9.3 (somme = transparency log F-Droid), AGP 9.5.3, JUnit 5.14.5 | Dependabot #84-#86, proposées et retenues par Patrice le 2026-12-04 (règle « Dependabot avant le tag ») | regroupées en PR |
 | Compose BOM 2026.11.01 | PR #74 | **écarté** : exige compileSdk 37.1, à monter avec une build F-Droid prouvée en 37.1 (note dans `gradle/libs.versions.toml`) ; #74 fermée |
 
 ## D-052 — Deux langues de plus, puis s'arrêter à sept
