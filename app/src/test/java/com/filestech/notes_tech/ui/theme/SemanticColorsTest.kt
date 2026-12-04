@@ -114,6 +114,17 @@ class SemanticColorsTest {
         assertThat(surSombre.luminance()).isGreaterThan(surClaire.luminance())
     }
 
+    /**
+     * The gold of the thanks' hands (2026-12-04): the lighter gold on the dark surface, the darker one on
+     * the light surface — swapped, the light gold would melt into a light screen.
+     */
+    @Test
+    fun `the thanks gold is the lighter one on a dark surface`() {
+        val surSombre = SemanticColors.thanksGoldOn(darkColorScheme())
+        val surClaire = SemanticColors.thanksGoldOn(lightColorScheme())
+        assertThat(surSombre.luminance()).isGreaterThan(surClaire.luminance())
+    }
+
     private fun contraste(premier: Color, fond: Color): Float {
         val a = premier.luminance()
         val b = fond.luminance()
