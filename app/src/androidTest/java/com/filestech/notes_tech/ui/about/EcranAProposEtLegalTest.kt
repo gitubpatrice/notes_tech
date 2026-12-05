@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -11,6 +14,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -96,7 +100,8 @@ class EcranAProposEtLegalTest {
 
     /**
      * D-050 (3.5.0): the thanks is at the bottom of the screen, and a screen reader reads its words only —
-     * the folded hands are decoration, out of the accessibility tree.
+     * the folded hands are decoration: shown, but with no description to read. (They were the 🙏 emoji until
+     * 2026-12-05, kept out of the tree; they are a picture now.)
      */
     @Test
     fun le_remerciement_est_en_bas_et_les_mains_jointes_ne_sont_pas_lues() {
@@ -104,7 +109,9 @@ class EcranAProposEtLegalTest {
         regle.waitForIdle()
 
         regle.onNodeWithText(texte(R.string.about_thanks_body)).performScrollTo().assertIsDisplayed()
-        regle.onAllNodesWithText("🙏", substring = true).assertCountEquals(0)
+        regle.onNodeWithTag(TAG_MAINS_JOINTES, useUnmergedTree = true)
+            .assertIsDisplayed()
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription))
     }
 
     // ── Les mentions légales ─────────────────────────────────────────────────────────────────────
