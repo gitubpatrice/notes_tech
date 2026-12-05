@@ -27,11 +27,11 @@ import com.filestech.notes_tech.R
  *
  * - No contributor's name: nobody agreed to appear in the app, and a list of names would never be up to
  *   date (the same choice as SMS Tech, written next to `about_thanks_body`).
- * - The folded hands are a picture in gold with a brown outline, Patrice's (2026-12-05), the same in SMS Tech
- *   and Agenda Tech. It replaces the 🙏 emoji, white then gold, that a colour matrix tinted and an outline drawn
- *   around it framed (2026-11-17 to 12-04). Transparent around the hands, it sits on a light surface as on a
- *   dark one; 128 px in `drawable-nodpi` as the splash logo, four times the 32 dp it is shown at. Decorative — no
- *   content description, a screen reader reads the text only.
+ * - The folded hands are a picture, Patrice's (2026-12-05): gold hands with a brown outline before a golden
+ *   heart, the same in SMS Tech and Agenda Tech. It replaces the 🙏 emoji, white then gold, that a colour matrix
+ *   tinted and an outline drawn around it framed (2026-11-17 to 12-04). Transparent around it, it sits on a
+ *   light surface as on a dark one; 128 px in `drawable-nodpi` as the splash logo, four times the 32 dp it is
+ *   shown at. Decorative — no content description, a screen reader reads the text only.
  * - The frame follows the theme (`outlineVariant`: light grey in light, discreet in dark), like the
  *   dividers of this screen.
  */
