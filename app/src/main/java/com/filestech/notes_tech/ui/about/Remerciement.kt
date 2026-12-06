@@ -27,11 +27,13 @@ import com.filestech.notes_tech.R
  *
  * - No contributor's name: nobody agreed to appear in the app, and a list of names would never be up to
  *   date (the same choice as SMS Tech, written next to `about_thanks_body`).
- * - The folded hands are a picture, Patrice's (2026-12-05): gold hands with a brown outline before a golden
- *   heart, the same in SMS Tech and Agenda Tech. It replaces the 🙏 emoji, white then gold, that a colour matrix
- *   tinted and an outline drawn around it framed (2026-11-17 to 12-04). Transparent around it, it sits on a
- *   light surface as on a dark one; 128 px in `drawable-nodpi` as the splash logo, four times the 32 dp it is
- *   shown at. Decorative — no content description, a screen reader reads the text only.
+ * - The folded hands are a picture, Patrice's: gold hands on a blue lotus (2026-12-06), the same in SMS Tech
+ *   and Agenda Tech, after gold hands before a golden heart (2026-12-05), themselves in place of the 🙏 emoji,
+ *   white then gold, that a colour matrix tinted and an outline drawn around it framed (2026-11-17 to 12-04).
+ *   Transparent around it, it sits on a light surface as on a dark one. 200 × 174 px in `drawable-nodpi`, five
+ *   times the 40 dp width it is shown at: sharp up to xxxhdpi (4×). Wider than tall, it is fitted into a 40 dp
+ *   square (`ContentScale.Fit`, `Image`'s default), which leaves 2.6 dp above and below. Decorative — no
+ *   content description, a screen reader reads the text only.
  * - The frame follows the theme (`outlineVariant`: light grey in light, discreet in dark), like the
  *   dividers of this screen.
  */
@@ -48,7 +50,7 @@ internal fun Remerciement(modifier: Modifier = Modifier) {
         Image(
             painter = painterResource(R.drawable.mains_jointes),
             contentDescription = null,
-            modifier = Modifier.size(32.dp).testTag(TAG_MAINS_JOINTES),
+            modifier = Modifier.size(40.dp).testTag(TAG_MAINS_JOINTES),
         )
         Spacer(Modifier.size(6.dp))
         Text(
