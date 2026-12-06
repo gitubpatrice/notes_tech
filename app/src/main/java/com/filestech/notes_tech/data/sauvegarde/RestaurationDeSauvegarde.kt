@@ -2,8 +2,8 @@ package com.filestech.notes_tech.data.sauvegarde
 
 import android.content.Context
 import android.net.Uri
-import android.provider.OpenableColumns
 import com.filestech.notes_tech.core.crypto.wipe
+import com.filestech.notes_tech.data.fournisseurs.LecteurDeFournisseur
 import com.filestech.notes_tech.data.local.entity.FolderEntity
 import com.filestech.notes_tech.data.local.entity.NoteEntity
 import com.filestech.notes_tech.data.local.mapper.TagCodec
@@ -19,7 +19,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
+import java.io.InputStream
 import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.util.UUID
@@ -76,24 +79,23 @@ class RestaurationDeSauvegarde @Inject constructor(
         IllegalArgumentException("aucun code pour le coffre $dossierId")
 
     /**
-     * What can be refused before any secret is asked: a file too large by the size its provider gives,
-     * and a header that is not a backup's, or one of a newer version. Nothing is decrypted.
+     * The file's provider did not serve it whole within [DELAI_DE_COPIE_MS] — silent, refusing, or
+     * throwing (audit 2026-12-06, P-4). Not an [IOException]: that one says "wrong secret" on screen, and
+     * no secret was tried yet.
+     */
+    class FichierInaccessibleException : IllegalStateException("sauvegarde inaccessible chez son fournisseur")
+
+    /**
+     * What can be refused before any secret is asked: a file too large, and a header that is not a
+     * backup's, or one of a newer version. Nothing is decrypted.
      *
      * @throws FichierDeSauvegarde.SauvegardeRefuseeException the file is refused, and why.
+     * @throws FichierInaccessibleException its provider did not serve it.
      */
-    suspend fun examiner(document: Uri) = withContext(Dispatchers.IO) {
-        val taille = context.contentResolver.query(document, arrayOf(OpenableColumns.SIZE), null, null, null)?.use {
-            if (it.moveToFirst() && !it.isNull(0)) it.getLong(0) else null
-        }
-        // A size the provider does not give is not refused here: the reading counts what it reads.
-        if (taille != null && taille > FichierDeSauvegarde.TAILLE_MAX) {
-            throw FichierDeSauvegarde.SauvegardeRefuseeException(FichierDeSauvegarde.Refus.TROP_GROS)
-        }
-        val entree = context.contentResolver.openInputStream(document)
-            ?: throw IOException("sauvegarde impossible a ouvrir")
+    suspend fun examiner(document: Uri) = surUneCopie(document) { copie ->
         val pasUneSauvegarde =
             FichierDeSauvegarde.SauvegardeRefuseeException(FichierDeSauvegarde.Refus.PAS_UNE_SAUVEGARDE)
-        entree.use {
+        copie.inputStream().use {
             try {
                 FichierDeSauvegarde.lireLEnTete(it)
             } catch (e: FichierDeSauvegarde.SauvegardeRefuseeException) {
@@ -136,11 +138,9 @@ class RestaurationDeSauvegarde @Inject constructor(
         secret: String,
         codes: Map<String, String>?,
         essai: String?,
-    ): Resultat = withContext(Dispatchers.IO) {
-        val entree = context.contentResolver.openInputStream(document)
-            ?: throw IOException("sauvegarde impossible a ouvrir")
+    ): Resultat = surUneCopie(document) { copie ->
         val condense = MessageDigest.getInstance("SHA-256")
-        DigestInputStream(entree, condense).use { brut ->
+        DigestInputStream(copie.inputStream(), condense).use { brut ->
             val borne = FichierDeSauvegarde.borne(brut)
             // Before any derivation: a header version 1 does not write is refused here (R-10).
             val (enTete, octetsDeLEnTete) = FichierDeSauvegarde.lireLEnTete(borne)
@@ -173,6 +173,63 @@ class RestaurationDeSauvegarde @Inject constructor(
             } finally {
                 cle.wipe()
                 passage.effacerLesCles()
+            }
+        }
+    }
+
+    /**
+     * 🔴 **No byte of the provider is read in a transaction, nor without a delay** (security audit of
+     * 2026-12-06, P-4).
+     *
+     * The writing pass reads the file inside the Room transaction: a provider that stopped serving it held
+     * every write of the app for as long as it liked, behind a waiting dialog that never closed. Each pass
+     * now copies [document] first — on [LECTEUR]'s own thread, within [DELAI_DE_COPIE_MS], at most
+     * [FichierDeSauvegarde.TAILLE_MAX] bytes — into the private cache, and reads the copy; the copy is
+     * deleted after the pass, whatever its end. It holds the backup as written: encrypted.
+     *
+     * Each pass copies anew: the writing pass's digest still holds it to the bytes the trial read — a file
+     * replaced in between is still refused ([FichierChangeException]).
+     *
+     * @throws FichierInaccessibleException the provider did not serve the file within the delay.
+     * @throws FichierDeSauvegarde.SauvegardeRefuseeException ([FichierDeSauvegarde.Refus.TROP_GROS]) past
+     *   the bound — without the size its provider may announce, which was asked without a delay.
+     */
+    private suspend fun <T> surUneCopie(document: Uri, lecture: suspend (File) -> T): T = withContext(Dispatchers.IO) {
+        val dossier = File(context.cacheDir, DOSSIER_DES_COPIES).apply { mkdirs() }
+        val copie = File.createTempFile("restauration", null, dossier)
+        try {
+            val issue = LECTEUR.lire(DELAI_DE_COPIE_MS, refus = Copie.INACCESSIBLE) { suivre ->
+                val entree = context.contentResolver.openInputStream(document) ?: return@lire Copie.INACCESSIBLE
+                suivre(entree).use { copierAuPlus(it, copie) }
+            }
+            when (issue) {
+                Copie.FAITE -> lecture(copie)
+                Copie.TROP_GROSSE ->
+                    throw FichierDeSauvegarde.SauvegardeRefuseeException(FichierDeSauvegarde.Refus.TROP_GROS)
+                Copie.INACCESSIBLE -> throw FichierInaccessibleException()
+            }
+        } finally {
+            copie.delete()
+        }
+    }
+
+    private enum class Copie { FAITE, TROP_GROSSE, INACCESSIBLE }
+
+    /**
+     * [flux] into [copie], [FichierDeSauvegarde.TAILLE_MAX] bytes at most. A stream that gives nothing
+     * without ending is refused, as the share receiver refuses it (C-1, 3.5.0): it would spin a core.
+     */
+    private fun copierAuPlus(flux: InputStream, copie: File): Copie {
+        FileOutputStream(copie).use { sortie ->
+            val tampon = ByteArray(TAMPON)
+            var total = 0L
+            while (true) {
+                val n = flux.read(tampon)
+                if (n < 0) return Copie.FAITE
+                if (n == 0) return Copie.INACCESSIBLE
+                total += n
+                if (total > FichierDeSauvegarde.TAILLE_MAX) return Copie.TROP_GROSSE
+                sortie.write(tampon, 0, n)
             }
         }
     }
@@ -348,9 +405,27 @@ class RestaurationDeSauvegarde @Inject constructor(
         readOnce = false,
     )
 
-    private companion object {
+    companion object {
         /** The `vault_mode` the vault service writes (`FolderDao.provisionPassphraseVault`, `provisionPinVault`). */
-        const val MODE_PHRASE = "passphrase"
-        const val MODE_CODE = "pin"
+        private const val MODE_PHRASE = "passphrase"
+        private const val MODE_CODE = "pin"
+
+        /** The copies of [surUneCopie], in the private cache — emptied by the panic with the rest of it. */
+        private const val DOSSIER_DES_COPIES = "restauration"
+
+        /** For up to 64 MB from a provider that may download it first: generous, but an end. */
+        private const val DELAI_DE_COPIE_MS = 120_000L
+        private const val TAMPON = 64 * 1024
+
+        /** Its own thread, one copy at a time: the sealed notes' and the shares' readers are not held by it. */
+        private val LECTEUR = LecteurDeFournisseur("sauvegardes")
+
+        /**
+         * A copy a killed process left behind, removed at the next start (`NotesTechApplication`), as the
+         * export archives are. It is encrypted; still, nothing of a restore outlives it.
+         */
+        fun purgerLesCopies(context: Context) {
+            File(context.cacheDir, DOSSIER_DES_COPIES).deleteRecursively()
+        }
     }
 }

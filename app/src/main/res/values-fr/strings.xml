@@ -390,6 +390,7 @@
     <string name="shortcut_dictation_long">Dicter une note</string>
     <string name="depot_title">Dépôt rapide</string>
     <string name="depot_explanation">S\'écrit dans la Boîte de réception sans déverrouiller Notes Tech. Rien de ce que l\'appli contient ne se lit ici.</string>
+    <string name="depot_erased_when_away">Si l\'écran s\'éteint, ou si vous quittez cet écran plus d\'une minute, ce que vous avez tapé est effacé.</string>
     <string name="depot_text">Texte</string>
     <string name="depot_action">Déposer</string>
     <string name="depot_failed">La note n\'a pas pu être déposée. Votre texte est toujours là.</string>

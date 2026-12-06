@@ -385,6 +385,7 @@
     <string name="shortcut_dictation_long">Dictar una nota</string>
     <string name="depot_title">Depósito rápido</string>
     <string name="depot_explanation">Se escribe en la Bandeja de entrada sin desbloquear Notes Tech. Aquí no se puede leer nada de lo que contiene la app.</string>
+    <string name="depot_erased_when_away">Si la pantalla se apaga, o sale de esta pantalla más de un minuto, su texto se borra.</string>
     <string name="depot_text">Texto</string>
     <string name="depot_action">Depositar</string>
     <string name="depot_failed">No se pudo depositar la nota. Su texto sigue aquí.</string>

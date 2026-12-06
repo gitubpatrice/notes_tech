@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.filestech.notes_tech.R
 import com.filestech.notes_tech.ui.common.HAUTEUR_MAXIMALE_LISTE_DE_CHOIX
+import com.filestech.notes_tech.ui.secure.protectionDeSaisie
 
 /**
  * La feuille qui propose un titre à lier, et la création si aucun ne convient.
@@ -135,95 +136,102 @@ fun FeuilleDAutocompletion(
         runCatching { focus.requestFocus() }
     }
 
+    // Audit 2026-12-06, P-5: the sheet is a window of its own, whose root gives its fields the plain
+    // clipboard — the protection of a vault note's fields is read here and given back inside.
+    val protection = protectionDeSaisie()
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .imePadding()
-                .navigationBarsPadding(),
-        ) {
-            Text(
-                text = stringResource(R.string.link_autocomplete_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics { heading() },
-            )
-            Spacer(Modifier.height(12.dp))
-
-            OutlinedTextField(
-                value = saisie,
-                onValueChange = {
-                    saisie = it
-                    // ⚠️ Toute frappe **annule** une validation retenue : elle portait sur un autre
-                    // titre que celui qui est maintenant à l'écran.
-                    validationEnAttente = false
-                    onRequeteChange(it)
-                },
-                label = { Text(stringResource(R.string.link_autocomplete_hint)) },
-                singleLine = true,
-                leadingIcon = { Icon(Icons.Outlined.Link, contentDescription = null) },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                // Valider au clavier prend le titre tapé tel quel — jamais la première suggestion
-                // approchante. Le détail de ce que « tel quel » veut dire quand ce titre existe déjà
-                // est dans [decisionDeValidation], et il diverge de l'application publiée.
-                keyboardActions = KeyboardActions(onDone = { appliquer(decisionDeValidation(etat)) }),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus),
-            )
-            Spacer(Modifier.height(12.dp))
-
-            when {
-                // 🔴 **Tant que la réponse n'est pas là, on ne dit rien de ce qu'elle contiendra.**
-                // Ni « Aucun résultat », ni « Créer *X* » : les deux affirment quelque chose sur une
-                // recherche qui n'a pas eu lieu. C'est le motif §76, sur un autre écran.
-                etat.enAttente -> Box(
-                    modifier = Modifier.fillMaxWidth().padding(24.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    CircularProgressIndicator(Modifier.semantics { contentDescription = chargement })
-                }
-
-                // A failed search offers nothing, creation included: it saw nothing, so it cannot tell
-                // whether the note exists. Enter does nothing either — this line says why.
-                etat.annoncerLEchec -> Text(
-                    text = stringResource(R.string.link_autocomplete_failed),
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+        protection.DansLaFenetre {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .imePadding()
+                    .navigationBarsPadding(),
+            ) {
+                Text(
+                    text = stringResource(R.string.link_autocomplete_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.semantics { heading() },
                 )
+                Spacer(Modifier.height(12.dp))
 
-                etat.annoncerAucunResultat -> Text(
-                    text = stringResource(R.string.link_autocomplete_empty),
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                OutlinedTextField(
+                    value = saisie,
+                    onValueChange = {
+                        saisie = it
+                        // ⚠️ Toute frappe **annule** une validation retenue : elle portait sur un autre
+                        // titre que celui qui est maintenant à l'écran.
+                        validationEnAttente = false
+                        onRequeteChange(it)
+                    },
+                    label = { Text(stringResource(R.string.link_autocomplete_hint)) },
+                    singleLine = true,
+                    leadingIcon = { Icon(Icons.Outlined.Link, contentDescription = null) },
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    // Valider au clavier prend le titre tapé tel quel — jamais la première suggestion
+                    // approchante. Le détail de ce que « tel quel » veut dire quand ce titre existe déjà
+                    // est dans [decisionDeValidation], et il diverge de l'application publiée.
+                    keyboardActions = KeyboardActions(onDone = { appliquer(decisionDeValidation(etat)) }),
+                    modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 )
+                Spacer(Modifier.height(12.dp))
 
-                else -> LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = HAUTEUR_MAXIMALE_LISTE_DE_CHOIX)) {
-                    items(items = etat.titres, key = { it.id }) { note ->
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = note.title.ifEmpty { stringResource(R.string.note_untitled) },
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            leadingContent = {
-                                Icon(Icons.AutoMirrored.Outlined.Notes, contentDescription = null)
-                            },
-                            modifier = Modifier.clickable { onChoisirUnTitre(note.title) },
-                        )
+                when {
+                    // 🔴 **Tant que la réponse n'est pas là, on ne dit rien de ce qu'elle contiendra.**
+                    // Ni « Aucun résultat », ni « Créer *X* » : les deux affirment quelque chose sur une
+                    // recherche qui n'a pas eu lieu. C'est le motif §76, sur un autre écran.
+                    etat.enAttente -> Box(
+                        modifier = Modifier.fillMaxWidth().padding(24.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CircularProgressIndicator(Modifier.semantics { contentDescription = chargement })
                     }
-                    if (etat.proposerLaCreation) {
-                        item(key = CLE_CREATION) {
+
+                    // A failed search offers nothing, creation included: it saw nothing, so it cannot tell
+                    // whether the note exists. Enter does nothing either — this line says why.
+                    etat.annoncerLEchec -> Text(
+                        text = stringResource(R.string.link_autocomplete_failed),
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    )
+
+                    etat.annoncerAucunResultat -> Text(
+                        text = stringResource(R.string.link_autocomplete_empty),
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    )
+
+                    else -> LazyColumn(
+                        modifier = Modifier.fillMaxWidth().heightIn(max = HAUTEUR_MAXIMALE_LISTE_DE_CHOIX),
+                    ) {
+                        items(items = etat.titres, key = { it.id }) { note ->
                             ListItem(
                                 headlineContent = {
-                                    Text(stringResource(R.string.link_autocomplete_create_new, etat.requete))
+                                    Text(
+                                        text = note.title.ifEmpty { stringResource(R.string.note_untitled) },
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 },
-                                leadingContent = { Icon(Icons.Filled.Add, contentDescription = null) },
-                                modifier = Modifier.clickable { onCreer(etat.requete) },
+                                leadingContent = {
+                                    Icon(Icons.AutoMirrored.Outlined.Notes, contentDescription = null)
+                                },
+                                modifier = Modifier.clickable { onChoisirUnTitre(note.title) },
                             )
+                        }
+                        if (etat.proposerLaCreation) {
+                            item(key = CLE_CREATION) {
+                                ListItem(
+                                    headlineContent = {
+                                        Text(stringResource(R.string.link_autocomplete_create_new, etat.requete))
+                                    },
+                                    leadingContent = { Icon(Icons.Filled.Add, contentDescription = null) },
+                                    modifier = Modifier.clickable { onCreer(etat.requete) },
+                                )
+                            }
                         }
                     }
                 }
+                Spacer(Modifier.height(16.dp))
             }
-            Spacer(Modifier.height(16.dp))
         }
     }
 }

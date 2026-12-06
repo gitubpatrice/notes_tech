@@ -82,6 +82,12 @@ internal fun EcranDeDepot(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // Audit 2026-12-06, P-1: said before it happens — a draft lost without warning is lost work.
+            Text(
+                text = stringResource(R.string.depot_erased_when_away),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             OutlinedTextField(
                 value = etat.titre,
                 onValueChange = onTitre,

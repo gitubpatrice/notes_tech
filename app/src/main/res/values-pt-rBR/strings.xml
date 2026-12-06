@@ -459,6 +459,7 @@
     <string name="shortcut_dictation_long">Ditar uma nota</string>
     <string name="depot_title">Envio rápido</string>
     <string name="depot_explanation">Salvo na Caixa de entrada sem desbloquear o Notes Tech. Nenhum dado armazenado pelo app pode ser lido nesta tela.</string>
+    <string name="depot_erased_when_away">Se a tela apagar, ou se você sair desta tela por mais de um minuto, seu texto será apagado.</string>
     <string name="depot_text">Texto</string>
     <string name="depot_action">Enviar</string>
     <string name="depot_failed">Não foi possível salvar a nota. Seu texto continua aqui.</string>

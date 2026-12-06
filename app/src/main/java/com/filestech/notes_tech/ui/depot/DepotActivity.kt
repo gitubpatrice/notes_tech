@@ -2,6 +2,8 @@ package com.filestech.notes_tech.ui.depot
 
 import android.content.Context
 import android.os.Bundle
+import android.os.PowerManager
+import android.os.SystemClock
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -37,6 +39,8 @@ import javax.inject.Inject
  *   the selected text to another app in 3.1.1.
  * - **The keyboard's learning** follows the setting of D-040, as everywhere.
  * - **The text never reaches the saved state** — see [DepotViewModel].
+ * - **A draft not dropped is forgotten** when the screen turns off, or after a minute away
+ *   ([GardeDuBrouillon], audit 2026-12-06, P-1).
  */
 @AndroidEntryPoint
 class DepotActivity : ComponentActivity() {
@@ -46,8 +50,24 @@ class DepotActivity : ComponentActivity() {
 
     private val viewModel: DepotViewModel by viewModels()
 
+    /** Audit 2026-12-06, P-1: the draft does not wait for whoever opens the drop next. */
+    private val garde = GardeDuBrouillon()
+
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase.avecLaLangueChoisie())
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (garde.revient(SystemClock.elapsedRealtime())) viewModel.oublierLeBrouillon()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // A rotation is not a leaving: the same screen comes straight back.
+        if (isChangingConfigurations) return
+        val ecranAllume = getSystemService(PowerManager::class.java)?.isInteractive != false
+        if (garde.quitte(SystemClock.elapsedRealtime(), ecranAllume)) viewModel.oublierLeBrouillon()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

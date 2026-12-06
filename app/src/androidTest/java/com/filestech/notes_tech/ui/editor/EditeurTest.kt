@@ -655,6 +655,20 @@ class EditeurTest {
         assertThat(suppressions).hasSize(1)
     }
 
+    /**
+     * Audit 2026-12-06, P-2: a note with a lifetime offers no Export — its plain copy would outlive the
+     * erasing (D-043). The previous test is the witness: the same entry on an ordinary note.
+     */
+    @Test
+    fun a_note_with_a_lifetime_offers_no_export() {
+        val etat = noteChargee()
+        poser(etat.copy(note = etat.note?.copy(readOnce = true)))
+
+        regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_copy_markdown)).assertExists()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_export)).assertDoesNotExist()
+    }
+
     // ------------------------------------------------------------------ le panneau de liens
 
     /**

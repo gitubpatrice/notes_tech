@@ -88,6 +88,19 @@ class DepotViewModelTest {
         assertThat(depot.etat.value.peutDeposer).isTrue()
     }
 
+    /** Audit 2026-12-06, P-1: forgotten, the draft leaves nothing — title, text, nor a message. */
+    @Test
+    fun `a forgotten draft leaves nothing on the screen`() {
+        depot.titre("Code")
+        depot.texte("x".repeat(LongueurDUneNote.CARACTERES_MAX + 1))
+        depot.texte("4242")
+
+        depot.oublierLeBrouillon()
+
+        assertThat(depot.etat.value).isEqualTo(EtatDuDepot())
+        coVerify(exactly = 0) { notes.create(any(), any(), any(), any()) }
+    }
+
     @Test
     fun `a title or a text beyond a note's limits is not taken`() {
         depot.titre("t".repeat(NotesRepository.TITLE_MAX_LENGTH + 1))

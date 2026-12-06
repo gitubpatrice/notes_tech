@@ -827,7 +827,10 @@ fun NoteEditorScreen(
                             onCouleur = feuilles.couleur,
                             onDureeDeVie = feuilles.dureeDeVie,
                             onPartagerScellee = feuilles.partageScelle,
-                            onExporter = onExporter,
+                            // Audit 2026-12-06, P-2: a note with a lifetime is never exported (D-043) —
+                            // its plain copy would outlive the erasing. The archive and the backup leave it
+                            // out already; the view model refuses too.
+                            onExporter = onExporter.takeIf { note.expiresAt == null && !note.readOnce },
                             onCopier = onCopier,
                             onCorbeille = onCorbeille,
                             onSupprimerDefinitivement = onSupprimerDefinitivement,
@@ -1469,7 +1472,8 @@ private fun MenuDeDebordement(
     onCouleur: () -> Unit,
     onDureeDeVie: () -> Unit,
     onPartagerScellee: () -> Unit,
-    onExporter: () -> Unit,
+    /** `null` for a note with a lifetime: never exported (D-043; audit 2026-12-06, P-2). */
+    onExporter: (() -> Unit)?,
     onCopier: () -> Unit,
     onCorbeille: () -> Unit,
     onSupprimerDefinitivement: () -> Unit,
@@ -1596,14 +1600,16 @@ private fun MenuDeDebordement(
                 onDureeDeVie()
             },
         )
-        DropdownMenuItem(
-            text = { Text(stringResource(R.string.note_editor_menu_export)) },
-            leadingIcon = { Icon(Icons.Outlined.FileDownload, contentDescription = null) },
-            onClick = {
-                ouvert = false
-                onExporter()
-            },
-        )
+        if (onExporter != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.note_editor_menu_export)) },
+                leadingIcon = { Icon(Icons.Outlined.FileDownload, contentDescription = null) },
+                onClick = {
+                    ouvert = false
+                    onExporter()
+                },
+            )
+        }
         // 3.4.0 (D-044): next to the export, the other gesture that sends the note out — sealed.
         DropdownMenuItem(
             text = { Text(stringResource(R.string.note_share_sealed)) },

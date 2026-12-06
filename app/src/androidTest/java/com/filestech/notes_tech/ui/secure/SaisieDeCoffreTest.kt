@@ -5,7 +5,10 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.view.inputmethod.EditorInfo
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -108,6 +111,34 @@ class SaisieDeCoffreTest {
     }
 
     /**
+     * 🔴 Security audit of 2026-12-06, P-5: a field in a SHEET opened from a vault note — its own window,
+     * whose root gives the plain clipboard — copies the protected way once [ProtectionDeSaisie] gives the
+     * protection back inside it, as the link sheet does.
+     */
+    @Test
+    fun the_selection_copy_in_a_sheet_of_a_vault_note_goes_the_protected_way() {
+        val natif = pressePapiersNatif()
+        natif.setPrimaryClip(ClipData.newPlainText("before", "before"))
+
+        copierDansUneFeuille(protectionRendue = true, texte = "PIN 4242")
+
+        assertThat(deposes).containsExactly("PIN 4242")
+        assertThat(natif.primaryClip?.getItemAt(0)?.text?.toString()).isEqualTo("before")
+    }
+
+    /**
+     * The witness of the previous one: without the protection given back, the sheet's field writes a
+     * plain clip — the leak the audit found, which proves the test sees the sheet's own clipboard.
+     */
+    @Test
+    fun the_control_a_sheet_without_the_protection_given_back_copies_plain() {
+        copierDansUneFeuille(protectionRendue = false, texte = "PIN 4242")
+
+        assertThat(deposes).isEmpty()
+        assertThat(pressePapiersNatif().primaryClip?.getItemAt(0)?.text?.toString()).isEqualTo("PIN 4242")
+    }
+
+    /**
      * 🔴🔴 **Issue #36: the long press that closed 3.1.0.** The tests above go through the fields'
      * semantic actions, which never show the selection toolbar — and showing it is what threw, for
      * every note: foundation 1.12 asks the clipboard, through `nativeClipboardManager`, whether it
@@ -194,6 +225,28 @@ class SaisieDeCoffreTest {
                 TextField(value = valeur, onValueChange = { valeur = it }, modifier = Modifier.testTag(CHAMP))
             }
         }
+        copierLeChamp(texte, action)
+    }
+
+    /** As [copierParLaSelection], from a field in a sheet opened under an active [SaisieDeCoffre]. */
+    @OptIn(ExperimentalMaterial3Api::class)
+    private fun copierDansUneFeuille(protectionRendue: Boolean, texte: String) {
+        regle.setContent {
+            SaisieDeCoffre(actif = true, deposer = { deposes += it }, surEchec = { echecs += it }) {
+                val protection = protectionDeSaisie()
+                ModalBottomSheet(onDismissRequest = {}) {
+                    val champ: @Composable () -> Unit = {
+                        var valeur by remember { mutableStateOf(TextFieldValue(texte)) }
+                        TextField(value = valeur, onValueChange = { valeur = it }, modifier = Modifier.testTag(CHAMP))
+                    }
+                    if (protectionRendue) protection.DansLaFenetre(champ) else champ()
+                }
+            }
+        }
+        copierLeChamp(texte, SemanticsActions.CopyText)
+    }
+
+    private fun copierLeChamp(texte: String, action: SemanticsPropertyKey<AccessibilityAction<() -> Boolean>>) {
         regle.onNodeWithTag(CHAMP).performClick()
         regle.onNodeWithTag(CHAMP).performTextInputSelection(TextRange(0, texte.length))
         regle.onNodeWithTag(CHAMP).performSemanticsAction(action)

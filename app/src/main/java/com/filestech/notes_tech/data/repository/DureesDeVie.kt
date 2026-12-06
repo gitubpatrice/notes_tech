@@ -1,6 +1,7 @@
 package com.filestech.notes_tech.data.repository
 
 import com.filestech.notes_tech.data.local.DatabaseProvider
+import com.filestech.notes_tech.data.local.purgerLeJournal
 import com.filestech.notes_tech.domain.model.DureeDeVie
 import kotlinx.coroutines.CancellationException
 import timber.log.Timber
@@ -33,7 +34,11 @@ class DureesDeVie @Inject constructor(private val databases: DatabaseProvider, p
      *
      * @return how many were erased.
      */
-    suspend fun purger(): Int = databases.get().noteWriteDao().deleteExpired(clock.millis())
+    suspend fun purger(): Int {
+        val database = databases.get()
+        // Audit 2026-12-06, P-3: the rows' old images leave the main file too (see `purgerLeJournal`).
+        return database.noteWriteDao().deleteExpired(clock.millis()).also { if (it > 0) database.purgerLeJournal() }
+    }
 
     /**
      * [purger], its failure kept quiet: the opening and the list call it as a catch-up, which the next

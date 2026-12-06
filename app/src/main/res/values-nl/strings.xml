@@ -379,6 +379,7 @@
     <string name="shortcut_dictation_long">Een notitie dicteren</string>
     <string name="depot_title">Snel deponeren</string>
     <string name="depot_explanation">Wordt in de Inbox gezet zonder Notes Tech te ontgrendelen. Niets van wat de app bevat, is hier te lezen.</string>
+    <string name="depot_erased_when_away">Gaat het scherm uit, of verlaat je dit scherm langer dan een minuut, dan wordt je tekst gewist.</string>
     <string name="depot_text">Tekst</string>
     <string name="depot_action">Deponeren</string>
     <string name="depot_failed">De notitie kon niet worden gedeponeerd. Je tekst staat er nog.</string>

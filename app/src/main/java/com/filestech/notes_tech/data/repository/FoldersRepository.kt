@@ -6,6 +6,7 @@ import com.filestech.notes_tech.data.local.DatabaseProvider
 import com.filestech.notes_tech.data.local.NotesDatabase
 import com.filestech.notes_tech.data.local.entity.FolderEntity
 import com.filestech.notes_tech.data.local.mapper.toDomain
+import com.filestech.notes_tech.data.local.purgerLeJournal
 import com.filestech.notes_tech.domain.model.Folder
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
@@ -129,7 +130,13 @@ class FoldersRepository @Inject constructor(private val databases: DatabaseProvi
      *
      * @return `false` si l'identifiant est inconnu **ou** s'il s'agit de la boîte de réception.
      */
-    suspend fun delete(id: String): Boolean = databases.get().folderDao().delete(id) > 0
+    suspend fun delete(id: String): Boolean {
+        val database = databases.get()
+        val supprime = database.folderDao().delete(id) > 0
+        // Audit 2026-12-06, P-3: its notes went by the cascade; their old images leave the main file too.
+        if (supprime) database.purgerLeJournal()
+        return supprime
+    }
 
     /**
      * Vide un dossier vers un autre avant de le supprimer, pour garder ses notes.

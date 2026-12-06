@@ -7,6 +7,7 @@ import com.filestech.notes_tech.data.local.dao.FolderDao
 import com.filestech.notes_tech.data.local.dao.VaultMaterial
 import com.filestech.notes_tech.data.local.entity.NoteEntity
 import com.filestech.notes_tech.data.local.mapper.toDomain
+import com.filestech.notes_tech.data.local.purgerLeJournal
 import com.filestech.notes_tech.domain.model.EncryptedBody
 import com.filestech.notes_tech.domain.model.EncryptedFormat
 import com.filestech.notes_tech.domain.model.Note
@@ -646,6 +647,10 @@ class FolderVaultService @Inject constructor(
                     database.linkWriter.detachSealedNote(note.id)
                 }
             }
+        }.also { bilan ->
+            // Audit 2026-12-06, P-3: the notes' pages in clear stay in the main file until a checkpoint —
+            // once for the folder, after the last note's commit (see `purgerLeJournal`).
+            if (bilan.done > 0) database.purgerLeJournal()
         }
     }
 

@@ -69,6 +69,16 @@ class DepotViewModel @Inject constructor(private val notes: NotesRepository, pri
         }
     }
 
+    /**
+     * The draft forgotten — the phone left, or the drop away too long ([GardeDuBrouillon], audit
+     * 2026-12-06, P-1). Not while a drop is being written: it ends in a moment, and closes the screen
+     * when it succeeds; its failure keeps the text, as its message says.
+     */
+    fun oublierLeBrouillon() {
+        if (_etat.value.enCours) return
+        _etat.value = EtatDuDepot()
+    }
+
     fun deposer() {
         val courant = _etat.value
         if (!courant.peutDeposer) return

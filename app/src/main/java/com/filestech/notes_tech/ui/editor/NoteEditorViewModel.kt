@@ -611,6 +611,10 @@ class NoteEditorViewModel @Inject constructor(
             }
 
             val fraiche = notes.find(noteId) ?: return@tenterUneAction
+            // Audit 2026-12-06, P-2: a note with a lifetime is never exported (D-043), as the archive and
+            // the backup leave it out — its plain copy in `cache/exports` outlived the erasing. The menu
+            // hides the entry; this is the second lock, for a lifetime set while the menu was open.
+            if (fraiche.expiresAt != null || fraiche.readOnce) return@tenterUneAction
             val dossier = folders.find(fraiche.folderId)
             // The same `folder:` rule as the whole-archive export — a default inbox name in the app's
             // language, a missing folder by its identifier (it read "" here, and the stored French

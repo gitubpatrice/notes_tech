@@ -14,6 +14,7 @@
 | **D-056** Annuler / Rétablir dans l'éditeur | idée n° 5, Patrice 2026-12-06 | codé, tests JVM verts |
 | Historique des versions d'une note | issue #10 point 2, idée n° 1 | choix à confirmer par Patrice |
 | Audit de sécurité complet (palier profond) | Patrice 2026-12-06 | rendu : `audits/securite-2026-12-06.md` (5 constats FAIBLE) |
+| Correctifs P-1 à P-5 de cet audit | Patrice 2026-12-06, « fais ce qu'il y a de mieux » | codés, tests JVM verts ; détail au §8 du rapport |
 
 ## D-053 — Filtre par couleur
 
@@ -102,6 +103,6 @@
 
 ## Textes et surfaces publiques
 
-Dix chaînes × sept langues (`home_filter_*`, `selection_export*`, `settings_vault_titles*`,
-`note_editor_redo` ; Annuler reprend `common_undo`). À écrire au
+Onze chaînes × sept langues (`home_filter_*`, `selection_export*`, `settings_vault_titles*`,
+`note_editor_redo` ; Annuler reprend `common_undo` ; `depot_erased_when_away`, correctif P-1). À écrire au
 moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).
