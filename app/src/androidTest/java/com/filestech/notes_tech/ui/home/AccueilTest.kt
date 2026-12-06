@@ -1,6 +1,7 @@
 package com.filestech.notes_tech.ui.home
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -23,7 +24,10 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.filestech.notes_tech.IsolatedPreferencesContext
 import com.filestech.notes_tech.R
+import com.filestech.notes_tech.controllerWithScreenshotsAllowed
 import com.filestech.notes_tech.domain.model.Folder
 import com.filestech.notes_tech.domain.model.Note
 import com.filestech.notes_tech.domain.model.NoteSortMode
@@ -31,8 +35,10 @@ import com.filestech.notes_tech.ui.CHAMP_DE_SAISIE
 import com.filestech.notes_tech.ui.actionnablesSansNom
 import com.filestech.notes_tech.ui.actionsPerduesALaFusion
 import com.filestech.notes_tech.ui.champsDeSaisieSansNom
+import com.filestech.notes_tech.ui.secure.LocalSecureWindow
 import com.filestech.notes_tech.ui.theme.NotesTechTheme
 import com.google.common.truth.Truth.assertThat
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,6 +71,14 @@ class AccueilTest {
 
     @get:Rule
     val regle = createAndroidComposeRule<ComponentActivity>()
+
+    private val isole = IsolatedPreferencesContext(InstrumentationRegistry.getInstrumentation().targetContext)
+
+    /** Screenshots allowed in the settings: only a guard secures the window, so the test sees it. */
+    private val fenetre = controllerWithScreenshotsAllowed(isole)
+
+    @After
+    fun tearDown() = isole.delete(PLUGIN_FILE)
 
     private val nouvellesNotesDemandees = mutableListOf<Unit>()
     private val banniereFermee = mutableListOf<Unit>()
@@ -103,36 +117,40 @@ class AccueilTest {
         etatCourant.value = etat
         pose = true
         regle.setContent {
-            NotesTechTheme {
-                HomeScreen(
-                    state = etatCourant.value,
-                    onQueryChange = { requetes += it },
-                    onSortSelected = { trisChoisis += it },
-                    onOpenNote = { notesOuvertes += it },
-                    onSelectionnerNote = { notesEnActions += it },
-                    toutEstSelectionne = false,
-                    actionsDeSelection = ActionsDeSelection(
-                        onFermer = { gestesDeSelection += "fermer" },
-                        onToutSelectionner = { gestesDeSelection += "tout" },
-                        onArchiver = { gestesDeSelection += "archiver" },
-                        onDeplacer = { gestesDeSelection += "deplacer" },
-                        onCorbeille = { gestesDeSelection += "corbeille" },
-                        onEditer = { gestesDeSelection += "editer" },
-                        onEpingler = { gestesDeSelection += "epingler:$it" },
-                        onFavori = { gestesDeSelection += "favori:$it" },
-                        onCouleur = { gestesDeSelection += "couleur" },
-                        onExporter = { gestesDeSelection += "exporter" },
-                        onSupprimerDefinitivement = { gestesDeSelection += "supprimer" },
-                    ),
-                    onNewNote = { nouvellesNotesDemandees += Unit },
-                    onOpenDrawer = { tiroirsOuverts += Unit },
-                    onQuitterLArchive = { sortiesDeLArchive += Unit },
-                    onOpenSearch = { recherchesOuvertes += Unit },
-                    onOpenSettings = { reglagesOuverts += Unit },
-                    onOpenAbout = {},
-                    onOpenSealedNote = {},
-                    onDismissVaultLostBanner = { banniereFermee += Unit },
-                )
+            // Required since 3.7.0: the home screen calls `SecureWindowGuard`, which throws without a
+            // controller — deliberately, a silent one would pass an unprotected screen for a protected one.
+            CompositionLocalProvider(LocalSecureWindow provides fenetre) {
+                NotesTechTheme {
+                    HomeScreen(
+                        state = etatCourant.value,
+                        onQueryChange = { requetes += it },
+                        onSortSelected = { trisChoisis += it },
+                        onOpenNote = { notesOuvertes += it },
+                        onSelectionnerNote = { notesEnActions += it },
+                        toutEstSelectionne = false,
+                        actionsDeSelection = ActionsDeSelection(
+                            onFermer = { gestesDeSelection += "fermer" },
+                            onToutSelectionner = { gestesDeSelection += "tout" },
+                            onArchiver = { gestesDeSelection += "archiver" },
+                            onDeplacer = { gestesDeSelection += "deplacer" },
+                            onCorbeille = { gestesDeSelection += "corbeille" },
+                            onEditer = { gestesDeSelection += "editer" },
+                            onEpingler = { gestesDeSelection += "epingler:$it" },
+                            onFavori = { gestesDeSelection += "favori:$it" },
+                            onCouleur = { gestesDeSelection += "couleur" },
+                            onExporter = { gestesDeSelection += "exporter" },
+                            onSupprimerDefinitivement = { gestesDeSelection += "supprimer" },
+                        ),
+                        onNewNote = { nouvellesNotesDemandees += Unit },
+                        onOpenDrawer = { tiroirsOuverts += Unit },
+                        onQuitterLArchive = { sortiesDeLArchive += Unit },
+                        onOpenSearch = { recherchesOuvertes += Unit },
+                        onOpenSettings = { reglagesOuverts += Unit },
+                        onOpenAbout = {},
+                        onOpenSealedNote = {},
+                        onDismissVaultLostBanner = { banniereFermee += Unit },
+                    )
+                }
             }
         }
         regle.waitForIdle()
@@ -680,6 +698,21 @@ class AccueilTest {
         regle.onNode(badge).assertDoesNotExist()
     }
 
+    /**
+     * 🔴 3-axis audit, 2026-12-06, M2: a vault's titles in clear (D-055) secure the window — no screenshot,
+     * no thumbnail in the recents — as long as the list shows any, and only then. The control is the same
+     * list without them: the window is released.
+     */
+    @Test
+    fun la_fenetre_est_protegee_tant_que_la_liste_montre_des_titres_de_coffre() {
+        val note = note("n1", "")
+        poser(HomeUiState(notes = listOf(note), loading = false, titresDeCoffre = mapOf("n1" to "Bank")))
+        assertThat(fenetre.activeNow()).isTrue()
+
+        poser(HomeUiState(notes = listOf(note), loading = false))
+        assertThat(fenetre.activeNow()).isFalse()
+    }
+
     private fun note(id: String, titre: String, dossier: String = DOSSIER_ID): Note = Note(
         id = id,
         title = titre,
@@ -712,5 +745,6 @@ class AccueilTest {
         const val NOM_DOSSIER = "Dossier de test"
         const val PERDUES = 2
         const val HORODATAGE = 1_700_000_000_000L
+        const val PLUGIN_FILE = "FlutterSharedPreferences"
     }
 }
