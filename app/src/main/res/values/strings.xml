@@ -172,7 +172,7 @@
     <string name="note_editor_export_failed">Export failed: %1$s</string>
     <string name="note_editor_moved">Note moved</string>
     <string name="note_versions">Earlier versions</string>
-    <string name="note_versions_explanation">Each time you finish writing in this note, the text it had before is kept here. The last 20 versions stay on this phone only — encrypted in a vault — and never go into backups or exports. Restoring one keeps the current text first. A lifetime, or a move into or out of a vault, erases them.</string>
+    <string name="note_versions_explanation">Each time you finish writing in this note, the text it had before is kept here. The last 20 versions stay on this phone only, never in backups or exports; in a vault, they are encrypted like the note. Restoring one keeps the current text first. A lifetime, or a move into or out of a vault, erases them.</string>
     <string name="note_versions_empty">No earlier version yet.</string>
     <string name="note_versions_failed">The versions could not be read.</string>
     <string name="note_versions_restored">Version restored — the previous text is among the versions.</string>

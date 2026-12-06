@@ -152,7 +152,7 @@
     <string name="note_editor_export_failed">Esportazione non riuscita: %1$s</string>
     <string name="note_editor_moved">Nota spostata</string>
     <string name="note_versions">Versioni precedenti</string>
-    <string name="note_versions_explanation">Ogni volta che si finisce di scrivere in questa nota, il testo che aveva prima viene conservato qui. Le ultime 20 versioni restano solo su questo telefono — cifrate in una cassaforte — e non finiscono mai nei backup né nelle esportazioni. Ripristinarne una conserva prima il testo attuale. Una durata, o lo spostamento dentro o fuori da una cassaforte, le cancella.</string>
+    <string name="note_versions_explanation">Ogni volta che si finisce di scrivere in questa nota, il testo che aveva prima viene conservato qui. Le ultime 20 versioni restano solo su questo telefono e non finiscono mai nei backup né nelle esportazioni; in una cassaforte sono cifrate come la nota. Ripristinarne una conserva prima il testo attuale. Una durata, o lo spostamento dentro o fuori da una cassaforte, le cancella.</string>
     <string name="note_versions_empty">Ancora nessuna versione precedente.</string>
     <string name="note_versions_failed">Impossibile leggere le versioni.</string>
     <string name="note_versions_restored">Versione ripristinata — il testo precedente è tra le versioni.</string>

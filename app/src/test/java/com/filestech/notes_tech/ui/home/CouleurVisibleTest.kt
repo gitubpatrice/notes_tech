@@ -3,7 +3,9 @@ package com.filestech.notes_tech.ui.home
 import com.filestech.notes_tech.domain.model.EncryptedBody
 import com.filestech.notes_tech.domain.model.Note
 import com.filestech.notes_tech.domain.model.NoteColor
+import com.filestech.notes_tech.security.vault.MalformedVaultDataException
 import com.filestech.notes_tech.security.vault.VaultSessionClosedException
+import com.filestech.notes_tech.security.vault.WrongSecretException
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.DisplayName
@@ -81,6 +83,25 @@ class CouleurVisibleTest {
             if (it.id == "a") throw VaultSessionClosedException(COFFRE) else " "
         }
         assertThat(titres).isEmpty()
+    }
+
+    /**
+     * 3-axis audit, 2026-12-06, H1: a blob that does not open comes as a `VaultException` — wrong tag, or
+     * damaged — never as a `GeneralSecurityException`. One such note stays locked; the others keep their title.
+     */
+    @Test
+    fun `a blob that does not open keeps that note locked, not the whole list`() = runTest {
+        val abimee = note(scellee = true, id = "abimee")
+        val tronquee = note(scellee = true, id = "tronquee")
+        val saine = note(scellee = true, id = "saine")
+        val titres = titresAMontrer(listOf(abimee, tronquee, saine), setOf(COFFRE)) {
+            when (it.id) {
+                "abimee" -> throw WrongSecretException()
+                "tronquee" -> throw MalformedVaultDataException("blob trop court")
+                else -> "Titre sain"
+            }
+        }
+        assertThat(titres).containsExactly("saine", "Titre sain")
     }
 
     @Test

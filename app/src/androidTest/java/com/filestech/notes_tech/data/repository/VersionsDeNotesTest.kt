@@ -2,6 +2,7 @@ package com.filestech.notes_tech.data.repository
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.filestech.notes_tech.data.local.DatabaseProvider
+import com.filestech.notes_tech.data.local.entity.NoteVersionEntity
 import com.filestech.notes_tech.domain.model.DureeDeVie
 import com.filestech.notes_tech.domain.model.Note
 import com.filestech.notes_tech.security.vault.FolderVaultService
@@ -151,6 +152,71 @@ class VersionsDeNotesTest {
 
         assertThat(lignes(note.id)).hasSize(1)
         assertThat(versions.enregistrer(note, "Groceries", "milk, eggs", instant(2))).isFalse()
+    }
+
+    /** At equal instants, the last recorded are kept (data-room audit, 2026-12-06, B1). */
+    @Test
+    fun at_equal_instants_the_last_recorded_are_kept(): Unit = runBlocking {
+        val note = noteOrdinaire("v")
+
+        (1..VersionsDeNotes.MAXIMUM + 2).forEach { n -> versions.enregistrer(note, "", "v$n", instant(1)) }
+
+        val gardees = versions.lister(note).map { it.contenu }
+        assertThat(gardees).hasSize(VersionsDeNotes.MAXIMUM)
+        assertThat(gardees.first()).isEqualTo("v${VersionsDeNotes.MAXIMUM + 2}")
+        assertThat(gardees.last()).isEqualTo("v3")
+    }
+
+    /**
+     * 3-axis audit, 2026-12-06, H1: a blob that is another version's does not open under this one's
+     * associated data. It is left out — the list is not lost for it.
+     */
+    @Test
+    fun a_version_whose_blob_does_not_open_is_left_out(): Unit = runBlocking {
+        val note = noteDeCoffre()
+        versions.enregistrer(note, "Bank", "first", instant(1))
+        versions.enregistrer(note, "Bank", "second", instant(2))
+        val premiere = lignes(note.id).last()
+        databases.get().noteVersionDao().insert(premiere.copy(id = UUID.randomUUID().toString(), stateAt = 0L))
+
+        assertThat(versions.lister(note).map { it.contenu }).containsExactly("second", "first").inOrder()
+    }
+
+    /**
+     * 3-axis audit, 2026-12-06, M1: an emptied note is not sealed on entering a vault — its versions in clear
+     * must not enter with it.
+     */
+    @Test
+    fun an_emptied_note_moved_into_a_vault_leaves_its_versions_behind(): Unit = runBlocking {
+        val dossier = folders.create("Plain $suffixe").id.also { dossiers += it }
+        val vide = notes.create(folderId = dossier, title = "", content = "")
+        versions.enregistrer(vide, "Groceries", "milk", instant(1))
+        val coffre = coffreOuvert()
+
+        assertThat(notes.moveToFolder(vide.id, coffre)).isTrue()
+
+        assertThat(lignes(vide.id)).isEmpty()
+    }
+
+    /**
+     * A version in clear in a vault — an empty note's, from before its folder became one — is never shown,
+     * and the vault's next opening erases it (data-room audit, 2026-12-06, M1).
+     */
+    @Test
+    fun a_version_in_clear_in_a_vault_is_never_shown_and_goes_at_the_next_opening(): Unit = runBlocking {
+        val dossier = folders.create("Plain $suffixe").id.also { dossiers += it }
+        val vide = notes.create(folderId = dossier, title = "", content = "")
+        versions.enregistrer(vide, "Groceries", "milk", instant(1))
+        vaults.createPassphraseVault(dossier, PHRASE)
+        // The vault is created: whatever ran then, the version is put back in clear, as a race would leave it.
+        val claire = NoteVersionEntity("claire-$suffixe", vide.id, 2_000L, "Groceries", "milk", null)
+        databases.get().noteVersionDao().insert(claire)
+        val dansLeCoffre = requireNotNull(notes.find(vide.id))
+
+        assertThat(versions.lister(dansLeCoffre)).isEmpty()
+
+        vaults.reprotectPlaintextNotes(dossier)
+        assertThat(lignes(vide.id)).isEmpty()
     }
 
     @Test

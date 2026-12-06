@@ -628,8 +628,9 @@ class NotesRepository @Inject constructor(
         val relocated = sealIfVault(current.toDomain().copy(folderId = folderId))
         // D-057 (3.7.0): the earlier versions do not cross a vault's border — in clear, they would stay in
         // clear in a vault; sealed with the vault they leave (a note emptied there is no longer sealed), they
-        // would not open outside it.
-        if (relocated.isLocked || folders.isVaultFolder(current.folderId)) {
+        // would not open outside it. The destination counts too (3-axis audit, 2026-12-06, M1): a note emptied
+        // is not sealed, and its versions in clear would enter the vault with it.
+        if (relocated.isLocked || folders.isVaultFolder(current.folderId) || folders.isVaultFolder(folderId)) {
             database.noteVersionDao().deleteForNote(id)
         }
         if (relocated.isLocked) {

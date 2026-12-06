@@ -23,6 +23,8 @@ import androidx.compose.ui.semantics.AccessibilityAction
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsPropertyKey
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
@@ -249,6 +251,12 @@ class SaisieDeCoffreTest {
     private fun copierLeChamp(texte: String, action: SemanticsPropertyKey<AccessibilityAction<() -> Boolean>>) {
         regle.onNodeWithTag(CHAMP).performClick()
         regle.onNodeWithTag(CHAMP).performTextInputSelection(TextRange(0, texte.length))
+        // The field offers Copy only once it holds the selection — not always by the next frame on a slow
+        // emulator: "the node is missing [CopyText]", once in two CI runs of the same commit (2026-12-06).
+        regle.waitUntil(ATTENTE_MS) {
+            regle.onAllNodes(hasTestTag(CHAMP) and SemanticsMatcher.keyIsDefined(action))
+                .fetchSemanticsNodes().isNotEmpty()
+        }
         regle.onNodeWithTag(CHAMP).performSemanticsAction(action)
         regle.waitForIdle()
     }

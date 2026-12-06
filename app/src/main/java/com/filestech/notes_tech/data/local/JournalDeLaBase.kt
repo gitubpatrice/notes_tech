@@ -1,6 +1,5 @@
 package com.filestech.notes_tech.data.local
 
-import android.database.SQLException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -51,7 +50,9 @@ internal suspend fun NotesDatabase.purgerLeJournal(): Boolean {
                 openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").use { curseur ->
                     curseur.moveToFirst() && curseur.getInt(0) == 0
                 }
-            } catch (e: SQLException) {
+            } catch (e: RuntimeException) {
+                // Not `SQLException` alone (data-room audit, 2026-12-06, B4): a base closed meanwhile throws
+                // `IllegalStateException`. Nothing suspends in this block, so no cancellation is caught here.
                 Timber.w(e, "checkpoint refuse")
                 false
             }

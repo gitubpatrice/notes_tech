@@ -1,8 +1,11 @@
 # Notes Tech 3.7.0 — filtre par couleur, export de la sélection, titres d'un coffre ouvert, Annuler / Rétablir, versions précédentes
 
 > Décidée par Patrice le 2026-12-06, sur cinq idées proposées : « fais le 1, le 2, 3, 4 et 5 et audit
-> complet ». Le n° 1 (historique des versions, issue #10 point 2) suit ; ce fichier le recevra quand ses
-> choix seront tranchés.
+> complet ». Le n° 1 (historique des versions, issue #10 point 2) est la D-057, sur les choix par défaut
+> validés le même jour (« fais ce qu'il y a de mieux »).
+>
+> **Tag prévu le 2026-12-20** (Patrice, 2026-12-06) : passage de version, changelog fastlane, README et
+> site se font cette semaine-là, pas avant.
 
 ## Contenu
 
@@ -15,6 +18,7 @@
 | **D-057** Versions précédentes d'une note | issue #10 point 2, idée n° 1 ; choix par défaut validés par Patrice (« fais ce qu'il y a de mieux », 2026-12-06) | codé, tests JVM verts |
 | Audit de sécurité complet (palier profond) | Patrice 2026-12-06 | rendu : `audits/securite-2026-12-06.md` (5 constats FAIBLE) |
 | Correctifs P-1 à P-5 de cet audit | Patrice 2026-12-06, « fais ce qu'il y a de mieux » | codés, tests JVM verts ; détail au §8 du rapport |
+| Audits de fin (3 axes, i18n, plongée data-room sur D-057) et leurs correctifs | « fais tout ce qu'il faut », 2026-12-06 | ci-dessous, § Audits de fin |
 
 ## D-053 — Filtre par couleur
 
@@ -120,6 +124,34 @@ deux dossiers ordinaires les garde.
 **Base** : schéma 12, table `note_versions` (`MIGRATION_11_12`, additive), vérifiée contre l'export de
 KSP par `audits/verifier-schema-room-vs-flutter.py`.
 
+## Audits de fin (2026-12-06)
+
+Trois audits sur le delta `v3.6.0..feat/3.7.0` : `android-3-axes-auditor`, `android-i18n-strings-cleaner`
+et une plongée `android-code-quality-deep-dive` sur la couche données de D-057. Chaque constat retenu a
+été relu dans le code avant d'être corrigé.
+
+- **H1 (3 axes)** — `WrongSecretException` et `MalformedVaultDataException` sont des `VaultException`, pas
+  des `GeneralSecurityException` : les `catch` de `VersionsDeNotes.lister` et de `titresAMontrer` ne les
+  arrêtaient pas, et un seul blob abîmé faisait échouer toute la liste des versions, ou tous les titres
+  du coffre. Corrigé (la fermeture du coffre reste relancée dans `lister`).
+- **M1 (3 axes) et son jumeau** — une note **vide** n'est pas scellée en entrant dans un coffre : déplacée
+  vers un coffre, ou dans un dossier converti en coffre, elle y gardait ses versions en clair.
+  `moveToFolder` efface désormais aussi pour une destination coffre ; la conversion et chaque ouverture
+  d'un coffre (`reprotectPlaintextNotes`) effacent toute version en clair de ses notes
+  (`NoteVersionDao.deleteClearInFolder`).
+- **M1 (data-room)** — `enregistrer` décidait « scellée ou en clair » hors de sa transaction : un dossier
+  devenu coffre entre-temps recevait une version en clair. La transaction relit la nature du dossier. En
+  défense, `lister` ne montre jamais une version en clair dans un coffre ni une scellée hors d'un coffre.
+- **M2 (3 axes)** — les titres d'un coffre ouvert (D-055) s'affichaient sur un accueil sans `FLAG_SECURE` :
+  capture d'écran et vignette des récents les gardaient. `SecureWindowGuard` tant que la liste en montre.
+- **B4 (data-room)** — `purgerLeJournal` n'attrapait que `SQLException` ; une base fermée entre-temps
+  (`IllegalStateException`) faisait échouer un effacement pourtant fait.
+- **i18n** — explication des versions réécrite dans les sept langues (elle taisait l'effacement à
+  l'entrée ou à la sortie d'un coffre) ; guillemets typographiques en néerlandais ; deux tournures pt-BR.
+
+Non retenus ou laissés : B5 (un checkpoint à chaque élagage — choix assumé, hors interface), I1, I2
+(documentés dans le code), et les remarques de style des audits.
+
 ## Tests
 
 - JVM : `HistoriqueDEcritureTest` (14 : regroupement par mot, pause, saut de ligne, Retour arrière,
@@ -138,6 +170,9 @@ KSP par `audits/verifier-schema-room-vs-flutter.py`.
   `VersionsDansLEditeurTest` (fin de séance, note seulement lue, restauration puis Annuler, coffre qui se
   ferme), `MigrationVersDixTest` (base de la 3.6.0 au schéma 11 → 12, cascade sur base migrée),
   `EditeurTest` (entrée du menu ; absente pour une durée de vie).
+- Audits de fin — JVM : `CouleurVisibleTest` (un blob qui ne s'ouvre pas garde sa note verrouillée, pas
+  toute la liste). Instrumentés : `VersionsDeNotesTest` (instants égaux, blob d'une autre version, note
+  vidée déplacée vers un coffre, version en clair dans un coffre jamais montrée puis effacée à l'ouverture).
 
 ## Textes et surfaces publiques
 

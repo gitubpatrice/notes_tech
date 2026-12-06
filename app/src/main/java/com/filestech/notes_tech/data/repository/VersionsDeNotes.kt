@@ -6,6 +6,9 @@ import com.filestech.notes_tech.data.local.entity.NoteVersionEntity
 import com.filestech.notes_tech.data.local.purgerLeJournal
 import com.filestech.notes_tech.domain.model.Note
 import com.filestech.notes_tech.security.vault.FolderVaultService
+import com.filestech.notes_tech.security.vault.MalformedVaultDataException
+import com.filestech.notes_tech.security.vault.VaultSessionClosedException
+import com.filestech.notes_tech.security.vault.WrongSecretException
 import timber.log.Timber
 import java.security.GeneralSecurityException
 import java.time.Instant
@@ -48,8 +51,7 @@ class VersionsDeNotes @Inject constructor(
      * [note] was read, it gets no version — sealed under the wrong key, or kept against its lifetime.
      *
      * @return `true` once recorded.
-     * @throws com.filestech.notes_tech.security.vault.VaultSessionClosedException a vault note's vault is
-     *   closed: there is no key to seal it.
+     * @throws VaultSessionClosedException a vault note's vault is closed: there is no key to seal it.
      */
     suspend fun enregistrer(note: Note, titre: String, contenu: String, etatDu: Instant): Boolean {
         if (note.expiresAt != null || note.readOnce) return false
@@ -71,10 +73,14 @@ class VersionsDeNotes @Inject constructor(
         val database = databases.get()
         val elaguees = database.withTransaction {
             val actuelle = database.noteDao().findById(note.id)
+            // The folder's nature too (data-room audit, 2026-12-06): a folder that became a vault since
+            // [scellee] was read would get a version in clear — and one that stopped being one, a blob no
+            // key opens.
             val memeEtat = actuelle != null &&
                 actuelle.folderId == note.folderId &&
                 actuelle.expiresAt == null &&
-                !actuelle.readOnce
+                !actuelle.readOnce &&
+                (database.folderDao().isVault(actuelle.folderId) ?: true) == scellee
             if (!memeEtat) return@withTransaction null
             database.noteVersionDao().insert(ligne)
             database.noteVersionDao().keepMostRecent(note.id, MAXIMUM)
@@ -85,27 +91,49 @@ class VersionsDeNotes @Inject constructor(
     }
 
     /**
-     * [note]'s versions, the most recent first, in clear. One whose blob does not open — damaged — is left
-     * out, not the whole list.
+     * [note]'s versions, the most recent first, in clear. One whose blob does not open — damaged, or
+     * another's — is left out, not the whole list; so is one whose form does not match the folder's: a
+     * version in clear in a vault is never shown (the vault's next opening erases it, see
+     * `FolderVaultService.reprotectPlaintextNotes`), a sealed one outside a vault has no key.
      *
-     * @throws com.filestech.notes_tech.security.vault.VaultSessionClosedException [note]'s vault is closed.
+     * @throws VaultSessionClosedException [note]'s vault is closed.
      */
-    suspend fun lister(note: Note): List<VersionLisible> =
-        databases.get().noteVersionDao().listForNote(note.id).mapNotNull { ligne ->
+    suspend fun lister(note: Note): List<VersionLisible> {
+        val dansUnCoffre = folders.isVaultFolder(note.folderId)
+        return databases.get().noteVersionDao().listForNote(note.id).mapNotNull { ligne ->
             val instant = Instant.ofEpochMilli(ligne.stateAt)
             val blob = ligne.encryptedContent
-            if (blob == null) {
-                VersionLisible(ligne.id, instant, ligne.title, ligne.content)
-            } else {
-                try {
-                    val (titre, contenu) = vaults.openVersion(note.folderId, note.id, ligne.id, blob)
-                    VersionLisible(ligne.id, instant, titre, contenu)
-                } catch (e: GeneralSecurityException) {
-                    Timber.w(e, "version illisible")
+            when {
+                blob == null && dansUnCoffre -> {
+                    Timber.w("version en clair dans un coffre, ignoree")
                     null
                 }
+                blob == null -> VersionLisible(ligne.id, instant, ligne.title, ligne.content)
+                !dansUnCoffre -> {
+                    Timber.w("version scellee hors d'un coffre, ignoree")
+                    null
+                }
+                else -> ouvrir(note, ligne.id, instant, blob)
             }
         }
+    }
+
+    private suspend fun ouvrir(note: Note, id: String, instant: Instant, blob: ByteArray): VersionLisible? = try {
+        val (titre, contenu) = vaults.openVersion(note.folderId, note.id, id, blob)
+        VersionLisible(id, instant, titre, contenu)
+    } catch (e: WrongSecretException) {
+        // ⚠️ Neither is a `GeneralSecurityException` (3-axis audit, 2026-12-06, H1): a wrong tag comes as
+        // `WrongSecretException`, a short blob as `MalformedVaultDataException`. A vault closed meanwhile,
+        // `VaultSessionClosedException`, goes up: the whole list is then unreadable, not one version.
+        Timber.w(e, "version illisible")
+        null
+    } catch (e: MalformedVaultDataException) {
+        Timber.w(e, "version illisible")
+        null
+    } catch (e: GeneralSecurityException) {
+        Timber.w(e, "version illisible")
+        null
+    }
 
     companion object {
         /** Patrice, 2026-12-06: the last 20. */

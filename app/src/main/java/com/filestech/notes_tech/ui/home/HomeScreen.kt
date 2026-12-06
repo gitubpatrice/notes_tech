@@ -76,6 +76,7 @@ import com.filestech.notes_tech.ui.common.libelleDeTri
 import com.filestech.notes_tech.ui.common.nom
 import com.filestech.notes_tech.ui.common.rememberFolderDisplayName
 import com.filestech.notes_tech.ui.editor.FeuilleDeCouleur
+import com.filestech.notes_tech.ui.secure.SecureWindowGuard
 import com.filestech.notes_tech.ui.theme.CouleursDeNote
 import com.filestech.notes_tech.ui.theme.Formes
 import com.filestech.notes_tech.ui.theme.SemanticColors
@@ -124,6 +125,10 @@ fun HomeScreen(
     // The badge names come from a raw `id → stored name` map: a default inbox name is translated
     // here, at display time, in the language the user chose (notes_tech 2.0.9 parity).
     val nomDuDossier = rememberFolderDisplayName()
+
+    // A vault's titles in clear on screen (D-055): no capture, no thumbnail in the recents — as the vault
+    // note's own editor (3-axis audit, 2026-12-06, M2). Released as soon as the list shows none.
+    SecureWindowGuard(active = state.titresDeCoffre.isNotEmpty())
 
     // The archive's months, recomputed only when the list or its order changes. Not while searching the
     // archive (D-051): the results come by relevance, and months over them would repeat and jumble.

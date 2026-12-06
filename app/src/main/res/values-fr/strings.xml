@@ -157,7 +157,7 @@
     <string name="note_editor_export_failed">Export impossible : %1$s</string>
     <string name="note_editor_moved">Note déplacée</string>
     <string name="note_versions">Versions précédentes</string>
-    <string name="note_versions_explanation">Chaque fois que vous finissez d\'écrire dans cette note, le texte qu\'elle avait avant est gardé ici. Les 20 dernières versions restent sur ce téléphone seulement — chiffrées dans un coffre — et ne vont jamais dans les sauvegardes ni les exports. Restaurer une version garde d\'abord le texte actuel. Une durée de vie, ou un passage dans un coffre ou hors d\'un coffre, les efface.</string>
+    <string name="note_versions_explanation">Chaque fois que vous finissez d\'écrire dans cette note, le texte qu\'elle avait avant est gardé ici. Les 20 dernières versions restent sur ce téléphone seulement, jamais dans les sauvegardes ni les exports ; dans un coffre, elles sont chiffrées comme la note. Restaurer une version garde d\'abord le texte actuel. Une durée de vie, ou un passage dans un coffre ou hors d\'un coffre, les efface.</string>
     <string name="note_versions_empty">Aucune version précédente pour l\'instant.</string>
     <string name="note_versions_failed">Les versions n\'ont pas pu être lues.</string>
     <string name="note_versions_restored">Version restaurée — le texte précédent est parmi les versions.</string>

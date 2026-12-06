@@ -28,4 +28,15 @@ interface NoteVersionDao {
     /** Every version of a note: a lifetime set, a vault entered or left. */
     @Query("DELETE FROM note_versions WHERE note_id = :noteId")
     suspend fun deleteForNote(noteId: String): Int
+
+    /**
+     * The versions in clear of a folder's notes — for a vault, where none may stay: an empty note is never
+     * sealed, so converting its folder does not reach it, and a version written while its folder became a
+     * vault would come in clear. Returns how many were deleted.
+     */
+    @Query(
+        "DELETE FROM note_versions WHERE encrypted_content IS NULL AND note_id IN " +
+            "(SELECT id FROM notes WHERE folder_id = :folderId)",
+    )
+    suspend fun deleteClearInFolder(folderId: String): Int
 }

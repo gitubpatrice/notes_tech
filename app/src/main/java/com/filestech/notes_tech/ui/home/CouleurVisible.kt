@@ -2,6 +2,7 @@ package com.filestech.notes_tech.ui.home
 
 import com.filestech.notes_tech.domain.model.Note
 import com.filestech.notes_tech.domain.model.NoteColor
+import com.filestech.notes_tech.security.vault.VaultException
 import com.filestech.notes_tech.security.vault.VaultSessionClosedException
 import timber.log.Timber
 import java.security.GeneralSecurityException
@@ -49,6 +50,11 @@ internal suspend fun titresAMontrer(
             dechiffrer(note)
         } catch (e: VaultSessionClosedException) {
             Timber.d(e, "titre de coffre : session fermee entre-temps")
+            null
+        } catch (e: VaultException) {
+            // ⚠️ Not a `GeneralSecurityException` (3-axis audit, 2026-12-06, H1): a wrong tag comes as
+            // `WrongSecretException`, a damaged blob as `MalformedVaultDataException` — neither may fail the list.
+            Timber.w(e, "titre de coffre illisible")
             null
         } catch (e: GeneralSecurityException) {
             Timber.w(e, "titre de coffre illisible")

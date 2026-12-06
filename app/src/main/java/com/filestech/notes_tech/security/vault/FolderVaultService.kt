@@ -714,9 +714,11 @@ class FolderVaultService @Inject constructor(
                 }
             }
         }.also { bilan ->
+            // D-057 (3.7.0): an empty note is not sealed above, and keeps its versions in clear — they go too.
+            val versionsEffacees = database.noteVersionDao().deleteClearInFolder(folderId)
             // Audit 2026-12-06, P-3: the notes' pages in clear stay in the main file until a checkpoint —
             // once for the folder, after the last note's commit (see `purgerLeJournal`).
-            if (bilan.done > 0) database.purgerLeJournal()
+            if (bilan.done > 0 || versionsEffacees > 0) database.purgerLeJournal()
         }
     }
 
@@ -866,8 +868,10 @@ class FolderVaultService @Inject constructor(
                 }
             }
         }.also { bilan ->
+            // D-057 (3.7.0): no version in clear stays in a vault — at each opening, whatever left one there.
+            val versionsEffacees = database.noteVersionDao().deleteClearInFolder(folderId)
             // Audit 2026-12-06, P-3: as [encryptAllNotesInFolder], the pages in clear leave the main file.
-            if (bilan.done > 0) database.purgerLeJournal()
+            if (bilan.done > 0 || versionsEffacees > 0) database.purgerLeJournal()
         }.done
     }
 
