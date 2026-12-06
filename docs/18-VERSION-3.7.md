@@ -1,4 +1,4 @@
-# Notes Tech 3.7.0 — filtre par couleur, export de la sélection, titres d'un coffre ouvert, Annuler / Rétablir
+# Notes Tech 3.7.0 — filtre par couleur, export de la sélection, titres d'un coffre ouvert, Annuler / Rétablir, versions précédentes
 
 > Décidée par Patrice le 2026-12-06, sur cinq idées proposées : « fais le 1, le 2, 3, 4 et 5 et audit
 > complet ». Le n° 1 (historique des versions, issue #10 point 2) suit ; ce fichier le recevra quand ses
@@ -12,7 +12,7 @@
 | **D-054** Exporter la sélection en archive ZIP | idée n° 4, Patrice 2026-12-06 | codé, tests JVM verts |
 | **D-055** Titres dans un coffre ouvert (réglage, éteint par défaut) | issue #10 point 1, idée n° 2 | codé, tests JVM verts |
 | **D-056** Annuler / Rétablir dans l'éditeur | idée n° 5, Patrice 2026-12-06 | codé, tests JVM verts |
-| Historique des versions d'une note | issue #10 point 2, idée n° 1 | choix à confirmer par Patrice |
+| **D-057** Versions précédentes d'une note | issue #10 point 2, idée n° 1 ; choix par défaut validés par Patrice (« fais ce qu'il y a de mieux », 2026-12-06) | codé, tests JVM verts |
 | Audit de sécurité complet (palier profond) | Patrice 2026-12-06 | rendu : `audits/securite-2026-12-06.md` (5 constats FAIBLE) |
 | Correctifs P-1 à P-5 de cet audit | Patrice 2026-12-06, « fais ce qu'il y a de mieux » | codés, tests JVM verts ; détail au §8 du rapport |
 
@@ -88,6 +88,38 @@
   son propre Ctrl+Z, dont le résultat est noté comme une modification ordinaire.
 - Une annulation est enregistrée comme toute modification (`programmerLaSauvegarde`).
 
+## D-057 — Versions précédentes (issue #10, point 2)
+
+Les six choix proposés à Patrice le 2026-12-06, retenus tels quels :
+
+- **Une version à la fin de chaque séance d'écriture** : la séance commence au chargement de la note et
+  finit à chaque `saveNow` (sortie de l'écran, appli en arrière-plan, coche « Terminé »). Ce qui est gardé
+  est le texte **d'avant** la séance, s'il a changé — le texte courant est dans la note. Une note seulement
+  lue n'en laisse aucune. Règle pure et testée : `SeanceDEcriture`.
+- **Les 20 dernières** par note (`VersionsDeNotes.MAXIMUM`), la plus ancienne effacée en premier
+  (`keepMostRecent`), puis la base purgée de son texte (`purgerLeJournal`, comme P-3).
+- **Chiffrées comme la note dans un coffre** : `FolderVaultService.sealVersion`, clé du coffre, données
+  associées `note-version/<note>/<version>` (une version ne s'ouvre pas à la place d'une autre ni d'une
+  note). Lisibles coffre ouvert seulement ; le dialogue se ferme avec le coffre (`passerALEtatVerrouille`),
+  et sa fenêtre porte `FLAG_SECURE` dès la première image pour une note de coffre.
+- **Aucune pour une note à durée de vie** (D-043) : rien n'est gardé, et poser une durée efface celles
+  qui existaient (`DureesDeVie.poser`). L'entrée du menu est masquée pour ces notes.
+- **Ni dans la sauvegarde ni dans l'export** : tous deux ne lisent que `notes`.
+- **Restaurer garde d'abord le texte actuel** : la base de la séance si elle a changé, puis le texte
+  à l'écran, enregistrés AVANT d'appliquer la version ; un enregistrement qui échoue n'applique rien et le
+  dit (`note_versions_restore_failed`). La restauration est une modification ordinaire : Annuler la reprend,
+  l'enregistrement suit.
+
+Ce qui efface aussi les versions : la note effacée (clé étrangère `ON DELETE CASCADE`, donc corbeille
+vidée, purge des durées de vie, dossier supprimé ; le mode panique efface la base entière) ; **toute traversée de la frontière d'un
+coffre** — entrée (`moveToFolder`, `encryptAllNotesInFolder`, `reprotectPlaintextNotes`), sortie
+(`relocateLockedNote`, `decryptAllNotesInFolder`), ou départ d'une note vidée d'un coffre : en clair elles
+resteraient en clair dans un coffre ; scellées, elles ne s'ouvriraient plus dehors. Un déplacement entre
+deux dossiers ordinaires les garde.
+
+**Base** : schéma 12, table `note_versions` (`MIGRATION_11_12`, additive), vérifiée contre l'export de
+KSP par `audits/verifier-schema-room-vs-flutter.py`.
+
 ## Tests
 
 - JVM : `HistoriqueDEcritureTest` (14 : regroupement par mot, pause, saut de ligne, Retour arrière,
@@ -100,9 +132,16 @@
   que la barre Annuler / Rétablir suit l'historique, en écriture seulement. **Pas encore exécutés** (CI de
   la PR, ou émulateur).
 - Parité des sept langues : `i18n.*`.
+- D-057 — JVM : `SeanceDEcritureTest` (12), `PremiereLigneDeVersionTest` (3), `DureesDeVieTest` (une durée
+  efface les versions). Instrumentés : `VersionsDeNotesTest` (en clair, les 20 dernières, scellées et
+  illisibles coffre fermé, durée de vie, entrée dans un coffre, déplacement ordinaire, cascade),
+  `VersionsDansLEditeurTest` (fin de séance, note seulement lue, restauration puis Annuler, coffre qui se
+  ferme), `MigrationVersDixTest` (base de la 3.6.0 au schéma 11 → 12, cascade sur base migrée),
+  `EditeurTest` (entrée du menu ; absente pour une durée de vie).
 
 ## Textes et surfaces publiques
 
-Onze chaînes × sept langues (`home_filter_*`, `selection_export*`, `settings_vault_titles*`,
-`note_editor_redo` ; Annuler reprend `common_undo` ; `depot_erased_when_away`, correctif P-1). À écrire au
+Dix-sept chaînes × sept langues (`home_filter_*`, `selection_export*`, `settings_vault_titles*`,
+`note_editor_redo` ; Annuler reprend `common_undo` ; `depot_erased_when_away`, correctif P-1 ;
+`note_versions*`, D-057). À écrire au
 moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).

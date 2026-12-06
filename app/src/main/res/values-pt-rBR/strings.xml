@@ -176,6 +176,12 @@
     <string name="note_editor_copied_to_clipboard">Copiado para a área de transferência</string>
     <string name="note_editor_export_failed">Falha na exportação: %1$s</string>
     <string name="note_editor_moved">Nota movida</string>
+    <string name="note_versions">Versões anteriores</string>
+    <string name="note_versions_explanation">Cada vez que você termina de escrever nesta nota, o texto que ela tinha antes é guardado aqui. As últimas 20 versões ficam só neste telefone — criptografadas em um cofre — e nunca vão para backups nem exportações. Restaurar uma versão guarda primeiro o texto atual. Um prazo de validade, ou mover a nota para dentro ou para fora de um cofre, as apaga.</string>
+    <string name="note_versions_empty">Ainda não há versões anteriores.</string>
+    <string name="note_versions_failed">Não foi possível ler as versões.</string>
+    <string name="note_versions_restored">Versão restaurada — o texto anterior está entre as versões.</string>
+    <string name="note_versions_restore_failed">Versão não restaurada: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota movida para a lixeira</string>
     <string name="common_undo">Desfazer</string>

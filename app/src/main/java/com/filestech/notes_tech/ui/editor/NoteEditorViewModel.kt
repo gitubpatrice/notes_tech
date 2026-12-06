@@ -2,6 +2,7 @@ package com.filestech.notes_tech.ui.editor
 
 import android.os.SystemClock
 import androidx.annotation.StringRes
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -15,6 +16,7 @@ import com.filestech.notes_tech.data.repository.DureesDeVie
 import com.filestech.notes_tech.data.repository.FoldersRepository
 import com.filestech.notes_tech.data.repository.LinksRepository
 import com.filestech.notes_tech.data.repository.NotesRepository
+import com.filestech.notes_tech.data.repository.VersionsDeNotes
 import com.filestech.notes_tech.di.ApplicationScope
 import com.filestech.notes_tech.domain.export.NoteMarkdown
 import com.filestech.notes_tech.domain.markdown.TaskBoxes
@@ -52,6 +54,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.time.Instant
 import javax.inject.Inject
 
 /** L'état de l'éditeur. Le contenu affiché est **en clair, en mémoire seulement**. */
@@ -127,6 +130,13 @@ data class EditorUiState(
 
     /** The title's text — what is saved and compared. */
     val title: String get() = titre.text
+
+    /** The note's text is on screen: loaded, and not behind its vault's lock. */
+    val texteAffiche: Boolean get() = !loading && loadError == null && lockedVault == null && note != null
+
+    /** This state, with what [historique] can undo and redo (D-056). */
+    internal fun avec(historique: HistoriqueDEcriture) =
+        copy(peutAnnuler = historique.peutAnnuler, peutRetablir = historique.peutRetablir)
 }
 
 /**
@@ -172,6 +182,8 @@ data class ActionDEditeur(
     val copieVide: Boolean = false,
     /** The note to open: a `[[Title]]` resolved, or just created — see `ouvrirOuCreerLaNote`. */
     val aOuvrir: String? = null,
+    /** D-057 (3.7.0): an earlier version is the note's text again — the current one kept first. */
+    val versionRestauree: Boolean = false,
     @StringRes val erreur: Int? = null,
     /**
      * ⚠️ **Quelle action a échoué**, pour que l'écran choisisse la bonne phrase.
@@ -182,8 +194,31 @@ data class ActionDEditeur(
      */
     val origine: OrigineDErreur? = null,
 ) {
-    enum class OrigineDErreur { DEPLACEMENT, EXPORT, CREATION, CORBEILLE, SUPPRESSION, COPIE, ARCHIVAGE, DUREE_DE_VIE }
+    enum class OrigineDErreur {
+        DEPLACEMENT,
+        EXPORT,
+        CREATION,
+        CORBEILLE,
+        SUPPRESSION,
+        COPIE,
+        ARCHIVAGE,
+        DUREE_DE_VIE,
+        VERSIONS,
+    }
 }
+
+/**
+ * D-057 (3.7.0): the sheet of the note's earlier versions, while it is open.
+ *
+ * ⚠️ A vault note's versions are here IN CLEAR: the sheet closes — this state goes back to `null` — when
+ * the vault does, with the rest of the plaintext (`passerALEtatVerrouille`).
+ */
+data class FeuilleDeVersions(
+    val chargement: Boolean = true,
+    /** The most recent first. */
+    val versions: List<VersionsDeNotes.VersionLisible> = emptyList(),
+    val echec: Boolean = false,
+)
 
 /**
  * L'éditeur d'une note.
@@ -208,6 +243,7 @@ class NoteEditorViewModel @Inject constructor(
     private val exporter: NoteExporter,
     private val folders: FoldersRepository,
     private val durees: DureesDeVie,
+    private val versions: VersionsDeNotes,
     private val vaults: FolderVaultService,
     private val settings: AppSettings,
     private val clipboard: SensitiveClipboard,
@@ -244,11 +280,21 @@ class NoteEditorViewModel @Inject constructor(
 
     /**
      * D-056 (3.7.0): Undo / Redo. Every change of the two texts below goes into it — [onTitleChange],
-     * [onContentChange], [basculerCase], [basculerListeACocher], [insererAuCurseur], [copieRefusee] —; it is
+     * [onContentChange], [basculerCase], [basculerListeACocher], [insererAuCurseur], [copieRefusee],
+     * [restaurerLaVersion] —; it is
      * forgotten when the note is loaded and when its vault closes: it holds pieces of a vault note's plaintext.
      * In memory only, never in [SavedStateHandle].
      */
     private val historique = HistoriqueDEcriture()
+
+    /**
+     * D-057 (3.7.0): the note's earlier versions — what this editor leaves among them, the text it started
+     * from, at each [saveNow]; and their dialog, which the screen opens and closes here. Started at each load,
+     * forgotten when the vault closes, like [historique]: both hold the plaintext.
+     */
+    internal val versionsDeLaNote = VersionsDeLEditeur(versions, viewModelScope) {
+        _state.value.takeIf { it.texteAffiche }?.note
+    }
 
     /** A lifetime chosen in this session: no erasing at this closing — "after reading" counts from the next. */
     private var dureeDeVieChoisieIci = false
@@ -693,12 +739,12 @@ class NoteEditorViewModel @Inject constructor(
         when {
             avant != null && estLaCoupe(avant.text, avant.selection.min, texte, etat.content.text) -> {
                 noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, etat.content, avant)
-                _state.value = etat.copy(content = avant).avecHistorique()
+                _state.value = etat.copy(content = avant).avec(historique)
                 programmerLaSauvegarde()
             }
             titreAvant != null && estLaCoupe(titreAvant.text, titreAvant.selection.min, texte, etat.title) -> {
                 noterPourAnnuler(HistoriqueDEcriture.Champ.TITRE, etat.titre, titreAvant)
-                _state.value = etat.copy(titre = titreAvant).avecHistorique()
+                _state.value = etat.copy(titre = titreAvant).avec(historique)
                 programmerLaSauvegarde()
             }
         }
@@ -805,8 +851,10 @@ class NoteEditorViewModel @Inject constructor(
     /** The locked state, with no plaintext left in it. */
     private fun passerALEtatVerrouille(perte: Boolean) {
         if (perte) settings.addVaultLostDraft(noteId)
-        // Pieces of the plaintext live in the undo history too: they go with the text.
+        // Pieces of the plaintext live in the undo history too: they go with the text — and so do the
+        // session's base and the versions sheet, both in clear (D-057).
         historique.oublier()
+        versionsDeLaNote.oublier()
         _state.update { etat ->
             EditorUiState(
                 loading = false,
@@ -823,7 +871,7 @@ class NoteEditorViewModel @Inject constructor(
         val texteAChange = value.text != _state.value.title
         titrePrecedent = _state.value.titre
         if (texteAChange) noterPourAnnuler(HistoriqueDEcriture.Champ.TITRE, _state.value.titre, value)
-        _state.value = _state.value.copy(titre = value).avecHistorique()
+        _state.value = _state.value.copy(titre = value).avec(historique)
         if (texteAChange) programmerLaSauvegarde()
     }
 
@@ -847,7 +895,7 @@ class NoteEditorViewModel @Inject constructor(
         val texteAChange = retenue.text != avant.text
         contenuPrecedent = avant
         if (texteAChange) noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, retenue)
-        _state.value = _state.value.copy(content = retenue).avecHistorique()
+        _state.value = _state.value.copy(content = retenue).avec(historique)
         if (texteAChange) programmerLaSauvegarde()
     }
 
@@ -863,9 +911,8 @@ class NoteEditorViewModel @Inject constructor(
     private fun appliquerLHistorique(retour: HistoriqueDEcriture.Retour?) {
         val etat = _state.value
         // Nothing to undo on a note not shown: loading, failed, or its vault locked (whose lock forgot it).
-        val montree = !etat.loading && etat.loadError == null && etat.lockedVault == null
-        if (retour == null || !montree) {
-            _state.value = etat.avecHistorique()
+        if (retour == null || !etat.texteAffiche) {
+            _state.value = etat.avec(historique)
             return
         }
         _state.value = when (retour.champ) {
@@ -877,16 +924,13 @@ class NoteEditorViewModel @Inject constructor(
                 contenuPrecedent = etat.content
                 etat.copy(content = retour.valeur)
             }
-        }.avecHistorique()
+        }.avec(historique)
         programmerLaSauvegarde()
     }
 
     /** [avant] becomes [apres] in [champ]: a step of the undo history, timed on the monotonic clock. */
     private fun noterPourAnnuler(champ: HistoriqueDEcriture.Champ, avant: TextFieldValue, apres: TextFieldValue) =
         historique.noter(champ, avant, apres, SystemClock.uptimeMillis())
-
-    private fun EditorUiState.avecHistorique() =
-        copy(peutAnnuler = historique.peutAnnuler, peutRetablir = historique.peutRetablir)
 
     /**
      * D-047 (3.5.0) : une case touchée dans la lecture, son `[` à [position] dans le texte de la note.
@@ -899,7 +943,7 @@ class NoteEditorViewModel @Inject constructor(
         val texte = TaskBoxes.toggle(avant.text, position) ?: return
         val apres = TextFieldValue(texte, avant.selection)
         noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, apres)
-        _state.value = _state.value.copy(content = apres).avecHistorique()
+        _state.value = _state.value.copy(content = apres).avec(historique)
         programmerLaSauvegarde()
     }
 
@@ -913,7 +957,7 @@ class NoteEditorViewModel @Inject constructor(
         val apres = ListeACocher.basculer(avant)
         if (apres.text == avant.text) return
         noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, apres)
-        _state.value = _state.value.copy(content = apres).avecHistorique()
+        _state.value = _state.value.copy(content = apres).avec(historique)
         programmerLaSauvegarde()
     }
 
@@ -927,7 +971,7 @@ class NoteEditorViewModel @Inject constructor(
         val avant = _state.value.content
         val apres = InsertionDeTexte.dansLaSelection(avant, fragment)
         noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, apres)
-        _state.value = _state.value.copy(content = apres).avecHistorique()
+        _state.value = _state.value.copy(content = apres).avec(historique)
         programmerLaSauvegarde()
     }
 
@@ -1069,10 +1113,49 @@ class NoteEditorViewModel @Inject constructor(
         // qu'il faut rattraper, c'est la PORTEE qui doit survivre au geste qu'elle exécute. Relevé
         // par une relecture externe (Gemini, 2026-08-14).
         val instantane = _state.value
+        // D-057 (3.7.0): the writing session ends here — the text it started from joins the versions,
+        // after the save. Decided now, on the main thread, with the text this save writes.
+        val note = instantane.note?.takeIf { instantane.texteAffiche }
+        val version = note?.let {
+            versionsDeLaNote.clore(SeanceDEcriture.Etat(instantane.title, instantane.content.text, Instant.now()))
+        }
         derniereSauvegarde = applicationScope.launch {
-            withContext(NonCancellable) { enregistrer(instantane) }
+            withContext(NonCancellable) {
+                enregistrer(instantane)
+                if (note != null && version != null) versionsDeLaNote.garder(note, version)
+            }
         }
     }
+
+    /**
+     * D-057 (3.7.0): [version] becomes the note's text again — "restoring keeps the current text first"
+     * (Patrice, 2026-12-06): what would be lost is recorded BEFORE, and the version applied only once it is.
+     * Applied as a change of the two fields: Undo takes it back, and the note is saved as after typing.
+     */
+    fun restaurerLaVersion(version: VersionsDeNotes.VersionLisible) =
+        tenterUneAction(ActionDEditeur.OrigineDErreur.VERSIONS) {
+            val etat = _state.value
+            val note = etat.note?.takeIf { etat.texteAffiche } ?: return@tenterUneAction
+            versionsDeLaNote.garderAvantRestauration(
+                note,
+                SeanceDEcriture.Etat(etat.title, etat.content.text, Instant.now()),
+            )
+            // The vault closed while recording, or the text changed: the version is not put over it.
+            val apres = _state.value
+            if (!apres.texteAffiche || apres.title != etat.title || apres.content.text != etat.content.text) {
+                return@tenterUneAction
+            }
+            val titre = TextFieldValue(version.titre, TextRange(version.titre.length))
+            val contenu = TextFieldValue(version.contenu, TextRange(version.contenu.length))
+            noterPourAnnuler(HistoriqueDEcriture.Champ.TITRE, apres.titre, titre)
+            noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, apres.content, contenu)
+            titrePrecedent = apres.titre
+            contenuPrecedent = apres.content
+            _state.value = apres.copy(titre = titre, content = contenu).avec(historique)
+            versionsDeLaNote.apresRestauration(version)
+            _action.value = ActionDEditeur(versionRestauree = true)
+            programmerLaSauvegarde()
+        }
 
     /**
      * 🔴 **"After reading" (D-043): the note goes when the editor CLOSES** — here, and not on the screen's
@@ -1105,6 +1188,7 @@ class NoteEditorViewModel @Inject constructor(
         viewModelScope.launch {
             // A note loaded again starts with nothing to undo: no step of the text it replaces applies.
             historique.oublier()
+            versionsDeLaNote.oublier()
             val note = notes.find(noteId)
             if (note == null) {
                 _state.value = EditorUiState(loading = false, notFound = true)
@@ -1122,6 +1206,7 @@ class NoteEditorViewModel @Inject constructor(
                     originalTitle = note.title,
                     originalContent = note.content,
                 )
+                versionsDeLaNote.commencer(SeanceDEcriture.Etat(note.title, note.content, note.updatedAt))
                 return@launch
             }
             // 🔴 **Un dossier coffre introuvable ne se déverrouille pas.** Sans cette garde, l'écran
@@ -1183,6 +1268,7 @@ class NoteEditorViewModel @Inject constructor(
                 originalTitle = claire.title,
                 originalContent = claire.content,
             )
+            versionsDeLaNote.commencer(SeanceDEcriture.Etat(claire.title, claire.content, note.updatedAt))
         }
     }
 

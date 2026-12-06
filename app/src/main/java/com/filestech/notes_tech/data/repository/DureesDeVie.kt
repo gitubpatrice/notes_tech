@@ -20,11 +20,18 @@ class DureesDeVie @Inject constructor(private val databases: DatabaseProvider, p
      * How long the note lives; `null` for always. A duration counts from now: choosing "1 hour" again
      * starts the hour again. Writes those two columns only — not `updated_at`, which orders the lists:
      * giving a note a lifetime is not editing it.
+     *
+     * A lifetime set erases the note's earlier versions (3.7.0, D-057): what is to vanish keeps no copy of
+     * itself. After the lifetime, not with it: a version left by a failure goes with the note anyway — the
+     * foreign key cascades —, and none is recorded for it from now on (`VersionsDeNotes`).
      */
     suspend fun poser(id: String, duree: DureeDeVie?): Boolean {
         val expireLe = duree?.duree?.let { clock.instant().plus(it).toEpochMilli() }
         val lectureUnique = duree == DureeDeVie.APRES_LECTURE
-        return databases.get().noteWriteDao().updateLifetime(id, expireLe, lectureUnique) > 0
+        val database = databases.get()
+        val ecrite = database.noteWriteDao().updateLifetime(id, expireLe, lectureUnique) > 0
+        if (ecrite && duree != null && database.noteVersionDao().deleteForNote(id) > 0) database.purgerLeJournal()
+        return ecrite
     }
 
     /**

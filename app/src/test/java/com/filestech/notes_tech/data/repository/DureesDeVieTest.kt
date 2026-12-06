@@ -2,6 +2,7 @@ package com.filestech.notes_tech.data.repository
 
 import com.filestech.notes_tech.data.local.DatabaseProvider
 import com.filestech.notes_tech.data.local.NotesDatabase
+import com.filestech.notes_tech.data.local.dao.NoteVersionDao
 import com.filestech.notes_tech.data.local.dao.NoteWriteDao
 import com.filestech.notes_tech.data.local.purgerLeJournal
 import com.filestech.notes_tech.domain.model.DureeDeVie
@@ -26,12 +27,17 @@ class DureesDeVieTest {
 
     private val maintenant = Instant.parse("2026-11-09T20:00:00Z")
     private val ecriture = mockk<NoteWriteDao>()
+    private val versions = mockk<NoteVersionDao>()
     private lateinit var base: NotesDatabase
     private lateinit var durees: DureesDeVie
 
     @BeforeEach
     fun setUp() {
-        base = mockk { every { noteWriteDao() } returns ecriture }
+        base = mockk {
+            every { noteWriteDao() } returns ecriture
+            every { noteVersionDao() } returns versions
+        }
+        coEvery { versions.deleteForNote(any()) } returns 0
         // The checkpoint itself runs on a real base (`EffacementDansLaBaseTest`): here, whether it is asked.
         mockkStatic("com.filestech.notes_tech.data.local.JournalDeLaBaseKt")
         coEvery { base.purgerLeJournal() } returns true
@@ -55,6 +61,24 @@ class DureesDeVieTest {
         durees.poser("n", DureeDeVie.APRES_LECTURE)
 
         coVerify { ecriture.updateLifetime("n", null, true) }
+    }
+
+    /** D-057 (3.7.0): what is to vanish keeps no copy — a lifetime set erases the earlier versions. */
+    @Test
+    fun `a lifetime set erases the note's versions, and cleans the base of them`() = runTest {
+        coEvery { versions.deleteForNote("n") } returns 3
+
+        durees.poser("n", DureeDeVie.APRES_LECTURE)
+
+        coVerify(exactly = 1) { versions.deleteForNote("n") }
+        coVerify(exactly = 1) { base.purgerLeJournal() }
+    }
+
+    @Test
+    fun `none keeps the versions`() = runTest {
+        durees.poser("n", null)
+
+        coVerify(exactly = 0) { versions.deleteForNote(any()) }
     }
 
     @Test

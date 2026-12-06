@@ -626,6 +626,12 @@ class NotesRepository @Inject constructor(
         if (current.isLocked) throw VaultRelocationException(noteId = id, folderId = current.folderId)
 
         val relocated = sealIfVault(current.toDomain().copy(folderId = folderId))
+        // D-057 (3.7.0): the earlier versions do not cross a vault's border — in clear, they would stay in
+        // clear in a vault; sealed with the vault they leave (a note emptied there is no longer sealed), they
+        // would not open outside it.
+        if (relocated.isLocked || folders.isVaultFolder(current.folderId)) {
+            database.noteVersionDao().deleteForNote(id)
+        }
         if (relocated.isLocked) {
             database.noteWriteDao().lockNote(
                 id = id,
@@ -756,8 +762,13 @@ class NotesRepository @Inject constructor(
         // une comparaison et interdit d'annoncer un déplacement qui n'aurait pas eu lieu — alors
         // que la protection, elle, aurait bien été retirée.
         check(lignes > 0) { "la note $id n'a pas ete deplacee alors que son contenu a ete reecrit" }
+        // D-057 (3.7.0): its versions are sealed under the key of the vault it leaves — they would not open
+        // under another, nor stay sealed in an ordinary folder. They go.
+        database.noteVersionDao().deleteForNote(id)
         resolveIncoming(database, persisted)
         true
+    }.also { deplacee ->
+        if (deplacee) databases.get().purgerLeJournal()
     }
 
     /**

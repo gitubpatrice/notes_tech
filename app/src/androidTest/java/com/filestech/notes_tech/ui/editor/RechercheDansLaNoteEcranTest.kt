@@ -93,7 +93,7 @@ class RechercheDansLaNoteEcranTest {
                     onInfos = {},
                     onDeplacer = {},
                     onArchiver = {},
-                    feuilles = FeuillesDeLaFiche(couleur = {}, dureeDeVie = {}, partageScelle = {}),
+                    feuilles = FeuillesDeLaFiche(couleur = {}, dureeDeVie = {}, partageScelle = {}, versions = {}),
                     onExporter = {},
                     onCopier = {},
                     onCorbeille = {},

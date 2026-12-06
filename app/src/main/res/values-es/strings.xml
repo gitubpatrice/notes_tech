@@ -151,6 +151,12 @@
     <string name="note_editor_copied_to_clipboard">Copiado al portapapeles</string>
     <string name="note_editor_export_failed">No se pudo exportar: %1$s</string>
     <string name="note_editor_moved">Nota movida</string>
+    <string name="note_versions">Versiones anteriores</string>
+    <string name="note_versions_explanation">Cada vez que termina de escribir en esta nota, el texto que tenía antes se guarda aquí. Las últimas 20 versiones se quedan solo en este teléfono —cifradas en una caja fuerte— y nunca van a las copias de seguridad ni a las exportaciones. Restaurar una guarda primero el texto actual. Una duración, o mover la nota a una caja fuerte o fuera de ella, las borra.</string>
+    <string name="note_versions_empty">Todavía no hay versiones anteriores.</string>
+    <string name="note_versions_failed">No se pudieron leer las versiones.</string>
+    <string name="note_versions_restored">Versión restaurada: el texto anterior está entre las versiones.</string>
+    <string name="note_versions_restore_failed">Versión no restaurada: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota movida a la papelera</string>
     <string name="common_undo">Deshacer</string>

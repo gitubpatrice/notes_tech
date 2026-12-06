@@ -143,6 +143,12 @@
     <string name="note_editor_copied_to_clipboard">In die Zwischenablage kopiert</string>
     <string name="note_editor_export_failed">Export fehlgeschlagen: %1$s</string>
     <string name="note_editor_moved">Notiz verschoben</string>
+    <string name="note_versions">Frühere Versionen</string>
+    <string name="note_versions_explanation">Jedes Mal, wenn Sie mit dem Schreiben in dieser Notiz fertig sind, wird ihr vorheriger Text hier aufbewahrt. Die letzten 20 Versionen bleiben nur auf diesem Telefon – in einem Tresor verschlüsselt – und gelangen nie in Sicherungen oder Exporte. Beim Wiederherstellen wird zuerst der aktuelle Text aufbewahrt. Eine Lebensdauer oder das Verschieben in einen Tresor oder aus einem Tresor löscht sie.</string>
+    <string name="note_versions_empty">Noch keine frühere Version.</string>
+    <string name="note_versions_failed">Die Versionen konnten nicht gelesen werden.</string>
+    <string name="note_versions_restored">Version wiederhergestellt – der vorherige Text ist unter den Versionen.</string>
+    <string name="note_versions_restore_failed">Version nicht wiederhergestellt: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Notiz in den Papierkorb verschoben</string>
     <string name="common_undo">Rückgängig</string>

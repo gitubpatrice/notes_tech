@@ -45,6 +45,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.EnhancedEncryption
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Mic
@@ -282,6 +283,14 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
         state = state,
         onFermer = { partageScelleOuvert = false },
     )
+    // D-057 (3.7.0): held by the view model, which closes it when the vault does — its text is in clear.
+    val feuilleDeVersions by viewModel.versionsDeLaNote.feuille.collectAsStateWithLifecycle()
+    DialogueDesVersions(
+        feuille = feuilleDeVersions,
+        dansUnCoffre = state.isVaultNote,
+        onRestaurer = viewModel::restaurerLaVersion,
+        onFermer = viewModel.versionsDeLaNote::fermer,
+    )
     AnnonceDeLectureUnique(
         noteChargee = chargee,
         effaceeALaFermeture = viewModel.effaceeALaFermeture,
@@ -468,6 +477,7 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
                 couleur = { couleurOuverte = true },
                 dureeDeVie = { dureeDeVieOuverte = true },
                 partageScelle = { partageScelleOuvert = true },
+                versions = viewModel.versionsDeLaNote::ouvrir,
             ),
             onExporter = { viewModel.exporterLaNote(libelleBoiteDeReception, mentionDeCoffre) },
             onCopier = {
@@ -827,6 +837,8 @@ fun NoteEditorScreen(
                             onCouleur = feuilles.couleur,
                             onDureeDeVie = feuilles.dureeDeVie,
                             onPartagerScellee = feuilles.partageScelle,
+                            // D-057: a note with a lifetime keeps no versions — nothing to show.
+                            onVersions = feuilles.versions.takeIf { note.expiresAt == null && !note.readOnce },
                             // Audit 2026-12-06, P-2: a note with a lifetime is never exported (D-043) —
                             // its plain copy would outlive the erasing. The archive and the backup leave it
                             // out already; the view model refuses too.
@@ -1305,6 +1317,11 @@ internal fun IssueDUneAction(
                 onConsommer()
             }
 
+            action.versionRestauree -> {
+                portee.launch { messages.showSnackbar(ressources.getString(R.string.note_versions_restored)) }
+                onConsommer()
+            }
+
             // ⚠️ Le presse-papiers n'a PAS été touché : le dire, plutôt que laisser croire à une
             // copie vide réussie. Un geste sans effet se signale.
             action.copieVide -> {
@@ -1327,6 +1344,9 @@ internal fun IssueDUneAction(
                         ressources.getString(R.string.note_editor_move_failed, phrase)
                     ActionDEditeur.OrigineDErreur.CREATION ->
                         ressources.getString(R.string.note_editor_link_create_failed, phrase)
+                    // D-057: the note's text is as it was — say the restore did not happen.
+                    ActionDEditeur.OrigineDErreur.VERSIONS ->
+                        ressources.getString(R.string.note_versions_restore_failed, phrase)
                     ActionDEditeur.OrigineDErreur.CORBEILLE,
                     ActionDEditeur.OrigineDErreur.SUPPRESSION,
                     ActionDEditeur.OrigineDErreur.COPIE,
@@ -1472,6 +1492,8 @@ private fun MenuDeDebordement(
     onCouleur: () -> Unit,
     onDureeDeVie: () -> Unit,
     onPartagerScellee: () -> Unit,
+    /** D-057 (3.7.0): `null` for a note with a lifetime, which keeps no versions. */
+    onVersions: (() -> Unit)?,
     /** `null` for a note with a lifetime: never exported (D-043; audit 2026-12-06, P-2). */
     onExporter: (() -> Unit)?,
     onCopier: () -> Unit,
@@ -1572,6 +1594,17 @@ private fun MenuDeDebordement(
                 onInfos()
             },
         )
+        // D-057 (3.7.0): next to the info, which dates the note — the versions date its earlier texts.
+        if (onVersions != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.note_versions)) },
+                leadingIcon = { Icon(Icons.Outlined.History, contentDescription = null) },
+                onClick = {
+                    ouvert = false
+                    onVersions()
+                },
+            )
+        }
         DropdownMenuItem(
             text = { Text(stringResource(R.string.note_editor_menu_move)) },
             leadingIcon = { Icon(Icons.AutoMirrored.Outlined.DriveFileMove, contentDescription = null) },

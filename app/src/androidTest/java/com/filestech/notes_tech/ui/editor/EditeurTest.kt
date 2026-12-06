@@ -116,6 +116,7 @@ class EditeurTest {
     private val archivages = mutableListOf<Boolean>()
     private val couleurs = mutableListOf<Unit>()
     private val exports = mutableListOf<Unit>()
+    private val versionsOuvertes = mutableListOf<Unit>()
     private val copies = mutableListOf<Unit>()
     private val corbeilles = mutableListOf<Unit>()
     private val suppressions = mutableListOf<Unit>()
@@ -191,9 +192,12 @@ class EditeurTest {
                         onInfos = { infos += Unit },
                         onDeplacer = { deplacements += Unit },
                         onArchiver = { archivages += it },
-                        feuilles = FeuillesDeLaFiche(couleur = {
-                            couleurs += Unit
-                        }, dureeDeVie = {}, partageScelle = {}),
+                        feuilles = FeuillesDeLaFiche(
+                            couleur = { couleurs += Unit },
+                            dureeDeVie = {},
+                            partageScelle = {},
+                            versions = { versionsOuvertes += Unit },
+                        ),
                         onExporter = { exports += Unit },
                         onCopier = { copies += Unit },
                         onCorbeille = { corbeilles += Unit },
@@ -637,6 +641,7 @@ class EditeurTest {
         poser(noteChargee())
 
         listOf(
+            R.string.note_versions,
             R.string.note_editor_menu_move,
             R.string.note_editor_menu_export,
             R.string.note_editor_menu_copy_markdown,
@@ -644,10 +649,12 @@ class EditeurTest {
             R.string.trash_delete_forever,
         ).forEach { entree ->
             regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
-            regle.onNodeWithText(texte(entree)).performClick()
+            // Scrolled to first: with the versions' entry (D-057), the menu may run past a small screen.
+            regle.onNodeWithText(texte(entree)).performScrollTo().performClick()
             regle.waitForIdle()
         }
 
+        assertThat(versionsOuvertes).hasSize(1)
         assertThat(deplacements).hasSize(1)
         assertThat(exports).hasSize(1)
         assertThat(copies).hasSize(1)
@@ -667,6 +674,8 @@ class EditeurTest {
         regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
         regle.onNodeWithText(texte(R.string.note_editor_menu_copy_markdown)).assertExists()
         regle.onNodeWithText(texte(R.string.note_editor_menu_export)).assertDoesNotExist()
+        // D-057: nor any versions — it keeps none.
+        regle.onNodeWithText(texte(R.string.note_versions)).assertDoesNotExist()
     }
 
     // ------------------------------------------------------------------ le panneau de liens

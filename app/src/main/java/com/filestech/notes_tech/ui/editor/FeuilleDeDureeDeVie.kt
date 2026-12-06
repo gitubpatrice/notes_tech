@@ -111,11 +111,17 @@ private fun Choix(@StringRes libelle: Int, choisi: Boolean, @StringRes detail: I
 }
 
 /**
- * What opens the sheets about the note's card from the ⋮ menu — its colour (3.1.0), its lifetime (3.4.0).
- * One parameter of `NoteEditorScreen` for both: it holds as many as detekt allows. No default, for the
- * screen's reason: a menu entry wired to nothing would be a dead button that compiles.
+ * What opens the sheets about the note's card from the ⋮ menu — its colour (3.1.0), its lifetime (3.4.0),
+ * its earlier versions (3.7.0, D-057). One parameter of `NoteEditorScreen` for all: it holds as many as
+ * detekt allows. No default, for the screen's reason: a menu entry wired to nothing would be a dead button
+ * that compiles.
  */
-data class FeuillesDeLaFiche(val couleur: () -> Unit, val dureeDeVie: () -> Unit, val partageScelle: () -> Unit)
+data class FeuillesDeLaFiche(
+    val couleur: () -> Unit,
+    val dureeDeVie: () -> Unit,
+    val partageScelle: () -> Unit,
+    val versions: () -> Unit,
+)
 
 /** "Share sealed…" (D-044) as the editor shows it: while [ouvert], for a note that is [lisible] — as it is on screen. */
 @Composable
