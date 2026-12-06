@@ -1,5 +1,6 @@
 package com.filestech.notes_tech.ui.editor
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,6 +51,9 @@ import com.filestech.notes_tech.ui.theme.CouleursDeNote
  *
  * [melangees] (3.3.0): the sheet colours a selection whose notes do not share one colour — no swatch
  * is then ticked: ticking "no colour", which [actuelle] `null` would, would say something untrue.
+ *
+ * [titre] and [libelleNeutre] (3.7.0): the home screen's colour filter (D-053) opens the same sheet, its
+ * `null` swatch meaning "every colour" there, not "no colour".
  */
 @Composable
 internal fun FeuilleDeCouleur(
@@ -58,6 +62,8 @@ internal fun FeuilleDeCouleur(
     onChoisir: (NoteColor?) -> Unit,
     onDismiss: () -> Unit,
     melangees: Boolean = false,
+    @StringRes titre: Int = R.string.note_color_title,
+    @StringRes libelleNeutre: Int = R.string.note_color_none,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
         Column(
@@ -67,7 +73,7 @@ internal fun FeuilleDeCouleur(
                 .navigationBarsPadding(),
         ) {
             Text(
-                text = stringResource(R.string.note_color_title),
+                text = stringResource(titre),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(bottom = 4.dp).semantics { heading() },
             )
@@ -84,12 +90,18 @@ internal fun FeuilleDeCouleur(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.padding(top = 12.dp).selectableGroup(),
             ) {
-                PastilleDeCouleur(couleur = null, choisie = !melangees && actuelle == null, onChoisir = onChoisir)
+                PastilleDeCouleur(
+                    couleur = null,
+                    choisie = !melangees && actuelle == null,
+                    onChoisir = onChoisir,
+                    libelleNeutre = libelleNeutre,
+                )
                 NoteColor.entries.forEach { couleur ->
                     PastilleDeCouleur(
                         couleur = couleur,
                         choisie = !melangees && actuelle == couleur,
                         onChoisir = onChoisir,
+                        libelleNeutre = libelleNeutre,
                     )
                 }
             }
@@ -99,10 +111,15 @@ internal fun FeuilleDeCouleur(
 
 /** One swatch: the card's own pair for [couleur], or the plain card with a "no colour" mark for `null`. */
 @Composable
-private fun PastilleDeCouleur(couleur: NoteColor?, choisie: Boolean, onChoisir: (NoteColor?) -> Unit) {
+private fun PastilleDeCouleur(
+    couleur: NoteColor?,
+    choisie: Boolean,
+    onChoisir: (NoteColor?) -> Unit,
+    @StringRes libelleNeutre: Int,
+) {
     val schema = MaterialTheme.colorScheme
     val teinte = couleur?.let { CouleursDeNote.teinte(it, schema) }
-    val nom = stringResource(couleur?.nom() ?: R.string.note_color_none)
+    val nom = stringResource(couleur?.nom() ?: libelleNeutre)
     Surface(
         shape = CircleShape,
         color = teinte?.fond ?: schema.surfaceContainerLow,

@@ -159,6 +159,8 @@
     <string name="note_deselect">Abwählen</string>
     <string name="selection_close">Auswahl beenden</string>
     <string name="selection_select_all">Alle auswählen</string>
+    <string name="selection_export">Exportieren (ZIP)</string>
+    <string name="selection_export_lifetime">Notizen mit Lebensdauer werden nie exportiert.</string>
     <string name="selection_pin">Anheften</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d ausgewählt</item>
@@ -213,6 +215,11 @@
     <string name="note_color_purple">Lila</string>
     <string name="note_color_pink">Rosa</string>
     <string name="note_color_gray">Grau</string>
+    <string name="home_filter_color">Nach Farbe filtern</string>
+    <string name="home_filter_color_all">Alle Farben</string>
+    <string name="home_filter_active">Farbe: %1$s</string>
+    <string name="home_filter_clear">Farbfilter entfernen</string>
+    <string name="home_filter_empty">Keine Notiz in dieser Farbe</string>
     <string name="note_editor_move_failed">Verschieben fehlgeschlagen: %1$s</string>
     <string name="note_editor_exit_vault_title">Notiz aus dem Tresor verschieben?</string>
     <string name="note_editor_exit_vault_body">Der Inhalt wird entschlüsselt und unverschlüsselt, ohne Passwortschutz, in der Datenbank gespeichert. Nicht umkehrbar: Die Notiz hat dann außerhalb der Verschlüsselung existiert, auch wenn Sie sie später wieder in einen Tresor verschieben.</string>
@@ -350,6 +357,8 @@
     <string name="settings_secure_window_subtitle">Verhindert Bildschirmfotos und blendet die Vorschau der App in der Android-Übersicht der letzten Apps aus.</string>
     <string name="settings_keyboard_no_learning">Tastatur ohne Lernen</string>
     <string name="settings_keyboard_no_learning_subtitle">Bittet Ihre Tastatur, nichts von dem zu lernen, was Sie in Notes Tech tippen. Vorschläge bleiben; eine Tastatur kann die Bitte ignorieren.</string>
+    <string name="settings_vault_titles">Titel in einem geöffneten Tresor</string>
+    <string name="settings_vault_titles_subtitle">Solange ein Tresor geöffnet ist, zeigen seine Notizen in den Listen ihren Titel statt „Gesperrte Notiz“. Wer den Bildschirm sieht, kann sie dann lesen.</string>
     <string name="shortcut_new_note">Neue Notiz</string>
     <string name="shortcut_new_note_long">Neue Notiz</string>
     <string name="shortcut_dictation">Diktieren</string>

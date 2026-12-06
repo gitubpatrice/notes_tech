@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.LockClock
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.Title
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -58,7 +59,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
@@ -82,11 +82,9 @@ import com.filestech.notes_tech.ui.applock.AppLockSettingsViewModel
 import com.filestech.notes_tech.ui.common.ActionDeDialogue
 import com.filestech.notes_tech.ui.common.CarteFilesTech
 import com.filestech.notes_tech.ui.common.HoteDeMessages
-import com.filestech.notes_tech.ui.common.MIME_ZIP
 import com.filestech.notes_tech.ui.common.TitreDeSection
 import com.filestech.notes_tech.ui.common.folderDisplayName
 import com.filestech.notes_tech.ui.common.libelleDeTri
-import com.filestech.notes_tech.ui.common.partagerUnFichier
 import com.filestech.notes_tech.ui.common.rememberAppResultLauncher
 import com.filestech.notes_tech.ui.panic.PanicConfirmDialog
 import com.filestech.notes_tech.ui.panic.activityPanicViewModel
@@ -177,6 +175,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenAbout: () -> Unit, onOpenVoiceSetup:
         onHomeStart = viewModel::setHomeStart,
         onSecureWindow = viewModel::setSecureWindow,
         onKeyboardNoLearning = viewModel::setKeyboardNoLearning,
+        onVaultTitlesVisible = viewModel::setVaultTitlesVisible,
         onAutoLock = viewModel::setVaultAutoLockMinutes,
         onPanic = panique::trigger,
         onOpenAbout = onOpenAbout,
@@ -213,6 +212,7 @@ fun SettingsScreen(
     onHomeStart: (HomeStartPreference) -> Unit,
     onSecureWindow: (Boolean) -> Unit,
     onKeyboardNoLearning: (Boolean) -> Unit,
+    onVaultTitlesVisible: (Boolean) -> Unit,
     onAutoLock: (Int) -> Unit,
     onPanic: () -> Unit,
     onOpenAbout: () -> Unit,
@@ -395,6 +395,20 @@ fun SettingsScreen(
                             value = state.keyboardNoLearning,
                             role = Role.Switch,
                             onValueChange = onKeyboardNoLearning,
+                        ),
+                    )
+                    HorizontalDivider()
+                    // D-055 (3.7.0, issue #10): the same idiom — off by default, its cost said under it.
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.settings_vault_titles)) },
+                        supportingContent = { Text(stringResource(R.string.settings_vault_titles_subtitle)) },
+                        leadingContent = { Icon(Icons.Outlined.Title, contentDescription = null) },
+                        trailingContent = { Switch(checked = state.vaultTitlesVisible, onCheckedChange = null) },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.toggleable(
+                            value = state.vaultTitlesVisible,
+                            role = Role.Switch,
+                            onValueChange = onVaultTitlesVisible,
                         ),
                     )
                     HorizontalDivider()
@@ -584,7 +598,6 @@ fun SettingsScreen(
 private fun LigneDExport(snackbars: SnackbarHostState) {
     val viewModel: ExportViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val portee = rememberCoroutineScope()
 
     // ⚠️ Ces ressources-ci, pas celles de l'application : la langue choisie est posée sur le
     // contexte de l'activité par `attachBaseContext`. Un `applicationContext.getString` rendrait la
@@ -592,58 +605,12 @@ private fun LigneDExport(snackbars: SnackbarHostState) {
     // choisie.
     //
     // ⚠️ `LocalResources` et non `LocalContext.current.getString` : le premier réagit aux
-    // changements de configuration, le second les ignore. Le contexte reste nécessaire pour lancer
-    // le partage — c'est son seul rôle ici.
+    // changements de configuration, le second les ignore. Le partage lui-même : [PartageDeLExport].
     val ressources = LocalResources.current
-    val contexte = LocalContext.current
     val libelleBoiteDeReception = stringResource(R.string.home_folder_inbox)
     val titreDuSelecteur = stringResource(R.string.common_share)
 
-    LaunchedEffect(state.result, state.error) {
-        val resultat = state.result
-        val erreur = state.error
-        when {
-            // 🔴 **Une archive VIDE ne se partage pas, elle se signale.**
-            //
-            // Sans ce test, exporter sans aucune note ouvrait le sélecteur de partage sur un fichier
-            // sans contenu : l'utilisateur envoyait une sauvegarde vide en croyant sauvegarder ses
-            // notes. La référence pose la question en amont et affiche `homeNoNotes`
-            // (`settings_screen.dart:515-519`) ; ici le contrôle est fait sur l'issue, seul endroit
-            // où le nombre réellement exporté est connu — le message et l'absence de partage sont
-            // les mêmes.
-            resultat != null && resultat.exported == 0 && resultat.skippedLocked == 0 -> {
-                viewModel.consume()
-                portee.launch { snackbars.showSnackbar(ressources.getString(R.string.home_no_notes)) }
-            }
-
-            resultat != null -> {
-                partagerUnFichier(
-                    context = contexte,
-                    uri = resultat.uri,
-                    mimeType = MIME_ZIP,
-                    sujet = ressources.getString(R.string.export_share_subject, resultat.exported),
-                    titreDuSelecteur = titreDuSelecteur,
-                )
-                val message = if (resultat.isComplete) {
-                    ressources.getString(R.string.settings_export_done, resultat.exported)
-                } else {
-                    ressources.getString(
-                        R.string.settings_export_done_partial,
-                        resultat.exported,
-                        resultat.skippedLocked,
-                    )
-                }
-                viewModel.consume()
-                portee.launch { snackbars.showSnackbar(message) }
-            }
-
-            erreur != null -> {
-                val message = ressources.getString(R.string.settings_export_error, ressources.getString(erreur))
-                viewModel.consume()
-                portee.launch { snackbars.showSnackbar(message) }
-            }
-        }
-    }
+    PartageDeLExport(state, viewModel::consume, snackbars)
 
     ListItem(
         headlineContent = { Text(stringResource(R.string.settings_export_all)) },

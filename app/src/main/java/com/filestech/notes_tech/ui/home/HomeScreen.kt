@@ -2,6 +2,8 @@ package com.filestech.notes_tech.ui.home
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -23,6 +26,8 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.EnhancedEncryption
+import androidx.compose.material.icons.outlined.FilterAlt
+import androidx.compose.material.icons.outlined.FilterAltOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.NoteAlt
 import androidx.compose.material.icons.outlined.SearchOff
@@ -36,6 +41,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -62,11 +68,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.filestech.notes_tech.R
 import com.filestech.notes_tech.domain.model.Note
+import com.filestech.notes_tech.domain.model.NoteColor
 import com.filestech.notes_tech.domain.model.NoteSortMode
 import com.filestech.notes_tech.ui.common.EmptyState
 import com.filestech.notes_tech.ui.common.displayName
 import com.filestech.notes_tech.ui.common.libelleDeTri
+import com.filestech.notes_tech.ui.common.nom
 import com.filestech.notes_tech.ui.common.rememberFolderDisplayName
+import com.filestech.notes_tech.ui.editor.FeuilleDeCouleur
+import com.filestech.notes_tech.ui.theme.CouleursDeNote
 import com.filestech.notes_tech.ui.theme.Formes
 import com.filestech.notes_tech.ui.theme.SemanticColors
 import java.time.ZoneId
@@ -103,6 +113,8 @@ fun HomeScreen(
     onOpenSealedNote: () -> Unit,
     onDismissVaultLostBanner: () -> Unit,
     modifier: Modifier = Modifier,
+    /** The colour filter (3.7.0, D-053): a colour, or `null` for every note. */
+    onFiltreCouleur: (NoteColor?) -> Unit = {},
 ) {
     // Lu une fois : le bouton flottant s'en sert DEUX fois — comme nom accessible et comme libellé
     // visible. Deux appels à `stringResource` diraient la même chose, mais laisseraient croire que
@@ -115,9 +127,16 @@ fun HomeScreen(
 
     // The archive's months, recomputed only when the list or its order changes. Not while searching the
     // archive (D-051): the results come by relevance, and months over them would repeat and jumble.
+    // The colour filter (D-053), applied again here against `coffresOuverts` — the sessions' own flow, always
+    // current — on top of the view model's: its state is cached while nobody collects it, and a vault closed
+    // meanwhile must not leave its note in a colour's list for the first frame back (`deLaCouleur`).
+    val notes = remember(state.notes, state.filtreCouleur, state.coffresOuverts) {
+        state.notes.deLaCouleur(state.filtreCouleur, state.coffresOuverts)
+    }
+    var filtreOuvert by remember { mutableStateOf(false) }
     val enMois = state.archive && state.query.isBlank()
-    val lignesDeLArchive = remember(state.notes, state.sort, enMois) {
-        if (enMois) lignesDeLArchive(state.notes, state.sort, ZoneId.systemDefault()) else emptyList()
+    val lignesDeLArchive = remember(notes, state.sort, enMois) {
+        if (enMois) lignesDeLArchive(notes, state.sort, ZoneId.systemDefault()) else emptyList()
     }
     val nomDuMois = rememberFormateurDeMois()
     val carte: @Composable (Note) -> Unit = { note ->
@@ -128,6 +147,8 @@ fun HomeScreen(
             onLongClick = { onSelectionnerNote(note) },
             selectionnee = if (state.enSelection) note.id in state.selection else null,
             couleur = note.couleurVisible(state.coffresOuverts),
+            // D-055: against the vaults open right now, as the colour — never a title of a vault closed.
+            titreDeCoffre = state.titresDeCoffre[note.id]?.takeIf { note.folderId in state.coffresOuverts },
             folderName = if (state.showFolderBadge) {
                 state.folderNamesById[note.folderId]?.let { nomDuDossier(note.folderId, it) }
             } else {
@@ -162,6 +183,7 @@ fun HomeScreen(
                     onOpenSettings,
                     onOpenAbout,
                     onOpenSealedNote,
+                    onOuvrirLeFiltre = { filtreOuvert = true },
                 )
             }
         },
@@ -226,6 +248,7 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 4.dp),
             )
+            state.filtreCouleur?.let { couleur -> PuceDuFiltre(couleur, onRetirer = { onFiltreCouleur(null) }) }
 
             when {
                 state.loading -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
@@ -238,7 +261,7 @@ fun HomeScreen(
                     )
                 }
 
-                state.notes.isEmpty() -> ListeVide(state, onNewNote)
+                notes.isEmpty() -> ListeVide(state, onNewNote, onRetirerLeFiltre = { onFiltreCouleur(null) })
 
                 else -> LazyColumn(
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
@@ -263,16 +286,75 @@ fun HomeScreen(
                             }
                         }
                     } else {
-                        items(state.notes, key = { it.id }) { note -> carte(note) }
+                        items(notes, key = { it.id }) { note -> carte(note) }
                     }
                 }
             }
         }
     }
+
+    if (filtreOuvert) {
+        FeuilleDeCouleur(
+            actuelle = state.filtreCouleur,
+            dansUnCoffre = false,
+            onChoisir = { couleur ->
+                filtreOuvert = false
+                onFiltreCouleur(couleur)
+            },
+            onDismiss = { filtreOuvert = false },
+            titre = R.string.home_filter_color,
+            libelleNeutre = R.string.home_filter_color_all,
+        )
+    }
+}
+
+/**
+ * The colour filter on (3.7.0, D-053): its colour, and a tap removes it. Shown above the list so that no
+ * note looks gone — the reason a filter kept across folders is acceptable.
+ */
+@Composable
+private fun PuceDuFiltre(couleur: NoteColor, onRetirer: () -> Unit) {
+    val teinte = CouleursDeNote.teinte(couleur, MaterialTheme.colorScheme)
+    InputChip(
+        selected = true,
+        onClick = onRetirer,
+        label = { Text(stringResource(R.string.home_filter_active, stringResource(couleur.nom()))) },
+        leadingIcon = {
+            Box(
+                Modifier
+                    .size(16.dp)
+                    .clip(CircleShape)
+                    .background(teinte.fond)
+                    .border(1.dp, teinte.bord, CircleShape),
+            )
+        },
+        trailingIcon = {
+            Icon(
+                imageVector = Icons.Filled.Close,
+                contentDescription = stringResource(R.string.home_filter_clear),
+                modifier = Modifier.size(18.dp),
+            )
+        },
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp),
+    )
 }
 
 @Composable
-private fun ListeVide(state: HomeUiState, onNewNote: () -> Unit) {
+private fun ListeVide(state: HomeUiState, onNewNote: () -> Unit, onRetirerLeFiltre: () -> Unit) {
+    // A colour filter that keeps nothing says so, and offers to remove itself (D-053).
+    if (state.filtreCouleur != null) {
+        EmptyState(
+            icon = Icons.Outlined.FilterAltOff,
+            title = stringResource(R.string.home_filter_empty),
+            subtitle = stringResource(R.string.home_filter_active, stringResource(state.filtreCouleur.nom())),
+            action = {
+                TextButton(onClick = onRetirerLeFiltre, shape = Formes.bouton) {
+                    Text(stringResource(R.string.home_filter_clear))
+                }
+            },
+        )
+        return
+    }
     val enRecherche = state.query.isNotEmpty()
     // A search with no result says so, in the archive too (D-051): not "the archive is empty".
     if (state.archive && !enRecherche) {
@@ -400,6 +482,7 @@ private fun BarreDeLaListe(
     onOpenSettings: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenSealedNote: () -> Unit,
+    onOuvrirLeFiltre: () -> Unit,
 ) {
     var menuOuvert by remember { mutableStateOf(false) }
     var triOuvert by remember { mutableStateOf(false) }
@@ -490,6 +573,15 @@ private fun BarreDeLaListe(
                 )
             }
             DropdownMenu(expanded = menuOuvert, onDismissRequest = { menuOuvert = false }) {
+                // 3.7.0 (D-053): in the menu, not as an icon — the bar's icons already crush the title (Q1).
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.home_filter_color)) },
+                    leadingIcon = { Icon(Icons.Outlined.FilterAlt, contentDescription = null) },
+                    onClick = {
+                        menuOuvert = false
+                        onOuvrirLeFiltre()
+                    },
+                )
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.settings_title)) },
                     leadingIcon = { Icon(Icons.Outlined.Settings, contentDescription = null) },

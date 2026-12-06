@@ -167,6 +167,8 @@
     <string name="note_deselect">Deseleccionar</string>
     <string name="selection_close">Cancelar selección</string>
     <string name="selection_select_all">Seleccionar todo</string>
+    <string name="selection_export">Exportar (ZIP)</string>
+    <string name="selection_export_lifetime">Las notas con duración nunca se exportan.</string>
     <string name="selection_pin">Anclar</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d seleccionada</item>
@@ -231,6 +233,11 @@
     <string name="note_color_purple">Morado</string>
     <string name="note_color_pink">Rosa</string>
     <string name="note_color_gray">Gris</string>
+    <string name="home_filter_color">Filtrar por color</string>
+    <string name="home_filter_color_all">Todos los colores</string>
+    <string name="home_filter_active">Color: %1$s</string>
+    <string name="home_filter_clear">Quitar el filtro de color</string>
+    <string name="home_filter_empty">Ninguna nota de este color</string>
     <string name="note_editor_move_failed">No se pudo mover: %1$s</string>
     <string name="note_editor_exit_vault_title">¿Sacar la nota de la caja fuerte?</string>
     <string name="note_editor_exit_vault_body">El contenido se descifrará y se guardará sin cifrar en la base de datos, sin protección por contraseña. Irreversible: la nota habrá existido fuera del cifrado, aunque más adelante la vuelva a mover a una caja fuerte.</string>
@@ -369,6 +376,8 @@
     <string name="settings_secure_window_subtitle">Impide las capturas de pantalla y oculta la vista previa de la aplicación en el selector de tareas de Android.</string>
     <string name="settings_keyboard_no_learning">Teclado sin aprendizaje</string>
     <string name="settings_keyboard_no_learning_subtitle">Pide al teclado que no aprenda nada de lo que escribe en Notes Tech. Las sugerencias se mantienen; un teclado puede ignorar la petición.</string>
+    <string name="settings_vault_titles">Títulos en una caja fuerte abierta</string>
+    <string name="settings_vault_titles_subtitle">Mientras una caja fuerte está abierta, sus notas muestran su título en las listas en lugar de «Nota bloqueada». Quien vea la pantalla podrá leerlos.</string>
     <string name="shortcut_new_note">Nueva nota</string>
     <string name="shortcut_new_note_long">Nueva nota</string>
     <string name="shortcut_dictation">Dictar</string>

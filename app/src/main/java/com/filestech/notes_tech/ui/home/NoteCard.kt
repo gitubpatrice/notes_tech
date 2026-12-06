@@ -105,13 +105,18 @@ fun NoteCard(
      */
     couleur: NoteColor? = null,
     selectionnee: Boolean? = null,
+    /**
+     * A sealed note's title, to show in place of "Locked note" (3.7.0, D-055) — given by the caller only
+     * while the setting asks for it and the vault is open. The padlock stays, the excerpt and tags too hidden.
+     */
+    titreDeCoffre: String? = null,
 ) {
     val verrouillee = note.isLocked
     val couleurs = MaterialTheme.colorScheme
     val formate = rememberNoteDateFormatter()
     val extrait = remember(note.id, note.content, verrouillee) { NoteExcerpt.of(note) }
 
-    val titreAffiche = titreAffiche(note)
+    val titreAffiche = titreAffiche(note, titreDeCoffre)
 
     // Un seul nœud d'accessibilité pour toute la carte : un balayage de lecteur d'écran doit lire
     // « titre, date, dossier » d'un coup, pas égrener quatre éléments dont trois sont du contexte.
@@ -289,7 +294,8 @@ fun NoteCard(
  * disagree with another on what a vault note reveals.
  */
 @Composable
-internal fun titreAffiche(note: Note): String = when {
+internal fun titreAffiche(note: Note, titreDeCoffre: String? = null): String = when {
+    note.isLocked && titreDeCoffre != null -> titreDeCoffre
     note.isLocked -> stringResource(R.string.note_card_locked)
     note.title.isEmpty() -> stringResource(R.string.note_untitled)
     else -> note.title

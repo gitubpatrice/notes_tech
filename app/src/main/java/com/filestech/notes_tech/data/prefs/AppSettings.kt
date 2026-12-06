@@ -160,6 +160,20 @@ class AppSettings @Inject constructor(private val prefs: LegacyPreferences) {
 
     fun setKeyboardNoLearning(value: Boolean) = prefs.putBoolean(KEY_KEYBOARD_NO_LEARNING, value)
 
+    // ── Titres des coffres ouverts (D-055, 3.7.0) ───────────────────────────────────────────────
+
+    /**
+     * A vault note's card shows its TITLE while its vault is open (issue #10, point 1). **Off by default**:
+     * the list shows every title at once, for as long as the vault stays open — what someone looking over
+     * a shoulder reads first, the reason it said "Locked note" until 3.6.0. Off, nothing changes. The excerpt
+     * and the tags stay hidden either way. The panic wipes the settings: back to off.
+     */
+    fun vaultTitlesVisibleNow(): Boolean = prefs.boolean(KEY_VAULT_TITLES_VISIBLE, default = false)
+
+    val vaultTitlesVisible: Flow<Boolean> = observing { vaultTitlesVisibleNow() }
+
+    fun setVaultTitlesVisible(value: Boolean) = prefs.putBoolean(KEY_VAULT_TITLES_VISIBLE, value)
+
     // ── Auto-verrouillage des coffres ────────────────────────────────────────────────────────────
 
     /** En minutes. `0` = jamais, jusqu'à un verrouillage manuel ou le passage en arrière-plan. */
@@ -246,5 +260,8 @@ class AppSettings @Inject constructor(private val prefs: LegacyPreferences) {
 
         /** Né en 3.5.0 (D-046) : aucune version Flutter ne l'a écrit. */
         const val KEY_HOME_START = "home_start_folder"
+
+        /** Né en 3.7.0 (D-055) : aucune version Flutter ne l'a écrit. */
+        const val KEY_VAULT_TITLES_VISIBLE = "vault_titles_visible"
     }
 }

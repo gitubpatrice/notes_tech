@@ -162,6 +162,8 @@
     <string name="note_deselect">Deselecteren</string>
     <string name="selection_close">Selectie annuleren</string>
     <string name="selection_select_all">Alles selecteren</string>
+    <string name="selection_export">Exporteren (ZIP)</string>
+    <string name="selection_export_lifetime">Notities met een levensduur worden nooit geëxporteerd.</string>
     <string name="selection_pin">Vastzetten</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d geselecteerd</item>
@@ -216,6 +218,11 @@
     <string name="note_color_purple">Paars</string>
     <string name="note_color_pink">Roze</string>
     <string name="note_color_gray">Grijs</string>
+    <string name="home_filter_color">Filteren op kleur</string>
+    <string name="home_filter_color_all">Alle kleuren</string>
+    <string name="home_filter_active">Kleur: %1$s</string>
+    <string name="home_filter_clear">Kleurfilter verwijderen</string>
+    <string name="home_filter_empty">Geen notitie in deze kleur</string>
     <string name="note_editor_move_failed">Verplaatsen mislukt: %1$s</string>
     <string name="note_editor_exit_vault_title">Notitie uit de kluis halen?</string>
     <string name="note_editor_exit_vault_body">De inhoud wordt ontsleuteld en onversleuteld in de database opgeslagen, zonder wachtwoordbescherming. Onomkeerbaar — deze notitie is dan buiten de versleuteling geweest, ook als je deze later terugzet in een kluis.</string>
@@ -363,6 +370,8 @@
     <string name="settings_secure_window_subtitle">Voorkomt screenshots en verbergt de voorvertoning van de app in het Android-overzicht van recente apps.</string>
     <string name="settings_keyboard_no_learning">Toetsenbord zonder leerfunctie</string>
     <string name="settings_keyboard_no_learning_subtitle">Vraagt je toetsenbord niet te leren van wat je in Notes Tech typt. Suggesties blijven; een toetsenbord kan het verzoek negeren.</string>
+    <string name="settings_vault_titles">Titels in een geopende kluis</string>
+    <string name="settings_vault_titles_subtitle">Zolang een kluis geopend is, tonen de notities erin hun titel in de lijsten in plaats van \"Vergrendelde notitie\". Wie het scherm ziet, kan ze dan lezen.</string>
     <string name="shortcut_new_note">Nieuwe notitie</string>
     <string name="shortcut_new_note_long">Nieuwe notitie</string>
     <string name="shortcut_dictation">Dicteren</string>

@@ -172,6 +172,8 @@
     <string name="note_deselect">Désélectionner</string>
     <string name="selection_close">Annuler la sélection</string>
     <string name="selection_select_all">Tout sélectionner</string>
+    <string name="selection_export">Exporter (ZIP)</string>
+    <string name="selection_export_lifetime">Les notes à durée de vie ne sont jamais exportées.</string>
     <string name="selection_pin">Épingler</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d sélectionnée</item>
@@ -236,6 +238,11 @@
     <string name="note_color_purple">Violet</string>
     <string name="note_color_pink">Rose</string>
     <string name="note_color_gray">Gris</string>
+    <string name="home_filter_color">Filtrer par couleur</string>
+    <string name="home_filter_color_all">Toutes les couleurs</string>
+    <string name="home_filter_active">Couleur : %1$s</string>
+    <string name="home_filter_clear">Retirer le filtre de couleur</string>
+    <string name="home_filter_empty">Aucune note de cette couleur</string>
     <string name="note_editor_move_failed">Déplacement impossible : %1$s</string>
     <string name="note_editor_exit_vault_title">Sortir cette note du coffre ?</string>
     <string name="note_editor_exit_vault_body">Le contenu sera décrypté et écrit en clair dans la base, sans protection par mot de passe. Action irréversible — la note actuelle aura transité hors chiffrement, même si vous la remettez ensuite dans un coffre.</string>
@@ -374,6 +381,8 @@
     <string name="settings_secure_window_subtitle">Empêche la capture d\'écran et masque l\'aperçu de l\'app dans le sélecteur Android.</string>
     <string name="settings_keyboard_no_learning">Clavier sans apprentissage</string>
     <string name="settings_keyboard_no_learning_subtitle">Demande au clavier de ne rien apprendre de ce que vous tapez dans Notes Tech. Les suggestions restent ; un clavier peut ignorer la demande.</string>
+    <string name="settings_vault_titles">Titres dans un coffre ouvert</string>
+    <string name="settings_vault_titles_subtitle">Tant qu\'un coffre est ouvert, ses notes montrent leur titre dans les listes au lieu de « Note verrouillée ». Qui voit l\'écran peut alors les lire.</string>
     <string name="shortcut_new_note">Nouvelle note</string>
     <string name="shortcut_new_note_long">Nouvelle note</string>
     <string name="shortcut_dictation">Dicter</string>

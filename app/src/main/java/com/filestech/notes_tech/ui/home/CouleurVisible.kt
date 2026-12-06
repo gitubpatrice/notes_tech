@@ -2,6 +2,9 @@ package com.filestech.notes_tech.ui.home
 
 import com.filestech.notes_tech.domain.model.Note
 import com.filestech.notes_tech.domain.model.NoteColor
+import com.filestech.notes_tech.security.vault.VaultSessionClosedException
+import timber.log.Timber
+import java.security.GeneralSecurityException
 
 /**
  * The colour a list shows for this note (3.1.0), given the vaults open right now.
@@ -21,3 +24,36 @@ import com.filestech.notes_tech.domain.model.NoteColor
  */
 internal fun Note.couleurVisible(coffresOuverts: Set<String>): NoteColor? =
     color?.takeIf { !isLocked || folderId in coffresOuverts }
+
+/**
+ * The notes a colour filter keeps (3.7.0, D-053): those whose VISIBLE colour is [filtre] — `null` keeps them
+ * all. On the visible colour, never on the stored one: a closed vault's note shows no colour, and a filter
+ * that listed it under "red" would say what its card refuses to say ([couleurVisible]).
+ */
+internal fun List<Note>.deLaCouleur(filtre: NoteColor?, coffresOuverts: Set<String>): List<Note> =
+    if (filtre == null) this else filter { it.couleurVisible(coffresOuverts) == filtre }
+
+/**
+ * The titles to show for the sealed notes of the OPEN vaults (3.7.0, D-055) — note id → title. Only the
+ * title: the excerpt and the tags stay hidden. A note whose title cannot be read now — its vault closed
+ * meanwhile, a damaged blob — or is empty keeps its "Locked note".
+ */
+internal suspend fun titresAMontrer(
+    notes: List<Note>,
+    coffresOuverts: Set<String>,
+    dechiffrer: suspend (Note) -> String,
+): Map<String, String> = buildMap {
+    for (note in notes) {
+        if (!note.isLocked || note.folderId !in coffresOuverts) continue
+        val titre = try {
+            dechiffrer(note)
+        } catch (e: VaultSessionClosedException) {
+            Timber.d(e, "titre de coffre : session fermee entre-temps")
+            null
+        } catch (e: GeneralSecurityException) {
+            Timber.w(e, "titre de coffre illisible")
+            null
+        }
+        if (!titre.isNullOrBlank()) put(note.id, titre)
+    }
+}

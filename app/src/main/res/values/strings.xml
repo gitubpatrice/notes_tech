@@ -187,6 +187,8 @@
     <string name="note_deselect">Deselect</string>
     <string name="selection_close">Cancel selection</string>
     <string name="selection_select_all">Select all</string>
+    <string name="selection_export">Export (ZIP)</string>
+    <string name="selection_export_lifetime">Notes with a lifetime are never exported.</string>
     <string name="selection_pin">Pin</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d selected</item>
@@ -241,6 +243,11 @@
     <string name="note_color_purple">Purple</string>
     <string name="note_color_pink">Pink</string>
     <string name="note_color_gray">Gray</string>
+    <string name="home_filter_color">Filter by color</string>
+    <string name="home_filter_color_all">All colors</string>
+    <string name="home_filter_active">Color: %1$s</string>
+    <string name="home_filter_clear">Remove the color filter</string>
+    <string name="home_filter_empty">No note of this color</string>
     <string name="note_editor_move_failed">Move failed: %1$s</string>
     <string name="note_editor_exit_vault_title">Move note out of vault?</string>
     <string name="note_editor_exit_vault_body">The content will be decrypted and stored in cleartext in the database, without password protection. Irreversible — the current note will have transited outside encryption, even if you later move it back into a vault.</string>
@@ -427,6 +434,8 @@
     <string name="settings_secure_window_subtitle">Prevents screenshots and hides the app preview in the Android task switcher.</string>
     <string name="settings_keyboard_no_learning">Keyboard without learning</string>
     <string name="settings_keyboard_no_learning_subtitle">Asks your keyboard not to learn what you type in Notes Tech. Suggestions stay; a keyboard may ignore the request.</string>
+    <string name="settings_vault_titles">Titles in an open vault</string>
+    <string name="settings_vault_titles_subtitle">While a vault is open, its notes show their title in the lists instead of \"Locked note\". Anyone who sees the screen can then read them.</string>
     <string name="shortcut_new_note">New note</string>
     <string name="shortcut_new_note_long">New note</string>
     <string name="shortcut_dictation">Dictate</string>

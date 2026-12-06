@@ -18,5 +18,7 @@ class ActionsDeSelection(
     val onEpingler: (Boolean) -> Unit,
     val onFavori: (Boolean) -> Unit,
     val onCouleur: () -> Unit,
+    /** The selected notes in one Markdown archive, shared (3.7.0, D-054). */
+    val onExporter: () -> Unit,
     val onSupprimerDefinitivement: () -> Unit,
 )

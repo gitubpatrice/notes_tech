@@ -121,6 +121,7 @@ class AccueilTest {
                         onEpingler = { gestesDeSelection += "epingler:$it" },
                         onFavori = { gestesDeSelection += "favori:$it" },
                         onCouleur = { gestesDeSelection += "couleur" },
+                        onExporter = { gestesDeSelection += "exporter" },
                         onSupprimerDefinitivement = { gestesDeSelection += "supprimer" },
                     ),
                     onNewNote = { nouvellesNotesDemandees += Unit },

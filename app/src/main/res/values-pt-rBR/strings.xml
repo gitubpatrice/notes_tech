@@ -192,6 +192,8 @@
     <string name="note_deselect">Desmarcar</string>
     <string name="selection_close">Cancelar seleção</string>
     <string name="selection_select_all">Selecionar tudo</string>
+    <string name="selection_export">Exportar (ZIP)</string>
+    <string name="selection_export_lifetime">Notas com prazo de validade nunca são exportadas.</string>
     <string name="selection_pin">Fixar</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d selecionada(s)</item>
@@ -256,6 +258,11 @@
     <string name="note_color_purple">Roxo</string>
     <string name="note_color_pink">Rosa</string>
     <string name="note_color_gray">Cinza</string>
+    <string name="home_filter_color">Filtrar por cor</string>
+    <string name="home_filter_color_all">Todas as cores</string>
+    <string name="home_filter_active">Cor: %1$s</string>
+    <string name="home_filter_clear">Remover o filtro de cor</string>
+    <string name="home_filter_empty">Nenhuma nota desta cor</string>
     <string name="note_editor_move_failed">Falha ao mover: %1$s</string>
     <string name="note_editor_exit_vault_title">Mover nota para fora do cofre?</string>
     <string name="note_editor_exit_vault_body">O conteúdo será descriptografado e armazenado sem criptografia no banco de dados, sem proteção por senha. Irreversível: esta nota ficará fora da criptografia, mesmo que você a mova novamente para um cofre depois.</string>
@@ -443,6 +450,8 @@
     <string name="settings_secure_window_subtitle">Impede capturas de tela e oculta a prévia do app na tela de apps recentes do Android.</string>
     <string name="settings_keyboard_no_learning">Teclado sem aprendizado</string>
     <string name="settings_keyboard_no_learning_subtitle">Solicita ao teclado que não aprenda o que você digita no Notes Tech. As sugestões continuam disponíveis; o teclado pode ignorar essa solicitação.</string>
+    <string name="settings_vault_titles">Títulos em um cofre aberto</string>
+    <string name="settings_vault_titles_subtitle">Enquanto um cofre está aberto, suas notas mostram o título nas listas em vez de \"Nota bloqueada\". Quem vir a tela poderá lê-los.</string>
     <string name="shortcut_new_note">Nova nota</string>
     <string name="shortcut_new_note_long">Nova nota</string>
     <string name="shortcut_dictation">Ditar</string>
