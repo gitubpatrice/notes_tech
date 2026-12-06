@@ -107,6 +107,8 @@ class EditeurTest {
     private val insertionsDeLien = mutableListOf<Unit>()
     private val listesACocher = mutableListOf<Unit>()
     private val casesBasculees = mutableListOf<Int>()
+    private val annulations = mutableListOf<Unit>()
+    private val retablissements = mutableListOf<Unit>()
     private val epingles = mutableListOf<Boolean>()
     private val favoris = mutableListOf<Boolean>()
     private val infos = mutableListOf<Unit>()
@@ -114,6 +116,7 @@ class EditeurTest {
     private val archivages = mutableListOf<Boolean>()
     private val couleurs = mutableListOf<Unit>()
     private val exports = mutableListOf<Unit>()
+    private val versionsOuvertes = mutableListOf<Unit>()
     private val copies = mutableListOf<Unit>()
     private val corbeilles = mutableListOf<Unit>()
     private val suppressions = mutableListOf<Unit>()
@@ -181,15 +184,20 @@ class EditeurTest {
                             insererUnLien = { insertionsDeLien += Unit },
                             basculerListeACocher = { listesACocher += Unit },
                             basculerCase = { casesBasculees += it },
+                            annuler = { annulations += Unit },
+                            retablir = { retablissements += Unit },
                         ),
                         onEpingler = { epingles += it },
                         onFavori = { favoris += it },
                         onInfos = { infos += Unit },
                         onDeplacer = { deplacements += Unit },
                         onArchiver = { archivages += it },
-                        feuilles = FeuillesDeLaFiche(couleur = {
-                            couleurs += Unit
-                        }, dureeDeVie = {}, partageScelle = {}),
+                        feuilles = FeuillesDeLaFiche(
+                            couleur = { couleurs += Unit },
+                            dureeDeVie = {},
+                            partageScelle = {},
+                            versions = { versionsOuvertes += Unit },
+                        ),
                         onExporter = { exports += Unit },
                         onCopier = { copies += Unit },
                         onCorbeille = { corbeilles += Unit },
@@ -561,6 +569,30 @@ class EditeurTest {
         regle.onNodeWithText(texte(R.string.note_editor_menu_checklist)).assertDoesNotExist()
     }
 
+    /**
+     * D-056 (3.7.0): Undo and Redo, in the bar under the note while writing — greyed when the history has
+     * nothing, passed up when it has; absent while reading, where nothing is written.
+     */
+    @Test
+    fun undo_and_redo_follow_the_history_while_writing_only() {
+        val annuler = { regle.onNodeWithContentDescription(texte(R.string.common_undo)) }
+        val retablir = { regle.onNodeWithContentDescription(texte(R.string.note_editor_redo)) }
+
+        poser(noteChargee())
+        annuler().assertIsNotEnabled()
+        retablir().assertIsNotEnabled()
+
+        poser(noteChargee().copy(peutAnnuler = true, peutRetablir = true))
+        annuler().performClick()
+        retablir().performClick()
+        assertThat(annulations).hasSize(1)
+        assertThat(retablissements).hasSize(1)
+
+        poser(noteChargee(corps = "A paragraph.").copy(peutAnnuler = true), lecture = true)
+        annuler().assertDoesNotExist()
+        retablir().assertDoesNotExist()
+    }
+
     // ------------------------------------------------------------- le menu de débordement
 
     /**
@@ -609,6 +641,7 @@ class EditeurTest {
         poser(noteChargee())
 
         listOf(
+            R.string.note_versions,
             R.string.note_editor_menu_move,
             R.string.note_editor_menu_export,
             R.string.note_editor_menu_copy_markdown,
@@ -616,15 +649,33 @@ class EditeurTest {
             R.string.trash_delete_forever,
         ).forEach { entree ->
             regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
-            regle.onNodeWithText(texte(entree)).performClick()
+            // Scrolled to first: with the versions' entry (D-057), the menu may run past a small screen.
+            regle.onNodeWithText(texte(entree)).performScrollTo().performClick()
             regle.waitForIdle()
         }
 
+        assertThat(versionsOuvertes).hasSize(1)
         assertThat(deplacements).hasSize(1)
         assertThat(exports).hasSize(1)
         assertThat(copies).hasSize(1)
         assertThat(corbeilles).hasSize(1)
         assertThat(suppressions).hasSize(1)
+    }
+
+    /**
+     * Audit 2026-12-06, P-2: a note with a lifetime offers no Export — its plain copy would outlive the
+     * erasing (D-043). The previous test is the witness: the same entry on an ordinary note.
+     */
+    @Test
+    fun a_note_with_a_lifetime_offers_no_export() {
+        val etat = noteChargee()
+        poser(etat.copy(note = etat.note?.copy(readOnce = true)))
+
+        regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_copy_markdown)).assertExists()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_export)).assertDoesNotExist()
+        // D-057: nor any versions — it keeps none.
+        regle.onNodeWithText(texte(R.string.note_versions)).assertDoesNotExist()
     }
 
     // ------------------------------------------------------------------ le panneau de liens

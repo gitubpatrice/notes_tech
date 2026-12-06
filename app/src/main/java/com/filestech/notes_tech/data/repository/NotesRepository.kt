@@ -9,6 +9,7 @@ import com.filestech.notes_tech.data.local.entity.FolderEntity
 import com.filestech.notes_tech.data.local.entity.NoteEntity
 import com.filestech.notes_tech.data.local.mapper.TagCodec
 import com.filestech.notes_tech.data.local.mapper.toDomain
+import com.filestech.notes_tech.data.local.purgerLeJournal
 import com.filestech.notes_tech.domain.importation.BilanDImport
 import com.filestech.notes_tech.domain.importation.NoteAImporter
 import com.filestech.notes_tech.domain.importation.NoteImportee
@@ -581,7 +582,13 @@ class NotesRepository @Inject constructor(
      * a rien à faire de plus. Les liens qui *pointaient* vers elle repassent à `NULL` — comportement
      * hérité et voulu, puisque le texte `[[titre]]` reste écrit dans les notes sources.
      */
-    suspend fun deletePermanently(id: String): Boolean = databases.get().noteWriteDao().deletePermanently(id) > 0
+    suspend fun deletePermanently(id: String): Boolean {
+        val database = databases.get()
+        val supprimee = database.noteWriteDao().deletePermanently(id) > 0
+        // Audit 2026-12-06, P-3: the row's old image leaves the main file too (see `purgerLeJournal`).
+        if (supprimee) database.purgerLeJournal()
+        return supprimee
+    }
 
     /**
      * Vide la corbeille et retourne le nombre de notes détruites.
@@ -591,7 +598,10 @@ class NotesRepository @Inject constructor(
      * de la clé du coffre — et il ne doit surtout pas l'exiger, sinon un coffre dont la phrase est
      * perdue rendrait sa corbeille invidable.
      */
-    suspend fun emptyTrash(): Int = databases.get().noteWriteDao().emptyTrash()
+    suspend fun emptyTrash(): Int {
+        val database = databases.get()
+        return database.noteWriteDao().emptyTrash().also { if (it > 0) database.purgerLeJournal() }
+    }
 
     /**
      * Déplace une note vers un autre dossier.
@@ -616,6 +626,13 @@ class NotesRepository @Inject constructor(
         if (current.isLocked) throw VaultRelocationException(noteId = id, folderId = current.folderId)
 
         val relocated = sealIfVault(current.toDomain().copy(folderId = folderId))
+        // D-057 (3.7.0): the earlier versions do not cross a vault's border — in clear, they would stay in
+        // clear in a vault; sealed with the vault they leave (a note emptied there is no longer sealed), they
+        // would not open outside it. The destination counts too (3-axis audit, 2026-12-06, M1): a note emptied
+        // is not sealed, and its versions in clear would enter the vault with it.
+        if (relocated.isLocked || folders.isVaultFolder(current.folderId) || folders.isVaultFolder(folderId)) {
+            database.noteVersionDao().deleteForNote(id)
+        }
         if (relocated.isLocked) {
             database.noteWriteDao().lockNote(
                 id = id,
@@ -640,6 +657,10 @@ class NotesRepository @Inject constructor(
             resolveIncoming(database, relocated)
         }
         database.noteWriteDao().moveToFolder(id = id, folderId = folderId, updatedAt = clock.millis()) > 0
+    }.also { deplacee ->
+        // Audit 2026-12-06, P-3: sealed on its way into a vault, the note's page in clear stays in the main
+        // file until a checkpoint — after the commit, never inside it (see `purgerLeJournal`).
+        if (deplacee) databases.get().purgerLeJournal()
     }
 
     /**
@@ -742,8 +763,13 @@ class NotesRepository @Inject constructor(
         // une comparaison et interdit d'annoncer un déplacement qui n'aurait pas eu lieu — alors
         // que la protection, elle, aurait bien été retirée.
         check(lignes > 0) { "la note $id n'a pas ete deplacee alors que son contenu a ete reecrit" }
+        // D-057 (3.7.0): its versions are sealed under the key of the vault it leaves — they would not open
+        // under another, nor stay sealed in an ordinary folder. They go.
+        database.noteVersionDao().deleteForNote(id)
         resolveIncoming(database, persisted)
         true
+    }.also { deplacee ->
+        if (deplacee) databases.get().purgerLeJournal()
     }
 
     /**
@@ -754,7 +780,10 @@ class NotesRepository @Inject constructor(
      */
     suspend fun purgeExpiredTrash(): Int {
         val cutoff = clock.instant().minusMillis(TRASH_RETENTION_MILLIS)
-        return databases.get().noteWriteDao().purgeTrashedBefore(cutoff.toEpochMilli())
+        val database = databases.get()
+        return database.noteWriteDao().purgeTrashedBefore(cutoff.toEpochMilli()).also {
+            if (it > 0) database.purgerLeJournal()
+        }
     }
 
     // ── Rouages internes ─────────────────────────────────────────────────────

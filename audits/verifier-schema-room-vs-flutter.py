@@ -89,7 +89,7 @@ FLUTTER_DDL = [
     "CREATE INDEX idx_notes_updated ON notes(updated_at)",
 ]
 
-TABLES = ("folders", "notes")
+TABLES = ("folders", "notes", "note_versions")
 
 # ── The migrations' SQL, copied from `NotesDatabase` (MIGRATION_9_10, …) ─────────────────────────
 # Keyed by the version each one reaches. ⚠️ Kept in step with the Kotlin by hand: a migration written
@@ -100,6 +100,13 @@ MIGRATIONS = {
     11: [
         "ALTER TABLE notes ADD COLUMN expires_at INTEGER",
         "ALTER TABLE notes ADD COLUMN read_once INTEGER NOT NULL DEFAULT 0",
+    ],
+    12: [
+        "CREATE TABLE IF NOT EXISTS `note_versions` (`id` TEXT NOT NULL, `note_id` TEXT NOT NULL, "
+        "`state_at` INTEGER NOT NULL, `title` TEXT NOT NULL, `content` TEXT NOT NULL, "
+        "`encrypted_content` BLOB, PRIMARY KEY(`id`), FOREIGN KEY(`note_id`) REFERENCES `notes`(`id`) "
+        "ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "CREATE INDEX IF NOT EXISTS `idx_note_versions_note` ON `note_versions` (`note_id`, `state_at`)",
     ],
 }
 

@@ -12,6 +12,7 @@ import com.filestech.notes_tech.data.repository.DureesDeVie
 import com.filestech.notes_tech.data.repository.FoldersRepository
 import com.filestech.notes_tech.data.repository.LinksRepository
 import com.filestech.notes_tech.data.repository.NotesRepository
+import com.filestech.notes_tech.data.repository.VersionsDeNotes
 import com.filestech.notes_tech.domain.model.DureeDeVie
 import com.filestech.notes_tech.domain.model.Folder
 import com.filestech.notes_tech.domain.model.Note
@@ -56,6 +57,9 @@ class LectureUniqueTest {
 
     @Inject
     lateinit var durees: DureesDeVie
+
+    @Inject
+    lateinit var versions: VersionsDeNotes
 
     @Inject
     lateinit var links: LinksRepository
@@ -151,6 +155,7 @@ class LectureUniqueTest {
                 exporter = exporter,
                 folders = folders,
                 durees = durees,
+                versions = versions,
                 vaults = vaults,
                 settings = settings,
                 clipboard = clipboard,

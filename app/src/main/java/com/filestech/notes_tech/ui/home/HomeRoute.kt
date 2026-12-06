@@ -49,6 +49,8 @@ import com.filestech.notes_tech.ui.folders.GesteDeDossier
 import com.filestech.notes_tech.ui.folders.SortDesNotes
 import com.filestech.notes_tech.ui.folders.deverrouillageRequis
 import com.filestech.notes_tech.ui.scellee.SelecteurDeNoteScelleeViewModel
+import com.filestech.notes_tech.ui.settings.ExportViewModel
+import com.filestech.notes_tech.ui.settings.PartageDeLExport
 import com.filestech.notes_tech.ui.vault.ChooseVaultModeSheet
 import com.filestech.notes_tech.ui.vault.CreateVaultSheet
 import com.filestech.notes_tech.ui.vault.UnlockVaultSheet
@@ -81,6 +83,7 @@ fun HomeRoute(
     val foldersViewModel: FoldersDrawerViewModel = hiltViewModel()
     val state by homeViewModel.state.collectAsStateWithLifecycle()
     val coffresOuverts by homeViewModel.coffresOuverts.collectAsStateWithLifecycle()
+    val titresDeCoffre by homeViewModel.titresDeCoffre.collectAsStateWithLifecycle(initialValue = emptyMap())
     val foldersState by foldersViewModel.state.collectAsStateWithLifecycle()
 
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -176,6 +179,18 @@ fun HomeRoute(
     }
 
     MessagesDeDossier(foldersViewModel, snackbars)
+    // The selection's export (3.7.0, D-054): the Settings' own view model and outcome — the same archive, the
+    // same share, the same messages.
+    val exportViewModel: ExportViewModel = hiltViewModel()
+    val etatDeLExport by exportViewModel.state.collectAsStateWithLifecycle()
+    PartageDeLExport(etatDeLExport, exportViewModel::consume, snackbars)
+    val exporterLaSelection: (Set<String>) -> Unit = { ids ->
+        exportViewModel.exportSelection(
+            ids = ids,
+            inboxLabel = ressourcesDeLAccueil.getString(R.string.home_folder_inbox),
+            vaultMention = { dossier -> ressourcesDeLAccueil.getString(R.string.export_note_from_vault, dossier) },
+        )
+    }
     MessagesDesGestesDeNote(homeViewModel, snackbars)
     ConstatsDeCoffre(snackbars)
 
@@ -266,7 +281,7 @@ fun HomeRoute(
             },
         ) {
             HomeScreen(
-                state = state.copy(coffresOuverts = coffresOuverts),
+                state = state.copy(coffresOuverts = coffresOuverts, titresDeCoffre = titresDeCoffre),
                 onQueryChange = homeViewModel::onQueryChange,
                 onSortSelected = homeViewModel::onSortSelected,
                 onOpenNote = { note -> onOpenNote(note, state.query.takeIf { it.isNotBlank() }) },
@@ -283,7 +298,14 @@ fun HomeRoute(
                 // Outside a selection, nothing to compute: the menu that asks is not there.
                 toutEstSelectionne =
                 state.enSelection && state.notes.filter(accessible).all { it.id in state.selection },
-                actionsDeSelection = actionsDeSelection(state, homeViewModel, gestes, accessible, onEditNote),
+                actionsDeSelection = actionsDeSelection(
+                    state,
+                    homeViewModel,
+                    gestes,
+                    accessible,
+                    onEditNote,
+                    exporterLaSelection,
+                ),
                 // 🔴 Dropped once the list is no longer the screen in front (3.2.1): a second tap
                 // during the editor's opening transition created a second, empty note. The tap
                 // that comes while the creation runs is dropped by the ViewModel.
@@ -295,6 +317,7 @@ fun HomeRoute(
                 onOpenAbout = onOpenAbout,
                 onOpenSealedNote = ouvrirUneNoteScellee,
                 onDismissVaultLostBanner = homeViewModel::dismissVaultLostBanner,
+                onFiltreCouleur = homeViewModel::onFiltreCouleur,
             )
         }
 
@@ -639,6 +662,7 @@ private fun actionsDeSelection(
     gestes: GestesDeNoteEnCours,
     accessible: (Note) -> Boolean,
     onEditNote: (Note) -> Unit,
+    exporter: (Set<String>) -> Unit,
 ): ActionsDeSelection {
     val selectionnees = state.notesSelectionnees
     val ids = selectionnees.map { it.id }
@@ -658,6 +682,11 @@ private fun actionsDeSelection(
         onEpingler = { viewModel.executer(GesteSurDesNotes.Epingler(ids, it)) },
         onFavori = { viewModel.executer(GesteSurDesNotes.MettreEnFavori(ids, it)) },
         onCouleur = { gestes.couleur = ids },
+        // The archive is made from the ids, read again from the database; the selection is done with.
+        onExporter = {
+            exporter(ids.toSet())
+            viewModel.viderLaSelection()
+        },
         onSupprimerDefinitivement = { gestes.suppression = ids },
     )
 }

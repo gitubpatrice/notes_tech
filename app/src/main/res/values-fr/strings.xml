@@ -156,9 +156,16 @@
     <string name="note_editor_copied_to_clipboard">Copié dans le presse-papier</string>
     <string name="note_editor_export_failed">Export impossible : %1$s</string>
     <string name="note_editor_moved">Note déplacée</string>
+    <string name="note_versions">Versions précédentes</string>
+    <string name="note_versions_explanation">Chaque fois que vous finissez d\'écrire dans cette note, le texte qu\'elle avait avant est gardé ici. Les 20 dernières versions restent sur ce téléphone seulement, jamais dans les sauvegardes ni les exports ; dans un coffre, elles sont chiffrées comme la note. Restaurer une version garde d\'abord le texte actuel. Une durée de vie, ou un passage dans un coffre ou hors d\'un coffre, les efface.</string>
+    <string name="note_versions_empty">Aucune version précédente pour l\'instant.</string>
+    <string name="note_versions_failed">Les versions n\'ont pas pu être lues.</string>
+    <string name="note_versions_restored">Version restaurée — le texte précédent est parmi les versions.</string>
+    <string name="note_versions_restore_failed">Version non restaurée : %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Note mise à la corbeille</string>
     <string name="common_undo">Annuler</string>
+    <string name="note_editor_redo">Rétablir</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archives</string>
     <string name="archive_title">Archives</string>
@@ -172,6 +179,8 @@
     <string name="note_deselect">Désélectionner</string>
     <string name="selection_close">Annuler la sélection</string>
     <string name="selection_select_all">Tout sélectionner</string>
+    <string name="selection_export">Exporter (ZIP)</string>
+    <string name="selection_export_lifetime">Les notes à durée de vie ne sont jamais exportées.</string>
     <string name="selection_pin">Épingler</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d sélectionnée</item>
@@ -236,6 +245,11 @@
     <string name="note_color_purple">Violet</string>
     <string name="note_color_pink">Rose</string>
     <string name="note_color_gray">Gris</string>
+    <string name="home_filter_color">Filtrer par couleur</string>
+    <string name="home_filter_color_all">Toutes les couleurs</string>
+    <string name="home_filter_active">Couleur : %1$s</string>
+    <string name="home_filter_clear">Retirer le filtre de couleur</string>
+    <string name="home_filter_empty">Aucune note de cette couleur</string>
     <string name="note_editor_move_failed">Déplacement impossible : %1$s</string>
     <string name="note_editor_exit_vault_title">Sortir cette note du coffre ?</string>
     <string name="note_editor_exit_vault_body">Le contenu sera décrypté et écrit en clair dans la base, sans protection par mot de passe. Action irréversible — la note actuelle aura transité hors chiffrement, même si vous la remettez ensuite dans un coffre.</string>
@@ -374,12 +388,15 @@
     <string name="settings_secure_window_subtitle">Empêche la capture d\'écran et masque l\'aperçu de l\'app dans le sélecteur Android.</string>
     <string name="settings_keyboard_no_learning">Clavier sans apprentissage</string>
     <string name="settings_keyboard_no_learning_subtitle">Demande au clavier de ne rien apprendre de ce que vous tapez dans Notes Tech. Les suggestions restent ; un clavier peut ignorer la demande.</string>
+    <string name="settings_vault_titles">Titres dans un coffre ouvert</string>
+    <string name="settings_vault_titles_subtitle">Tant qu\'un coffre est ouvert, ses notes montrent leur titre dans les listes au lieu de « Note verrouillée ». Qui voit l\'écran peut alors les lire.</string>
     <string name="shortcut_new_note">Nouvelle note</string>
     <string name="shortcut_new_note_long">Nouvelle note</string>
     <string name="shortcut_dictation">Dicter</string>
     <string name="shortcut_dictation_long">Dicter une note</string>
     <string name="depot_title">Dépôt rapide</string>
     <string name="depot_explanation">S\'écrit dans la Boîte de réception sans déverrouiller Notes Tech. Rien de ce que l\'appli contient ne se lit ici.</string>
+    <string name="depot_erased_when_away">Si l\'écran s\'éteint, ou si vous quittez cet écran plus d\'une minute, ce que vous avez tapé est effacé.</string>
     <string name="depot_text">Texte</string>
     <string name="depot_action">Déposer</string>
     <string name="depot_failed">La note n\'a pas pu être déposée. Votre texte est toujours là.</string>

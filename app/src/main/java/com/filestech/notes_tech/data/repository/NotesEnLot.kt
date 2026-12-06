@@ -2,6 +2,7 @@ package com.filestech.notes_tech.data.repository
 
 import androidx.room.withTransaction
 import com.filestech.notes_tech.data.local.DatabaseProvider
+import com.filestech.notes_tech.data.local.purgerLeJournal
 import com.filestech.notes_tech.domain.model.NoteColor
 import javax.inject.Inject
 
@@ -26,6 +27,9 @@ import javax.inject.Inject
  * Each returns the ids of the notes it changed, in the order given — fewer than asked when some already
  * were so, or are gone. What a gesture announces, and what its "Undo" puts back, is that list and
  * nothing else (external review, 2026-11-09: a count made the undo act on every id asked).
+ *
+ * 🔴 **Erasing and sealing clean the base's files after the batch's commit** (audit 2026-12-06, P-3): the
+ * one-note gestures cannot from inside the batch's transaction (`purgerLeJournal`), so the batch does.
  */
 class NotesEnLot @Inject constructor(
     private val databases: DatabaseProvider,
@@ -55,7 +59,7 @@ class NotesEnLot @Inject constructor(
 
     suspend fun deletePermanently(ids: Collection<String>): List<String> = pourChacune(ids) {
         notes.deletePermanently(it)
-    }
+    }.also { if (it.isNotEmpty()) databases.get().purgerLeJournal() }
 
     /**
      * Moves the notes to [folderId], each by the path the editor takes for it (`NoteEditorViewModel
@@ -90,7 +94,7 @@ class NotesEnLot @Inject constructor(
             }
             else -> notes.moveToFolder(id, folderId)
         }
-    }
+    }.also { if (it.isNotEmpty()) databases.get().purgerLeJournal() }
 
     private suspend fun pourChacune(ids: Collection<String>, geste: suspend (String) -> Boolean): List<String> {
         val database = databases.get()

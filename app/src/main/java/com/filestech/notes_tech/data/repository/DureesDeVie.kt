@@ -1,6 +1,7 @@
 package com.filestech.notes_tech.data.repository
 
 import com.filestech.notes_tech.data.local.DatabaseProvider
+import com.filestech.notes_tech.data.local.purgerLeJournal
 import com.filestech.notes_tech.domain.model.DureeDeVie
 import kotlinx.coroutines.CancellationException
 import timber.log.Timber
@@ -19,11 +20,18 @@ class DureesDeVie @Inject constructor(private val databases: DatabaseProvider, p
      * How long the note lives; `null` for always. A duration counts from now: choosing "1 hour" again
      * starts the hour again. Writes those two columns only — not `updated_at`, which orders the lists:
      * giving a note a lifetime is not editing it.
+     *
+     * A lifetime set erases the note's earlier versions (3.7.0, D-057): what is to vanish keeps no copy of
+     * itself. After the lifetime, not with it: a version left by a failure goes with the note anyway — the
+     * foreign key cascades —, and none is recorded for it from now on (`VersionsDeNotes`).
      */
     suspend fun poser(id: String, duree: DureeDeVie?): Boolean {
         val expireLe = duree?.duree?.let { clock.instant().plus(it).toEpochMilli() }
         val lectureUnique = duree == DureeDeVie.APRES_LECTURE
-        return databases.get().noteWriteDao().updateLifetime(id, expireLe, lectureUnique) > 0
+        val database = databases.get()
+        val ecrite = database.noteWriteDao().updateLifetime(id, expireLe, lectureUnique) > 0
+        if (ecrite && duree != null && database.noteVersionDao().deleteForNote(id) > 0) database.purgerLeJournal()
+        return ecrite
     }
 
     /**
@@ -33,7 +41,11 @@ class DureesDeVie @Inject constructor(private val databases: DatabaseProvider, p
      *
      * @return how many were erased.
      */
-    suspend fun purger(): Int = databases.get().noteWriteDao().deleteExpired(clock.millis())
+    suspend fun purger(): Int {
+        val database = databases.get()
+        // Audit 2026-12-06, P-3: the rows' old images leave the main file too (see `purgerLeJournal`).
+        return database.noteWriteDao().deleteExpired(clock.millis()).also { if (it > 0) database.purgerLeJournal() }
+    }
 
     /**
      * [purger], its failure kept quiet: the opening and the list call it as a catch-up, which the next

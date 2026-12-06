@@ -5,6 +5,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.filestech.notes_tech.data.export.NoteExporter
+import com.filestech.notes_tech.data.sauvegarde.RestaurationDeSauvegarde
 import com.filestech.notes_tech.data.voice.VoiceCapture
 import com.filestech.notes_tech.di.ApplicationScope
 import com.filestech.notes_tech.security.panic.ClairDuCache
@@ -59,6 +60,8 @@ class NotesTechApplication : Application() {
         // démarrage suivant. Geste synchrone et minuscule — une suppression de répertoire — pour
         // qu'il soit fait avant que quoi que ce soit puisse ouvrir l'écran des réglages.
         NoteExporter.purgerLesArchives(this)
+        // And the copy of a backup a restore was reading when the process was killed (audit 2026-12-06, P-4).
+        RestaurationDeSauvegarde.purgerLesCopies(this)
 
         // 🔴 Et les enregistrements de dictée, pour la MÊME raison et par le MÊME genre de chemin :
         // un fichier WAV porte la voix de l'utilisateur, donc le contenu de sa note. Il devrait

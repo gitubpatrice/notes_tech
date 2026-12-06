@@ -45,12 +45,23 @@ class ExportViewModel @Inject constructor(private val exporter: NoteExporter) : 
      * appeler `format` dessus casse en silence le jour où la chaîne traduite gagne un paramètre —
      * relevé par l'audit i18n du 2026-08-14.
      */
-    fun exportAll(inboxLabel: String, vaultMention: (String) -> String) {
+    fun exportAll(inboxLabel: String, vaultMention: (String) -> String) =
+        lancer("export de toutes les notes") { exporter.exportAll(inboxLabel, vaultMention) }
+
+    /**
+     * The archive of the notes [ids] (3.7.0, D-054): the home screen selection's "Export". The same rules and
+     * the same outcome as [exportAll] — [inboxLabel] and [vaultMention] come from the screen for the same
+     * reasons.
+     */
+    fun exportSelection(ids: Set<String>, inboxLabel: String, vaultMention: (String) -> String) =
+        lancer("export de la selection") { exporter.exportSelection(ids, inboxLabel, vaultMention) }
+
+    private fun lancer(journal: String, fabriquer: suspend () -> ExportResult) {
         if (enCours?.isActive == true) return
         _state.value = ExportUiState(busy = true)
         enCours = viewModelScope.launch {
             try {
-                _state.value = ExportUiState(busy = false, result = exporter.exportAll(inboxLabel, vaultMention))
+                _state.value = ExportUiState(busy = false, result = fabriquer())
             } catch (e: CancellationException) {
                 // L'écran est parti : il n'y a plus personne pour lire un message. Le fichier
                 // partiel a déjà été effacé par l'exporteur.
@@ -62,7 +73,7 @@ class ExportViewModel @Inject constructor(private val exporter: NoteExporter) : 
                 // which shows `describeError` (`:618`); the second rested on an I/O message that is
                 // internal text in the system's language, with a sandbox path in it. The sentence
                 // now comes from `userMessageFor`, and the exception goes to the log.
-                Timber.w(e, "export de toutes les notes")
+                Timber.w(e, journal)
                 _state.value = ExportUiState(busy = false, error = userMessageFor(e))
             }
         }

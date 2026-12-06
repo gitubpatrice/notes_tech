@@ -29,7 +29,17 @@ import javax.inject.Singleton
  * @param uri à passer telle quelle à un partage. Elle désigne un fichier du cache privé, exposé au
  *   destinataire par une permission ponctuelle et non par un chemin lisible de tous.
  */
-data class ExportResult(val uri: Uri, val fileName: String, val exported: Int, val skippedLocked: Int) {
+data class ExportResult(
+    val uri: Uri,
+    val fileName: String,
+    val exported: Int,
+    val skippedLocked: Int,
+    /**
+     * Selected notes with a lifetime, left out (3.7.0, D-054): such a note never leaves the app (D-043). Only
+     * the selection's export counts them — the archive of all does not ask for them in the first place.
+     */
+    val skippedEphemeral: Int = 0,
+) {
     val isComplete: Boolean get() = skippedLocked == 0
 }
 
@@ -96,61 +106,78 @@ class NoteExporter @Inject constructor(
      *   commentaire YAML des notes qui en viennent.
      */
     suspend fun exportAll(inboxLabel: String, vaultMention: (String) -> String): ExportResult =
-        verrou.withLock { fabriquerLArchive(inboxLabel, vaultMention) }
+        verrou.withLock { fabriquerLArchive(inboxLabel, vaultMention, choisies = null) }
 
-    private suspend fun fabriquerLArchive(inboxLabel: String, vaultMention: (String) -> String): ExportResult =
-        withContext(Dispatchers.IO) {
-            val instant = clock.instant()
-            val zone = ZoneId.systemDefault()
+    /**
+     * The same archive, of the notes [ids] only (3.7.0, D-054): the selection's "Export". Every rule of
+     * [exportAll] holds, being the same code — a closed vault's note is left out and counted, a note with a
+     * lifetime never leaves (D-043) and is counted in [ExportResult.skippedEphemeral], a trashed one is not
+     * there to take.
+     */
+    suspend fun exportSelection(ids: Set<String>, inboxLabel: String, vaultMention: (String) -> String): ExportResult =
+        verrou.withLock { fabriquerLArchive(inboxLabel, vaultMention, choisies = ids) }
 
-            val toutes = notes.listAllAlive()
-            val dossiers = folders.listAll().associateBy { it.id }
-            val ouverts = vaults.unlockedFolderIds.value
+    private suspend fun fabriquerLArchive(
+        inboxLabel: String,
+        vaultMention: (String) -> String,
+        choisies: Set<String>?,
+    ): ExportResult = withContext(Dispatchers.IO) {
+        val instant = clock.instant()
+        val zone = ZoneId.systemDefault()
 
-            val (exportables, dechiffres) = dechiffrerCeQuiPeutLEtre(toutes, ouverts)
+        // `listAllAlive` leaves out the trashed notes and those with a lifetime: a selected note missing
+        // from it is one of them — the selection only holds notes the list showed, none trashed.
+        val vivantes = notes.listAllAlive()
+        val toutes = if (choisies == null) vivantes else vivantes.filter { it.id in choisies }
+        val ephemeres = if (choisies == null) 0 else choisies.size - toutes.size
+        val dossiers = folders.listAll().associateBy { it.id }
+        val ouverts = vaults.unlockedFolderIds.value
 
-            val repertoire = preparerRepertoire(instant)
-            val nom = "notes-tech-export-${instant.toEpochMilli()}.zip"
-            val fichier = File(repertoire, nom)
+        val (exportables, dechiffres) = dechiffrerCeQuiPeutLEtre(toutes, ouverts)
 
-            // 🔴 **La fabrication de l'URI est DANS le `try`.**
-            //
-            // Elle était après. `FileProvider.getUriForFile` lève si l'autorité est mal déclarée ou
-            // si le fichier tombe hors des chemins publiés — rare, mais alors l'exception remontait
-            // en laissant **une archive complète, en clair, que personne ne partagera jamais**.
-            // Elle attendait la purge du prochain démarrage. Relevé CONFIRMÉ par une relecture
-            // externe (GPT-5.2, 2026-08-15).
-            try {
-                val bilan = fichier.outputStream().use { flux ->
-                    NoteArchive.write(
-                        output = flux,
-                        notes = exportables,
-                        foldersById = dossiers,
-                        unlockedVaultFolderIds = dechiffres,
-                        inboxLabel = inboxLabel,
-                        vaultMention = { dossier -> vaultMention(dossier) },
-                        exportedAt = instant,
-                        zone = zone,
-                    )
-                }
-                ExportResult(
-                    uri = FileProvider.getUriForFile(context, "${context.packageName}.exports", fichier),
-                    fileName = nom,
-                    exported = bilan.exported,
-                    skippedLocked = bilan.skippedLocked,
+        val repertoire = preparerRepertoire(instant)
+        val nom = "notes-tech-export-${instant.toEpochMilli()}.zip"
+        val fichier = File(repertoire, nom)
+
+        // 🔴 **La fabrication de l'URI est DANS le `try`.**
+        //
+        // Elle était après. `FileProvider.getUriForFile` lève si l'autorité est mal déclarée ou
+        // si le fichier tombe hors des chemins publiés — rare, mais alors l'exception remontait
+        // en laissant **une archive complète, en clair, que personne ne partagera jamais**.
+        // Elle attendait la purge du prochain démarrage. Relevé CONFIRMÉ par une relecture
+        // externe (GPT-5.2, 2026-08-15).
+        try {
+            val bilan = fichier.outputStream().use { flux ->
+                NoteArchive.write(
+                    output = flux,
+                    notes = exportables,
+                    foldersById = dossiers,
+                    unlockedVaultFolderIds = dechiffres,
+                    inboxLabel = inboxLabel,
+                    vaultMention = { dossier -> vaultMention(dossier) },
+                    exportedAt = instant,
+                    zone = zone,
                 )
-            } catch (e: Throwable) {
-                // ⚠️ On **tente** de retirer le demi-fichier : il porterait du clair sans être
-                // partagé. « Tente » et non « garantit » — cf. [effacerOuSignaler], dont l'échec est
-                // journalisé et non propagé ; le commentaire promettait auparavant qu'aucun
-                // demi-fichier ne restait, ce que `delete()` ne garantit pas.
-                //
-                // `Throwable` et non `Exception` parce qu'une annulation doit nettoyer elle aussi —
-                // puis repartir telle quelle.
-                effacerOuSignaler(fichier)
-                throw e
             }
+            ExportResult(
+                uri = FileProvider.getUriForFile(context, "${context.packageName}.exports", fichier),
+                fileName = nom,
+                exported = bilan.exported,
+                skippedLocked = bilan.skippedLocked,
+                skippedEphemeral = ephemeres,
+            )
+        } catch (e: Throwable) {
+            // ⚠️ On **tente** de retirer le demi-fichier : il porterait du clair sans être
+            // partagé. « Tente » et non « garantit » — cf. [effacerOuSignaler], dont l'échec est
+            // journalisé et non propagé ; le commentaire promettait auparavant qu'aucun
+            // demi-fichier ne restait, ce que `delete()` ne garantit pas.
+            //
+            // `Throwable` et non `Exception` parce qu'une annulation doit nettoyer elle aussi —
+            // puis repartir telle quelle.
+            effacerOuSignaler(fichier)
+            throw e
         }
+    }
 
     /**
      * Le fichier Markdown d'**une seule** note, prêt à partager.

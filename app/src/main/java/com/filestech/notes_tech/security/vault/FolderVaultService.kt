@@ -7,6 +7,7 @@ import com.filestech.notes_tech.data.local.dao.FolderDao
 import com.filestech.notes_tech.data.local.dao.VaultMaterial
 import com.filestech.notes_tech.data.local.entity.NoteEntity
 import com.filestech.notes_tech.data.local.mapper.toDomain
+import com.filestech.notes_tech.data.local.purgerLeJournal
 import com.filestech.notes_tech.domain.model.EncryptedBody
 import com.filestech.notes_tech.domain.model.EncryptedFormat
 import com.filestech.notes_tech.domain.model.Note
@@ -592,6 +593,70 @@ class FolderVaultService @Inject constructor(
         }
     }
 
+    /**
+     * 🔴 **An earlier version of a vault note, sealed** (3.7.0, D-057) — format 2, title and text in one
+     * blob, under the folder's key, as [seal] does for the note.
+     *
+     * Its authenticated data is its OWN ([aadDeVersion]), not the note's id: a version's blob opened as the
+     * note — or as another version — fails its tag. One who can rewrite the base cannot pass an old text
+     * for the current one, nor swap two versions.
+     *
+     * @throws VaultSessionClosedException the vault is closed: no key, nothing sealed.
+     */
+    suspend fun sealVersion(
+        folderId: String,
+        noteId: String,
+        versionId: String,
+        title: String,
+        content: String,
+    ): ByteArray {
+        val folderKey = sessions.sessionKey(folderId) ?: throw VaultSessionClosedException(folderId)
+        val nonce = VaultCrypto.newNonce()
+        return try {
+            NoteEnvelope.composeBlob(
+                nonce = nonce,
+                sealed = VaultCrypto.seal(
+                    key = folderKey,
+                    nonce = nonce,
+                    plaintext = NoteEnvelope.packTitleAndContent(title, content),
+                    aad = aadDeVersion(noteId, versionId),
+                ),
+            )
+        } finally {
+            folderKey.wipe()
+        }
+    }
+
+    /**
+     * The title and text of a version [sealVersion] sealed, in that order.
+     *
+     * @throws VaultSessionClosedException the vault is closed.
+     * @throws java.security.GeneralSecurityException the blob is not this version's — damaged, or another's.
+     */
+    suspend fun openVersion(
+        folderId: String,
+        noteId: String,
+        versionId: String,
+        blob: ByteArray,
+    ): Pair<String, String> {
+        val folderKey = sessions.sessionKey(folderId) ?: throw VaultSessionClosedException(folderId)
+        val clear = try {
+            VaultCrypto.open(
+                key = folderKey,
+                nonce = NoteEnvelope.nonceOf(blob),
+                sealed = NoteEnvelope.sealedOf(blob),
+                aad = aadDeVersion(noteId, versionId),
+            )
+        } finally {
+            folderKey.wipe()
+        }
+        val split = NoteEnvelope.unpackTitleAndContent(clear)
+        return split.title to split.content
+    }
+
+    private fun aadDeVersion(noteId: String, versionId: String): ByteArray =
+        "note-version/$noteId/$versionId".toByteArray(Charsets.UTF_8)
+
     // ── Les gestes de masse : convertir, déprotéger, réparer ─────────────────────────────────────
     //
     // 🔴 Ces quatre méthodes étaient hors périmètre de la phase 4, et le fait qu'elles n'étaient
@@ -632,6 +697,8 @@ class FolderVaultService @Inject constructor(
                 // 🔴 The note and its links in ONE transaction (audit 2026-09-26, K1/K2): the links
                 // are derived from the note, and `NoteLinkWriter` requires it for the reactivity.
                 database.withTransaction {
+                    // D-057 (3.7.0): its earlier versions are in clear — they do not stay in a vault.
+                    database.noteVersionDao().deleteForNote(note.id)
                     database.noteWriteDao().lockNote(
                         id = note.id,
                         encryptedContent = blob,
@@ -646,6 +713,12 @@ class FolderVaultService @Inject constructor(
                     database.linkWriter.detachSealedNote(note.id)
                 }
             }
+        }.also { bilan ->
+            // D-057 (3.7.0): an empty note is not sealed above, and keeps its versions in clear — they go too.
+            val versionsEffacees = database.noteVersionDao().deleteClearInFolder(folderId)
+            // Audit 2026-12-06, P-3: the notes' pages in clear stay in the main file until a checkpoint —
+            // once for the folder, after the last note's commit (see `purgerLeJournal`).
+            if (bilan.done > 0 || versionsEffacees > 0) database.purgerLeJournal()
         }
     }
 
@@ -662,11 +735,15 @@ class FolderVaultService @Inject constructor(
         return surChaqueNote(database.noteDao().findLockedInFolder(folderId)) { note ->
             val claire = runOrNull { decrypt(note) } ?: return@surChaqueNote false
             !echoue {
-                database.noteWriteDao().unlockNote(
-                    id = note.id,
-                    content = claire.content,
-                    plainTitle = claire.title,
-                )
+                database.withTransaction {
+                    // D-057 (3.7.0): its versions are sealed under the key about to go — they go first.
+                    database.noteVersionDao().deleteForNote(note.id)
+                    database.noteWriteDao().unlockNote(
+                        id = note.id,
+                        content = claire.content,
+                        plainTitle = claire.title,
+                    )
+                }
             }
         }
     }
@@ -777,6 +854,8 @@ class FolderVaultService @Inject constructor(
             !echoue {
                 // Same rule as [encryptAllNotesInFolder]: sealed, and detached from the links.
                 database.withTransaction {
+                    // D-057 (3.7.0): its earlier versions are in clear — they do not stay in a vault.
+                    database.noteVersionDao().deleteForNote(note.id)
                     database.noteWriteDao().lockNote(
                         id = note.id,
                         encryptedContent = blob,
@@ -788,6 +867,11 @@ class FolderVaultService @Inject constructor(
                     database.linkWriter.detachSealedNote(note.id)
                 }
             }
+        }.also { bilan ->
+            // D-057 (3.7.0): no version in clear stays in a vault — at each opening, whatever left one there.
+            val versionsEffacees = database.noteVersionDao().deleteClearInFolder(folderId)
+            // Audit 2026-12-06, P-3: as [encryptAllNotesInFolder], the pages in clear leave the main file.
+            if (bilan.done > 0 || versionsEffacees > 0) database.purgerLeJournal()
         }.done
     }
 

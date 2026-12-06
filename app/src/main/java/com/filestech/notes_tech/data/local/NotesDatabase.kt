@@ -8,10 +8,12 @@ import com.filestech.notes_tech.data.local.dao.FolderDao
 import com.filestech.notes_tech.data.local.dao.NoteDao
 import com.filestech.notes_tech.data.local.dao.NoteLinkDao
 import com.filestech.notes_tech.data.local.dao.NoteSearchDao
+import com.filestech.notes_tech.data.local.dao.NoteVersionDao
 import com.filestech.notes_tech.data.local.dao.NoteWriteDao
 import com.filestech.notes_tech.data.local.dao.SauvegardeDao
 import com.filestech.notes_tech.data.local.entity.FolderEntity
 import com.filestech.notes_tech.data.local.entity.NoteEntity
+import com.filestech.notes_tech.data.local.entity.NoteVersionEntity
 
 /**
  * Base héritée de Notes Tech, adoptée telle quelle.
@@ -54,7 +56,7 @@ import com.filestech.notes_tech.data.local.entity.NoteEntity
  * additive, and a base adopted from Flutter (no `room_master_table`, `user_version` 9) takes it too.
  */
 @Database(
-    entities = [FolderEntity::class, NoteEntity::class],
+    entities = [FolderEntity::class, NoteEntity::class, NoteVersionEntity::class],
     version = NotesDatabase.VERSION,
     exportSchema = true,
 )
@@ -75,6 +77,9 @@ abstract class NotesDatabase : RoomDatabase() {
     /** The encrypted backup's reads (3.2.0). */
     abstract fun sauvegardeDao(): SauvegardeDao
 
+    /** The notes' earlier versions (3.7.0, D-057). */
+    abstract fun noteVersionDao(): NoteVersionDao
+
     /**
      * Lectures de `note_links` uniquement. Les écritures passent par [NoteLinkWriter] — la table
      * est hors du graphe d'entités, donc Room ne peut pas générer son SQL d'écriture.
@@ -93,13 +98,14 @@ abstract class NotesDatabase : RoomDatabase() {
     companion object {
         /**
          * 9 is the version of the inherited schema (`notes_tech/lib/core/constants.dart:31`); 10 adds
-         * the notes' colour (3.1.0, D-028).
+         * the notes' colour (3.1.0, D-028); 11 a note's lifetime (3.4.0, D-043); 12 the notes' earlier
+         * versions (3.7.0, D-057).
          *
          * ⚠️ Raised only with a real migration, registered in `NotesDatabaseFactory`, never to "start clean": every installed
-         * base is 9, 10 or 11, and `audits/verifier-schema-room-vs-flutter.py` checks that the Flutter
+         * base is 9, 10, 11 or 12, and `audits/verifier-schema-room-vs-flutter.py` checks that the Flutter
          * schema, migrated, gives exactly what Room expects.
          */
-        const val VERSION = 11
+        const val VERSION = 12
 
         /**
          * 9 → 10: the notes' colour (3.1.0). One nullable column: every existing note gets `NULL`, no
@@ -129,6 +135,30 @@ abstract class NotesDatabase : RoomDatabase() {
                 db.execSQL("ALTER TABLE notes ADD COLUMN read_once INTEGER NOT NULL DEFAULT 0")
             }
         }
+
+        /**
+         * 11 → 12: the notes' earlier versions (3.7.0, D-057). One new table, nothing rewritten: every note
+         * starts with no version. The SQL is Room's own, copied from the exported `12.json` — Room checks
+         * the table it finds against it.
+         *
+         * ⚠️ Kept in step with `MIGRATIONS` of `audits/verifier-schema-room-vs-flutter.py`;
+         * `MigrationVersDixTest` replays it on a real SQLCipher base.
+         */
+        val MIGRATION_11_12 = object : Migration(11, 12) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(CREATE_NOTE_VERSIONS)
+                db.execSQL(CREATE_INDEX_NOTE_VERSIONS)
+            }
+        }
+
+        internal const val CREATE_NOTE_VERSIONS =
+            "CREATE TABLE IF NOT EXISTS `note_versions` (`id` TEXT NOT NULL, `note_id` TEXT NOT NULL, " +
+                "`state_at` INTEGER NOT NULL, `title` TEXT NOT NULL, `content` TEXT NOT NULL, " +
+                "`encrypted_content` BLOB, PRIMARY KEY(`id`), FOREIGN KEY(`note_id`) REFERENCES `notes`(`id`) " +
+                "ON UPDATE NO ACTION ON DELETE CASCADE )"
+
+        internal const val CREATE_INDEX_NOTE_VERSIONS =
+            "CREATE INDEX IF NOT EXISTS `idx_note_versions_note` ON `note_versions` (`note_id`, `state_at`)"
 
         /**
          * Rattache à Room ce qu'il ne sait pas créer, et applique le profil d'ouverture.

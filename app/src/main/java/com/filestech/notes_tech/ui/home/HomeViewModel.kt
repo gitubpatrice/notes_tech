@@ -13,6 +13,7 @@ import com.filestech.notes_tech.data.repository.NotesRepository
 import com.filestech.notes_tech.data.repository.SearchRepository
 import com.filestech.notes_tech.domain.model.Folder
 import com.filestech.notes_tech.domain.model.Note
+import com.filestech.notes_tech.domain.model.NoteColor
 import com.filestech.notes_tech.domain.model.NoteSortMode
 import com.filestech.notes_tech.domain.model.estProtegee
 import com.filestech.notes_tech.domain.repository.VaultLockedException
@@ -62,6 +63,17 @@ data class HomeUiState(
      * action of the selection acts on what the user sees selected, nothing else. Empty: no selection.
      */
     val selection: Set<String> = emptySet(),
+    /**
+     * The colour the list is filtered by (3.7.0, D-053), or `null`: [notes] holds only the notes whose
+     * VISIBLE colour it is (`deLaCouleur`). Kept until removed, whatever the folder: the chip above the
+     * list says it is on, so that no note looks gone.
+     */
+    val filtreCouleur: NoteColor? = null,
+    /**
+     * The titles of the open vaults' notes (3.7.0, D-055), when the setting shows them. Set by `HomeRoute`
+     * from [HomeViewModel.titresDeCoffre], never cached with the rest of this state — as [coffresOuverts].
+     */
+    val titresDeCoffre: Map<String, String> = emptyMap(),
 ) {
     /** `true` quand la liste n'est pas restreinte à un dossier — le badge de dossier sert alors. */
     val showFolderBadge: Boolean get() = currentFolder == null || query.isNotEmpty()
@@ -167,6 +179,9 @@ class HomeViewModel @Inject constructor(
      */
     private val selection = MutableStateFlow(savedState.get<ArrayList<String>>(CLE_SELECTION).orEmpty().toSet())
 
+    /** The colour filter (3.7.0, D-053), saved like the folder: a process death does not drop it silently. */
+    private val filtreCouleur = MutableStateFlow(NoteColor.fromId(savedState.get<Int>(CLE_FILTRE_COULEUR)))
+
     private val events = MutableSharedFlow<HomeEvent>(extraBufferCapacity = 4)
     val eventFlow = events.asSharedFlow()
 
@@ -200,6 +215,12 @@ class HomeViewModel @Inject constructor(
         )
     }.combine(vaultLostCount) { etat, perdues -> etat.copy(vaultLostCount = perdues) }
         .combine(archive) { etat, enArchive -> etat.copy(archive = enArchive) }
+        // The colour filter BEFORE the selection's cut: "Select all" and every gesture of the selection act on
+        // the notes the filter shows, never on a note it hides. Against the vault sessions' own flow, so that a
+        // vault closing takes its notes out of a colour's list at once (`deLaCouleur`).
+        .combine(filtreCouleur.combine(vaults.unlockedFolderIds, ::Pair)) { etat, (filtre, coffres) ->
+            etat.copy(notes = etat.notes.deLaCouleur(filtre, coffres), filtreCouleur = filtre)
+        }
         .combine(selection) { etat, choisies ->
             // Cut down to what the list holds: a selected note gone from it — trashed elsewhere, moved
             // out of the folder shown — is not acted on by a gesture the user cannot see it in.
@@ -223,6 +244,20 @@ class HomeViewModel @Inject constructor(
      * (both external reviews, 2026-10-10). The sessions' flow is hot and always current.
      */
     val coffresOuverts: StateFlow<Set<String>> = vaults.unlockedFolderIds
+
+    /**
+     * The titles of the open vaults' notes, when the setting asks for them (3.7.0, D-055). 🔴 NOT part of
+     * [state], which `stateIn` keeps while nobody collects it: clear titles would outlive the vault closing
+     * in the background. This flow holds nothing of its own; it is recomputed from the sessions' flow, so a
+     * vault closing empties it, and the screen shows a title only for a vault open right now.
+     */
+    val titresDeCoffre: Flow<Map<String, String>> = combine(
+        state.map { it.notes }.distinctUntilChanged(),
+        vaults.unlockedFolderIds,
+        settings.vaultTitlesVisible,
+    ) { liste, ouverts, actif ->
+        if (!actif || ouverts.isEmpty()) emptyMap() else titresAMontrer(liste, ouverts) { vaults.decrypt(it).title }
+    }.distinctUntilChanged()
 
     fun onQueryChange(value: String) {
         query.value = value
@@ -268,6 +303,13 @@ class HomeViewModel @Inject constructor(
     }
 
     fun onSortSelected(mode: NoteSortMode) = settings.setSort(mode)
+
+    /** Filters the list by [couleur], or shows every note for `null` (3.7.0, D-053). The selection is left. */
+    fun onFiltreCouleur(couleur: NoteColor?) {
+        filtreCouleur.value = couleur
+        savedState[CLE_FILTRE_COULEUR] = couleur?.id
+        viderLaSelection()
+    }
 
     // ── La sélection (3.3.0) ─────────────────────────────────────────────────
 
@@ -587,6 +629,7 @@ class HomeViewModel @Inject constructor(
 
         /** Internal for the tests that restore a saved home screen. */
         internal const val CLE_DOSSIER = "home.folderId"
+        private const val CLE_FILTRE_COULEUR = "home.colourFilter"
         private const val CLE_ARCHIVE = "home.archive"
         private const val CLE_AVANT_ARCHIVE = "home.beforeArchive"
         private const val CLE_RECHERCHE = "home.query"

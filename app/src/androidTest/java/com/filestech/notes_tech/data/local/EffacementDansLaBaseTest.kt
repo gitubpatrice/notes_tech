@@ -1,6 +1,7 @@
 package com.filestech.notes_tech.data.local
 
 import android.content.Context
+import androidx.room.withTransaction
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -8,6 +9,7 @@ import com.filestech.notes_tech.data.local.LegacyDatabaseFixture.Fixtures
 import com.filestech.notes_tech.security.kek.KekRepository
 import com.filestech.notes_tech.security.kek.WritableKekSource
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.runBlocking
 import net.zetetic.database.sqlcipher.SQLiteDatabase
 import org.junit.After
 import org.junit.Before
@@ -124,6 +126,70 @@ class EffacementDansLaBaseTest {
             Fixtures.NOTE_PLAIN,
         )
         assertThat(fantome).isEqualTo(1)
+    }
+
+    /**
+     * Audit 2026-12-06, P-3: the main file ALONE — copied without its `-wal`, opened with the key, as one
+     * who holds both would — no longer holds a note erased for good, nor the text in clear of a note put in
+     * a vault, once [purgerLeJournal] has run. Each first checks that the copy DOES show them before: the
+     * write-ahead log keeps the main file's old pages until a checkpoint, which proves the copy can see
+     * what it looks for.
+     */
+    @Test
+    fun the_main_file_alone_keeps_no_erased_note_nor_sealed_text_after_the_purge() {
+        val base = ouvrir()
+        val db = base.openHelper.writableDatabase
+        val clair = jetonUnique()
+        ecrireUneNote(db, "erased", "Erased")
+        ecrireUneNote(db, "sealed", "Vault $clair")
+        // In the main file, as SQLCipher's own checkpoint leaves notes written long ago.
+        db.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() }
+
+        db.execSQL("DELETE FROM notes WHERE id = 'erased'")
+        // Sealed as `lockNote` does.
+        db.execSQL("UPDATE notes SET content = '', title = '', encrypted_content = x'00' WHERE id = 'sealed'")
+        assertThat(fichierSeul("SELECT count(*) FROM notes WHERE id = 'erased'")).isEqualTo("1")
+        assertThat(fichierSeul("SELECT content FROM notes WHERE id = 'sealed'")).isEqualTo("Vault $clair")
+
+        assertThat(runBlocking { base.purgerLeJournal() }).isTrue()
+
+        assertThat(fichierSeul("SELECT count(*) FROM notes WHERE id = 'erased'")).isEqualTo("0")
+        assertThat(fichierSeul("SELECT content FROM notes WHERE id = 'sealed'")).isEmpty()
+    }
+
+    /** Within a transaction the purge does nothing — the gesture holding it purges after its commit. */
+    @Test
+    fun the_purge_waits_for_the_end_of_a_transaction() {
+        val base = ouvrir()
+        val dansLaTransaction = runBlocking { base.withTransaction { base.purgerLeJournal() } }
+        assertThat(dansLaTransaction).isFalse()
+        assertThat(runBlocking { base.purgerLeJournal() }).isTrue()
+    }
+
+    /** [sql]'s first value, read in a copy of the main file alone — no `-wal`, no `-shm`. */
+    private fun fichierSeul(sql: String): String {
+        val copie = File(databaseFile.parentFile, "seul.db")
+        databaseFile.copyTo(copie, overwrite = true)
+        try {
+            val db = SQLiteDatabase.openDatabase(
+                copie.absolutePath,
+                SqlCipherRawKey.encode(kek),
+                null,
+                SQLiteDatabase.OPEN_READWRITE,
+                null,
+            )
+            try {
+                return db.rawQuery(sql, null).use { curseur ->
+                    curseur.moveToFirst()
+                    curseur.getString(0).orEmpty()
+                }
+            } finally {
+                db.close()
+            }
+        } finally {
+            copie.delete()
+            LegacyDatabaseLocation.SIDECAR_SUFFIXES.forEach { File(copie.path + it).delete() }
+        }
     }
 
     private fun compter(db: SupportSQLiteDatabase, sql: String, vararg args: Any?): Int =

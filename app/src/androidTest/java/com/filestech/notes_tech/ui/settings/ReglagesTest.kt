@@ -78,6 +78,7 @@ class ReglagesTest {
     private val accueils = mutableListOf<HomeStartPreference>()
     private val fenetresProtegees = mutableListOf<Boolean>()
     private val clavierSansApprentissage = mutableListOf<Boolean>()
+    private val titresDeCoffre = mutableListOf<Boolean>()
     private val delais = mutableListOf<Int>()
     private val paniques = mutableListOf<Unit>()
     private val aPropos = mutableListOf<Unit>()
@@ -125,6 +126,7 @@ class ReglagesTest {
                         onHomeStart = { accueils += it },
                         onSecureWindow = { fenetresProtegees += it },
                         onKeyboardNoLearning = { clavierSansApprentissage += it },
+                        onVaultTitlesVisible = { titresDeCoffre += it },
                         onAutoLock = { delais += it },
                         onPanic = { paniques += Unit },
                         onOpenAbout = { aPropos += Unit },
@@ -287,9 +289,9 @@ class ReglagesTest {
      * un `Switch` **sans nom** en `trailingContent`. Ce test l'interdit de trois façons à la fois, et
      * chacune tomberait séparément si le correctif était défait :
      *
-     * 1. `assertCountEquals(2)` — deux réglages à bascule depuis la 3.4.0 (fenêtre protégée, clavier
-     *    sans apprentissage), donc deux nœuds : un de plus serait un `Switch` sans nom, une seconde
-     *    cible pour un seul réglage, ce que l'idiome `onCheckedChange = null` évite ;
+     * 1. `assertCountEquals(3)` — trois réglages à bascule depuis la 3.7.0 (fenêtre protégée, clavier
+     *    sans apprentissage, titres dans un coffre ouvert), donc trois nœuds : un de plus serait un
+     *    `Switch` sans nom, une seconde cible pour un seul réglage, ce que `onCheckedChange = null` évite ;
      * 2. le nœud basculable **porte le libellé** de la ligne : sans ça il s'annonce « interrupteur,
      *    activé » sans dire de quoi, ce qui était le défaut mesuré ;
      * 3. son état suit `state.secureWindow`, et le clic remonte **l'inverse**.
@@ -302,7 +304,7 @@ class ReglagesTest {
     fun un_seul_noeud_basculable_porte_le_libelle_de_la_fenetre_protegee_et_son_etat() {
         poser(SettingsUiState(secureWindow = true))
 
-        regle.onAllNodes(isToggleable()).assertCountEquals(2)
+        regle.onAllNodes(isToggleable()).assertCountEquals(3)
         val interrupteur = regle.onNode(isToggleable() and hasText(texte(R.string.settings_secure_window)))
         interrupteur.assertIsOn()
         assertThat(
@@ -331,6 +333,22 @@ class ReglagesTest {
 
         poser(SettingsUiState(keyboardNoLearning = false))
         regle.onNode(isToggleable() and hasText(texte(R.string.settings_keyboard_no_learning))).assertIsOff()
+    }
+
+    /** D-055 (3.7.0, issue #10) : les titres d'un coffre ouvert, éteints par défaut ; un nœud qui suit son état. */
+    @Test
+    fun les_titres_dans_un_coffre_ouvert_sont_eteints_par_defaut_et_suivent_leur_etat() {
+        poser()
+
+        val interrupteur = { regle.onNode(isToggleable() and hasText(texte(R.string.settings_vault_titles))) }
+        interrupteur().performScrollTo().assertIsOff()
+        interrupteur().performClick()
+        assertThat(titresDeCoffre).containsExactly(true)
+        assertThat(clavierSansApprentissage).isEmpty()
+        assertThat(fenetresProtegees).isEmpty()
+
+        poser(SettingsUiState(vaultTitlesVisible = true))
+        interrupteur().performScrollTo().assertIsOn()
     }
 
     /**

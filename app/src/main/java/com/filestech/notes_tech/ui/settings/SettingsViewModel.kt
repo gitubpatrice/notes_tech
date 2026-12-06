@@ -32,6 +32,8 @@ data class SettingsUiState(
     val vaultAutoLockMinutes: Int = 15,
     val sort: NoteSortMode = NoteSortMode.DEFAULT,
     val keyboardNoLearning: Boolean = true,
+    /** D-055 (3.7.0): a vault note's title shown in the lists while its vault is open. Off by default. */
+    val vaultTitlesVisible: Boolean = false,
     val homeStart: HomeStartPreference = HomeStartPreference.ALL_NOTES,
     val inboxStoredName: String? = null,
 )
@@ -53,6 +55,8 @@ class SettingsViewModel @Inject constructor(private val settings: AppSettings, f
         etat.copy(keyboardNoLearning = sansApprentissage)
     }.combine(settings.homeStart) { etat, accueil ->
         etat.copy(homeStart = accueil)
+    }.combine(settings.vaultTitlesVisible) { etat, titres ->
+        etat.copy(vaultTitlesVisible = titres)
     }.combine(
         // ⚠️ Caught: this flow reads the database, and a failure there must not take the whole settings
         // screen down for a label. Without the name, the choice says "Inbox" in the app's language.
@@ -78,6 +82,7 @@ class SettingsViewModel @Inject constructor(private val settings: AppSettings, f
             vaultAutoLockMinutes = settings.vaultAutoLockMinutesNow(),
             sort = settings.sortNow(),
             keyboardNoLearning = settings.keyboardNoLearningNow(),
+            vaultTitlesVisible = settings.vaultTitlesVisibleNow(),
             homeStart = settings.homeStartNow(),
         ),
     )
@@ -89,6 +94,8 @@ class SettingsViewModel @Inject constructor(private val settings: AppSettings, f
     fun setSecureWindow(value: Boolean) = settings.setSecureWindow(value)
 
     fun setKeyboardNoLearning(value: Boolean) = settings.setKeyboardNoLearning(value)
+
+    fun setVaultTitlesVisible(value: Boolean) = settings.setVaultTitlesVisible(value)
 
     fun setVaultAutoLockMinutes(value: Int) = settings.setVaultAutoLockMinutes(value)
 

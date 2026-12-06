@@ -10,6 +10,7 @@ import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.FolderZip
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.SelectAll
@@ -143,6 +144,12 @@ internal fun BarreDeSelection(
                     Icons.Outlined.Palette,
                     stringResource(R.string.note_editor_menu_color),
                     choisir(actions.onCouleur),
+                )
+                // 3.7.0 (D-054): the selected notes in one Markdown archive, as Settings › Export does for all.
+                EntreeDeMenuDeroulant(
+                    Icons.Outlined.FolderZip,
+                    stringResource(R.string.selection_export),
+                    choisir(actions.onExporter),
                 )
                 EntreeDeMenuDeroulant(
                     icone = Icons.Outlined.DeleteForever,

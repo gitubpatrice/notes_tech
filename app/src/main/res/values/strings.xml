@@ -171,9 +171,16 @@
     <string name="note_editor_copied_to_clipboard">Copied to clipboard</string>
     <string name="note_editor_export_failed">Export failed: %1$s</string>
     <string name="note_editor_moved">Note moved</string>
+    <string name="note_versions">Earlier versions</string>
+    <string name="note_versions_explanation">Each time you finish writing in this note, the text it had before is kept here. The last 20 versions stay on this phone only, never in backups or exports; in a vault, they are encrypted like the note. Restoring one keeps the current text first. A lifetime, or a move into or out of a vault, erases them.</string>
+    <string name="note_versions_empty">No earlier version yet.</string>
+    <string name="note_versions_failed">The versions could not be read.</string>
+    <string name="note_versions_restored">Version restored — the previous text is among the versions.</string>
+    <string name="note_versions_restore_failed">Version not restored: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Note moved to trash</string>
     <string name="common_undo">Undo</string>
+    <string name="note_editor_redo">Redo</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archive</string>
     <string name="archive_title">Archive</string>
@@ -187,6 +194,8 @@
     <string name="note_deselect">Deselect</string>
     <string name="selection_close">Cancel selection</string>
     <string name="selection_select_all">Select all</string>
+    <string name="selection_export">Export (ZIP)</string>
+    <string name="selection_export_lifetime">Notes with a lifetime are never exported.</string>
     <string name="selection_pin">Pin</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d selected</item>
@@ -241,6 +250,11 @@
     <string name="note_color_purple">Purple</string>
     <string name="note_color_pink">Pink</string>
     <string name="note_color_gray">Gray</string>
+    <string name="home_filter_color">Filter by color</string>
+    <string name="home_filter_color_all">All colors</string>
+    <string name="home_filter_active">Color: %1$s</string>
+    <string name="home_filter_clear">Remove the color filter</string>
+    <string name="home_filter_empty">No note of this color</string>
     <string name="note_editor_move_failed">Move failed: %1$s</string>
     <string name="note_editor_exit_vault_title">Move note out of vault?</string>
     <string name="note_editor_exit_vault_body">The content will be decrypted and stored in cleartext in the database, without password protection. Irreversible — the current note will have transited outside encryption, even if you later move it back into a vault.</string>
@@ -427,12 +441,15 @@
     <string name="settings_secure_window_subtitle">Prevents screenshots and hides the app preview in the Android task switcher.</string>
     <string name="settings_keyboard_no_learning">Keyboard without learning</string>
     <string name="settings_keyboard_no_learning_subtitle">Asks your keyboard not to learn what you type in Notes Tech. Suggestions stay; a keyboard may ignore the request.</string>
+    <string name="settings_vault_titles">Titles in an open vault</string>
+    <string name="settings_vault_titles_subtitle">While a vault is open, its notes show their title in the lists instead of \"Locked note\". Anyone who sees the screen can then read them.</string>
     <string name="shortcut_new_note">New note</string>
     <string name="shortcut_new_note_long">New note</string>
     <string name="shortcut_dictation">Dictate</string>
     <string name="shortcut_dictation_long">Dictate a note</string>
     <string name="depot_title">Quick drop</string>
     <string name="depot_explanation">Written to the Inbox without unlocking Notes Tech. Nothing the app holds can be read here.</string>
+    <string name="depot_erased_when_away">Turn the screen off, or leave this screen for more than a minute, and what you typed is erased.</string>
     <string name="depot_text">Text</string>
     <string name="depot_action">Drop</string>
     <string name="depot_failed">The note could not be dropped. Your text is still here.</string>

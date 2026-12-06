@@ -151,9 +151,16 @@
     <string name="note_editor_copied_to_clipboard">Copiato negli appunti</string>
     <string name="note_editor_export_failed">Esportazione non riuscita: %1$s</string>
     <string name="note_editor_moved">Nota spostata</string>
+    <string name="note_versions">Versioni precedenti</string>
+    <string name="note_versions_explanation">Ogni volta che si finisce di scrivere in questa nota, il testo che aveva prima viene conservato qui. Le ultime 20 versioni restano solo su questo telefono e non finiscono mai nei backup né nelle esportazioni; in una cassaforte sono cifrate come la nota. Ripristinarne una conserva prima il testo attuale. Una durata, o lo spostamento dentro o fuori da una cassaforte, le cancella.</string>
+    <string name="note_versions_empty">Ancora nessuna versione precedente.</string>
+    <string name="note_versions_failed">Impossibile leggere le versioni.</string>
+    <string name="note_versions_restored">Versione ripristinata — il testo precedente è tra le versioni.</string>
+    <string name="note_versions_restore_failed">Versione non ripristinata: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota spostata nel cestino</string>
     <string name="common_undo">Annulla</string>
+    <string name="note_editor_redo">Ripeti</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archivio</string>
     <string name="archive_title">Archivio</string>
@@ -167,6 +174,8 @@
     <string name="note_deselect">Deseleziona</string>
     <string name="selection_close">Chiudi selezione</string>
     <string name="selection_select_all">Seleziona tutto</string>
+    <string name="selection_export">Esporta (ZIP)</string>
+    <string name="selection_export_lifetime">Le note con una durata non vengono mai esportate.</string>
     <string name="selection_pin">Fissa</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d selezionata</item>
@@ -231,6 +240,11 @@
     <string name="note_color_purple">Viola</string>
     <string name="note_color_pink">Rosa</string>
     <string name="note_color_gray">Grigio</string>
+    <string name="home_filter_color">Filtra per colore</string>
+    <string name="home_filter_color_all">Tutti i colori</string>
+    <string name="home_filter_active">Colore: %1$s</string>
+    <string name="home_filter_clear">Rimuovi il filtro colore</string>
+    <string name="home_filter_empty">Nessuna nota di questo colore</string>
     <string name="note_editor_move_failed">Spostamento non riuscito: %1$s</string>
     <string name="note_editor_exit_vault_title">Spostare la nota fuori dalla cassaforte?</string>
     <string name="note_editor_exit_vault_body">Il contenuto verrà decifrato e salvato in chiaro nel database, senza protezione con password. Irreversibile: la nota sarà esistita fuori dalla cifratura, anche se in seguito la rimetterà in una cassaforte.</string>
@@ -369,12 +383,15 @@
     <string name="settings_secure_window_subtitle">Impedisce gli screenshot e nasconde l\'anteprima dell\'app nel selettore delle attività di Android.</string>
     <string name="settings_keyboard_no_learning">Tastiera senza apprendimento</string>
     <string name="settings_keyboard_no_learning_subtitle">Chiede alla tastiera di non imparare nulla di ciò che digita in Notes Tech. I suggerimenti restano; una tastiera può ignorare la richiesta.</string>
+    <string name="settings_vault_titles">Titoli in una cassaforte aperta</string>
+    <string name="settings_vault_titles_subtitle">Finché una cassaforte è aperta, le sue note mostrano il titolo negli elenchi invece di «Nota bloccata». Chi vede lo schermo può leggerli.</string>
     <string name="shortcut_new_note">Nuova nota</string>
     <string name="shortcut_new_note_long">Nuova nota</string>
     <string name="shortcut_dictation">Dettare</string>
     <string name="shortcut_dictation_long">Dettare una nota</string>
     <string name="depot_title">Deposito rapido</string>
     <string name="depot_explanation">Viene scritta nella cartella In arrivo senza sbloccare Notes Tech. Qui non si può leggere nulla di ciò che l\'app contiene.</string>
+    <string name="depot_erased_when_away">Se lo schermo si spegne, o si lascia questa schermata per più di un minuto, il testo viene cancellato.</string>
     <string name="depot_text">Testo</string>
     <string name="depot_action">Deposita</string>
     <string name="depot_failed">Non è stato possibile depositare la nota. Il testo è ancora qui.</string>

@@ -146,9 +146,16 @@
     <string name="note_editor_copied_to_clipboard">Gekopieerd naar klembord</string>
     <string name="note_editor_export_failed">Exporteren mislukt: %1$s</string>
     <string name="note_editor_moved">Notitie verplaatst</string>
+    <string name="note_versions">Eerdere versies</string>
+    <string name="note_versions_explanation">Elke keer dat je klaar bent met schrijven in deze notitie, wordt de tekst die ze daarvoor had hier bewaard. De laatste 20 versies blijven alleen op deze telefoon en komen nooit in back-ups of exports; in een kluis zijn ze versleuteld zoals de notitie. Een versie herstellen bewaart eerst de huidige tekst. Een levensduur wist ze, net als het verplaatsen van de notitie naar of uit een kluis.</string>
+    <string name="note_versions_empty">Nog geen eerdere versies.</string>
+    <string name="note_versions_failed">De versies konden niet worden gelezen.</string>
+    <string name="note_versions_restored">Versie hersteld — de vorige tekst staat bij de versies.</string>
+    <string name="note_versions_restore_failed">Versie niet hersteld: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Notitie naar prullenbak verplaatst</string>
     <string name="common_undo">Ongedaan maken</string>
+    <string name="note_editor_redo">Opnieuw uitvoeren</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archief</string>
     <string name="archive_title">Archief</string>
@@ -162,6 +169,8 @@
     <string name="note_deselect">Deselecteren</string>
     <string name="selection_close">Selectie annuleren</string>
     <string name="selection_select_all">Alles selecteren</string>
+    <string name="selection_export">Exporteren (ZIP)</string>
+    <string name="selection_export_lifetime">Notities met een levensduur worden nooit geëxporteerd.</string>
     <string name="selection_pin">Vastzetten</string>
     <plurals name="selection_count">
         <item quantity="one">%1$d geselecteerd</item>
@@ -216,6 +225,11 @@
     <string name="note_color_purple">Paars</string>
     <string name="note_color_pink">Roze</string>
     <string name="note_color_gray">Grijs</string>
+    <string name="home_filter_color">Filteren op kleur</string>
+    <string name="home_filter_color_all">Alle kleuren</string>
+    <string name="home_filter_active">Kleur: %1$s</string>
+    <string name="home_filter_clear">Kleurfilter verwijderen</string>
+    <string name="home_filter_empty">Geen notitie in deze kleur</string>
     <string name="note_editor_move_failed">Verplaatsen mislukt: %1$s</string>
     <string name="note_editor_exit_vault_title">Notitie uit de kluis halen?</string>
     <string name="note_editor_exit_vault_body">De inhoud wordt ontsleuteld en onversleuteld in de database opgeslagen, zonder wachtwoordbescherming. Onomkeerbaar — deze notitie is dan buiten de versleuteling geweest, ook als je deze later terugzet in een kluis.</string>
@@ -363,12 +377,15 @@
     <string name="settings_secure_window_subtitle">Voorkomt screenshots en verbergt de voorvertoning van de app in het Android-overzicht van recente apps.</string>
     <string name="settings_keyboard_no_learning">Toetsenbord zonder leerfunctie</string>
     <string name="settings_keyboard_no_learning_subtitle">Vraagt je toetsenbord niet te leren van wat je in Notes Tech typt. Suggesties blijven; een toetsenbord kan het verzoek negeren.</string>
+    <string name="settings_vault_titles">Titels in een geopende kluis</string>
+    <string name="settings_vault_titles_subtitle">Zolang een kluis geopend is, tonen de notities erin hun titel in de lijsten in plaats van “Vergrendelde notitie”. Wie het scherm ziet, kan ze dan lezen.</string>
     <string name="shortcut_new_note">Nieuwe notitie</string>
     <string name="shortcut_new_note_long">Nieuwe notitie</string>
     <string name="shortcut_dictation">Dicteren</string>
     <string name="shortcut_dictation_long">Een notitie dicteren</string>
     <string name="depot_title">Snel deponeren</string>
     <string name="depot_explanation">Wordt in de Inbox gezet zonder Notes Tech te ontgrendelen. Niets van wat de app bevat, is hier te lezen.</string>
+    <string name="depot_erased_when_away">Gaat het scherm uit, of verlaat je dit scherm langer dan een minuut, dan wordt je tekst gewist.</string>
     <string name="depot_text">Tekst</string>
     <string name="depot_action">Deponeren</string>
     <string name="depot_failed">De notitie kon niet worden gedeponeerd. Je tekst staat er nog.</string>

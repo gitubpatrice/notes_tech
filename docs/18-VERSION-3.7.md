@@ -1,0 +1,182 @@
+# Notes Tech 3.7.0 — filtre par couleur, export de la sélection, titres d'un coffre ouvert, Annuler / Rétablir, versions précédentes
+
+> Décidée par Patrice le 2026-12-06, sur cinq idées proposées : « fais le 1, le 2, 3, 4 et 5 et audit
+> complet ». Le n° 1 (historique des versions, issue #10 point 2) est la D-057, sur les choix par défaut
+> validés le même jour (« fais ce qu'il y a de mieux »).
+>
+> **Tag prévu le 2026-12-20** (Patrice, 2026-12-06) : passage de version, changelog fastlane, README et
+> site se font cette semaine-là, pas avant.
+
+## Contenu
+
+| Pièce | Origine | État |
+|---|---|---|
+| **D-053** Filtre par couleur dans les listes | idée n° 3, Patrice 2026-12-06 | codé, tests JVM verts |
+| **D-054** Exporter la sélection en archive ZIP | idée n° 4, Patrice 2026-12-06 | codé, tests JVM verts |
+| **D-055** Titres dans un coffre ouvert (réglage, éteint par défaut) | issue #10 point 1, idée n° 2 | codé, tests JVM verts |
+| **D-056** Annuler / Rétablir dans l'éditeur | idée n° 5, Patrice 2026-12-06 | codé, tests JVM verts |
+| **D-057** Versions précédentes d'une note | issue #10 point 2, idée n° 1 ; choix par défaut validés par Patrice (« fais ce qu'il y a de mieux », 2026-12-06) | codé, tests JVM verts |
+| Audit de sécurité complet (palier profond) | Patrice 2026-12-06 | rendu : `audits/securite-2026-12-06.md` (5 constats FAIBLE) |
+| Correctifs P-1 à P-5 de cet audit | Patrice 2026-12-06, « fais ce qu'il y a de mieux » | codés, tests JVM verts ; détail au §8 du rapport |
+| Audits de fin (3 axes, i18n, plongée data-room sur D-057) et leurs correctifs | « fais tout ce qu'il faut », 2026-12-06 | ci-dessous, § Audits de fin |
+
+## D-053 — Filtre par couleur
+
+- **Où** : menu ⋮ de la liste, « Filtrer par couleur ». La feuille de couleurs de l'éditeur sert de
+  sélecteur (`FeuilleDeCouleur`, titre et libellé neutre passés en paramètres : « Toutes les couleurs »
+  à la place de « Aucune »). Le filtre actif se montre en puce sous la recherche, avec sa croix.
+- **Ce qu'il filtre : la couleur VISIBLE** (`couleurVisible`, option A du 2026-10-10). Une note d'un
+  coffre fermé ne montre pas sa couleur ; elle n'apparaît donc sous aucune couleur, sinon le filtre dirait
+  ce que la carte cache. Coffre ouvert, elle est filtrée comme les autres (`deLaCouleur`, `CouleurVisible.kt`).
+- **Deux endroits, exprès** : dans `HomeViewModel.state`, pour que la sélection et « Tout sélectionner »
+  ne prennent que les notes visibles ; et dans `HomeScreen`, sur `coffresOuverts` (flux à jour des
+  sessions), parce que l'état mis en cache par `stateIn` peut garder une image où le coffre était encore
+  ouvert.
+- **Changer de filtre vide la sélection** : une note sélectionnée puis cachée par le filtre subirait
+  l'action sans être vue.
+- **Durée** : le filtre vit dans le `SavedStateHandle` (`home.colourFilter`) ; il survit à une rotation
+  et à la mort du processus, pas à un redémarrage de l'appli. Pas de réglage persistant : un filtre
+  oublié cacherait des notes au lancement suivant.
+- **Liste vide sous un filtre** : message et bouton « Retirer le filtre » (pas « Aucune note »).
+
+## D-054 — Exporter la sélection
+
+- **Où** : menu ⋮ de la barre de sélection, « Exporter » (icône d'archive), dans les notes et dans les
+  Archives.
+- **Même code que Réglages › Exporter** (`NoteExporter.exportSelection` → `fabriquerLArchive(choisies)`) :
+  même format Markdown + YAML, même archive dans `cache/exports`, même partage par permission ponctuelle,
+  même verrou. Une note d'un coffre fermé est laissée de côté et comptée (`skippedLocked`).
+- **Une note à durée de vie ne sort jamais** (promesse D-043) : `listAllAlive` ne la rend pas ; elle est
+  comptée dans `ExportResult.skippedEphemeral` et le bilan le dit (`selection_export_lifetime`). Si la
+  sélection n'en contenait que de telles, rien n'est partagé et le message le dit.
+- **Le partage et ses messages** sont sortis de `SettingsScreen` dans `PartageDeLExport.kt`, partagé par
+  les deux écrans (zéro doublon) ; `ExportViewModel.exportAll` et `exportSelection` passent par une seule
+  fonction `lancer`.
+
+## D-055 — Titres dans un coffre ouvert (issue #10, point 1)
+
+- **Réglage** « Titres dans un coffre ouvert », **éteint par défaut** ; son sous-titre dit le prix :
+  qui voit l'écran peut lire ces titres.
+- **Le titre seul** : l'extrait et les étiquettes restent cachés. La carte montre le titre déchiffré à la
+  place de « Note verrouillée » ; un titre vide garde « Note verrouillée ».
+- **Jamais dans l'état mis en cache** : les titres viennent d'un flux à part (`HomeViewModel.titresDeCoffre`,
+  sans `stateIn`), recalculé à chaque changement de liste, de coffres ouverts ou du réglage ; et
+  l'affichage revérifie `note.folderId in coffresOuverts` (`HomeScreen`). Fermer le coffre efface les
+  titres à l'image suivante.
+- **Un coffre fermé entre-temps** (`VaultSessionClosedException`) ou un déchiffrement refusé
+  (`GeneralSecurityException`) laisse la note verrouillée, sans erreur (`titresAMontrer`).
+
+## D-056 — Annuler / Rétablir
+
+- **Où** : une barre fine sous la note, donc au-dessus du clavier, en écriture seulement (`BarreDEcriture`).
+  Pas dans la barre du haut : elle porte déjà quatre actions en écriture, et une cinquième écrasait le
+  titre à 0 px sur le S9. Pas dans le menu ⋮ : un Annuler à deux touchers n'en est pas un. Les deux
+  boutons restent, grisés quand il n'y a rien à faire (pas de barre qui bouge sous le doigt).
+- **Un seul historique pour le titre et le corps** (`HistoriqueDEcriture`), comme dans tout éditeur :
+  chaque pas revient dans son propre champ.
+- **Des différences, pas des copies** : une note n'a pas de taille limite ; chaque pas ne garde que ce
+  qui a changé (`DifferenceDeTexte`, celle du champ). Bornes : 200 pas, 1 000 000 caractères retenus
+  (le plus ancien part en premier ; un collage géant unique est gardé, seul).
+- **Un pas par mot** : une insertion qui prolonge la précédente à moins d'1 s la rejoint, jusqu'à un
+  espace après un mot ou un saut de ligne ; une suite de Retour arrière (ou de Suppr) se rejoint de même.
+  Un collage, une dictée, un lien, une case cochée : chacun son pas.
+- **Toutes les écritures du modèle de vue y passent** : `onTitleChange`, `onContentChange`,
+  `basculerCase`, `basculerListeACocher`, `insererAuCurseur`, `copieRefusee`. **Garde de
+  désynchronisation** : si le texte ne contient plus ce que le pas y a mis, rien n'est appliqué et tout
+  l'historique est oublié (mieux vaut ne rien annuler qu'effacer les mauvais caractères).
+- **Oublié au chargement d'une note et à la fermeture de son coffre** : il contient des morceaux du texte
+  en clair. En mémoire seulement, jamais dans le `SavedStateHandle` (la mort du processus le perd).
+- **Clavier** : Ctrl+Z annule, Ctrl+Maj+Z et Ctrl+Y rétablissent (`gesteDHistorique`) ; les touches
+  Annuler / Rétablir d'un clavier (`android.R.id.undo` / `redo`) passent aussi par l'historique de la
+  note, pas par celui de `TextView`, qui ignore liens, dictées et cases. Le titre (champ Compose) garde
+  son propre Ctrl+Z, dont le résultat est noté comme une modification ordinaire.
+- Une annulation est enregistrée comme toute modification (`programmerLaSauvegarde`).
+
+## D-057 — Versions précédentes (issue #10, point 2)
+
+Les six choix proposés à Patrice le 2026-12-06, retenus tels quels :
+
+- **Une version à la fin de chaque séance d'écriture** : la séance commence au chargement de la note et
+  finit à chaque `saveNow` (sortie de l'écran, appli en arrière-plan, coche « Terminé »). Ce qui est gardé
+  est le texte **d'avant** la séance, s'il a changé — le texte courant est dans la note. Une note seulement
+  lue n'en laisse aucune. Règle pure et testée : `SeanceDEcriture`.
+- **Les 20 dernières** par note (`VersionsDeNotes.MAXIMUM`), la plus ancienne effacée en premier
+  (`keepMostRecent`), puis la base purgée de son texte (`purgerLeJournal`, comme P-3).
+- **Chiffrées comme la note dans un coffre** : `FolderVaultService.sealVersion`, clé du coffre, données
+  associées `note-version/<note>/<version>` (une version ne s'ouvre pas à la place d'une autre ni d'une
+  note). Lisibles coffre ouvert seulement ; le dialogue se ferme avec le coffre (`passerALEtatVerrouille`),
+  et sa fenêtre porte `FLAG_SECURE` dès la première image pour une note de coffre.
+- **Aucune pour une note à durée de vie** (D-043) : rien n'est gardé, et poser une durée efface celles
+  qui existaient (`DureesDeVie.poser`). L'entrée du menu est masquée pour ces notes.
+- **Ni dans la sauvegarde ni dans l'export** : tous deux ne lisent que `notes`.
+- **Restaurer garde d'abord le texte actuel** : la base de la séance si elle a changé, puis le texte
+  à l'écran, enregistrés AVANT d'appliquer la version ; un enregistrement qui échoue n'applique rien et le
+  dit (`note_versions_restore_failed`). La restauration est une modification ordinaire : Annuler la reprend,
+  l'enregistrement suit.
+
+Ce qui efface aussi les versions : la note effacée (clé étrangère `ON DELETE CASCADE`, donc corbeille
+vidée, purge des durées de vie, dossier supprimé ; le mode panique efface la base entière) ; **toute traversée de la frontière d'un
+coffre** — entrée (`moveToFolder`, `encryptAllNotesInFolder`, `reprotectPlaintextNotes`), sortie
+(`relocateLockedNote`, `decryptAllNotesInFolder`), ou départ d'une note vidée d'un coffre : en clair elles
+resteraient en clair dans un coffre ; scellées, elles ne s'ouvriraient plus dehors. Un déplacement entre
+deux dossiers ordinaires les garde.
+
+**Base** : schéma 12, table `note_versions` (`MIGRATION_11_12`, additive), vérifiée contre l'export de
+KSP par `audits/verifier-schema-room-vs-flutter.py`.
+
+## Audits de fin (2026-12-06)
+
+Trois audits sur le delta `v3.6.0..feat/3.7.0` : `android-3-axes-auditor`, `android-i18n-strings-cleaner`
+et une plongée `android-code-quality-deep-dive` sur la couche données de D-057. Chaque constat retenu a
+été relu dans le code avant d'être corrigé.
+
+- **H1 (3 axes)** — `WrongSecretException` et `MalformedVaultDataException` sont des `VaultException`, pas
+  des `GeneralSecurityException` : les `catch` de `VersionsDeNotes.lister` et de `titresAMontrer` ne les
+  arrêtaient pas, et un seul blob abîmé faisait échouer toute la liste des versions, ou tous les titres
+  du coffre. Corrigé (la fermeture du coffre reste relancée dans `lister`).
+- **M1 (3 axes) et son jumeau** — une note **vide** n'est pas scellée en entrant dans un coffre : déplacée
+  vers un coffre, ou dans un dossier converti en coffre, elle y gardait ses versions en clair.
+  `moveToFolder` efface désormais aussi pour une destination coffre ; la conversion et chaque ouverture
+  d'un coffre (`reprotectPlaintextNotes`) effacent toute version en clair de ses notes
+  (`NoteVersionDao.deleteClearInFolder`).
+- **M1 (data-room)** — `enregistrer` décidait « scellée ou en clair » hors de sa transaction : un dossier
+  devenu coffre entre-temps recevait une version en clair. La transaction relit la nature du dossier. En
+  défense, `lister` ne montre jamais une version en clair dans un coffre ni une scellée hors d'un coffre.
+- **M2 (3 axes)** — les titres d'un coffre ouvert (D-055) s'affichaient sur un accueil sans `FLAG_SECURE` :
+  capture d'écran et vignette des récents les gardaient. `SecureWindowGuard` tant que la liste en montre.
+- **B4 (data-room)** — `purgerLeJournal` n'attrapait que `SQLException` ; une base fermée entre-temps
+  (`IllegalStateException`) faisait échouer un effacement pourtant fait.
+- **i18n** — explication des versions réécrite dans les sept langues (elle taisait l'effacement à
+  l'entrée ou à la sortie d'un coffre) ; guillemets typographiques en néerlandais ; deux tournures pt-BR.
+
+Non retenus ou laissés : B5 (un checkpoint à chaque élagage — choix assumé, hors interface), I1, I2
+(documentés dans le code), et les remarques de style des audits.
+
+## Tests
+
+- JVM : `HistoriqueDEcritureTest` (14 : regroupement par mot, pause, saut de ligne, Retour arrière,
+  rétablir puis nouvelle frappe, modification au milieu, deux champs, désynchronisation, oubli, bornes,
+  sélection seule, raccourcis).
+- JVM : `CouleurVisibleTest` (filtre : sans filtre, une couleur, note d'un coffre fermé ; titres : coffre
+  ouvert seulement, coffre fermé entre-temps ou titre vide, rien à déchiffrer sans coffre ouvert).
+- Instrumentés : `ReglagesTest` compte trois interrupteurs et vérifie le nouveau (éteint par défaut,
+  remonte le choix, suit l'état) ; `AccueilTest` reçoit le geste « exporter » ; `EditeurTest` vérifie
+  que la barre Annuler / Rétablir suit l'historique, en écriture seulement. **Pas encore exécutés** (CI de
+  la PR, ou émulateur).
+- Parité des sept langues : `i18n.*`.
+- D-057 — JVM : `SeanceDEcritureTest` (12), `PremiereLigneDeVersionTest` (3), `DureesDeVieTest` (une durée
+  efface les versions). Instrumentés : `VersionsDeNotesTest` (en clair, les 20 dernières, scellées et
+  illisibles coffre fermé, durée de vie, entrée dans un coffre, déplacement ordinaire, cascade),
+  `VersionsDansLEditeurTest` (fin de séance, note seulement lue, restauration puis Annuler, coffre qui se
+  ferme), `MigrationVersDixTest` (base de la 3.6.0 au schéma 11 → 12, cascade sur base migrée),
+  `EditeurTest` (entrée du menu ; absente pour une durée de vie).
+- Audits de fin — JVM : `CouleurVisibleTest` (un blob qui ne s'ouvre pas garde sa note verrouillée, pas
+  toute la liste). Instrumentés : `VersionsDeNotesTest` (instants égaux, blob d'une autre version, note
+  vidée déplacée vers un coffre, version en clair dans un coffre jamais montrée puis effacée à l'ouverture).
+
+## Textes et surfaces publiques
+
+Dix-sept chaînes × sept langues (`home_filter_*`, `selection_export*`, `settings_vault_titles*`,
+`note_editor_redo` ; Annuler reprend `common_undo` ; `depot_erased_when_away`, correctif P-1 ;
+`note_versions*`, D-057). À écrire au
+moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).

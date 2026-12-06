@@ -203,6 +203,7 @@ class AppLockSettingsScreenTest {
                         onHomeStart = {},
                         onSecureWindow = { calls += "secure" },
                         onKeyboardNoLearning = {},
+                        onVaultTitlesVisible = {},
                         onAutoLock = {},
                         onPanic = {},
                         onOpenAbout = {},

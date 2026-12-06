@@ -14,6 +14,7 @@ import com.filestech.notes_tech.data.repository.DureesDeVie
 import com.filestech.notes_tech.data.repository.FoldersRepository
 import com.filestech.notes_tech.data.repository.LinksRepository
 import com.filestech.notes_tech.data.repository.NotesRepository
+import com.filestech.notes_tech.data.repository.VersionsDeNotes
 import com.filestech.notes_tech.security.clipboard.SensitiveClipboard
 import com.filestech.notes_tech.security.vault.FolderVaultService
 import com.filestech.notes_tech.ui.navigation.Destination
@@ -60,6 +61,9 @@ class CasesDeLaNoteTest {
 
     @Inject
     lateinit var durees: DureesDeVie
+
+    @Inject
+    lateinit var versions: VersionsDeNotes
 
     @Inject
     lateinit var links: LinksRepository
@@ -211,6 +215,7 @@ class CasesDeLaNoteTest {
             exporter = exporter,
             folders = folders,
             durees = durees,
+            versions = versions,
             vaults = vaults,
             settings = settings,
             clipboard = clipboard,

@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -88,6 +89,38 @@ internal val LocalSaisieProtegee = compositionLocalOf { false }
  * `null` outside it.
  */
 internal val LocalCopieDeSaisie = staticCompositionLocalOf<(suspend (String) -> Boolean)?> { null }
+
+/**
+ * 🔴 **[SaisieDeCoffre]'s protection, carried into another window** — security audit of 2026-12-06, P-5.
+ *
+ * A `ModalBottomSheet` or a `Dialog` is a window of its own. Its composition inherits the locals of the
+ * one that opened it — except those its root provides again, and `LocalClipboard` is one of them (ui
+ * 1.12.1, `ProvideCommonCompositionLocals`: a `provides`, not a `providesDefault`): Copy or Cut in a
+ * field of a sheet opened from a vault note wrote a plain clip, neither marked nor cleared.
+ *
+ * Read with [protectionDeSaisie] OUTSIDE the window, given back with [DansLaFenetre] INSIDE its
+ * content. Outside any [SaisieDeCoffre] it gives back the system's clipboard, as the window's own would.
+ * The keyboard's interceptor is not provided again by the root: it reaches the window as it is.
+ */
+@Stable
+internal class ProtectionDeSaisie(
+    private val pressePapiers: Clipboard,
+    private val protegee: Boolean,
+    private val copie: (suspend (String) -> Boolean)?,
+) {
+    @Composable
+    fun DansLaFenetre(contenu: @Composable () -> Unit) = CompositionLocalProvider(
+        LocalClipboard provides pressePapiers,
+        LocalSaisieProtegee provides protegee,
+        LocalCopieDeSaisie provides copie,
+        content = contenu,
+    )
+}
+
+/** What [SaisieDeCoffre] put in place here — see [ProtectionDeSaisie]. */
+@Composable
+internal fun protectionDeSaisie(): ProtectionDeSaisie =
+    ProtectionDeSaisie(LocalClipboard.current, LocalSaisieProtegee.current, LocalCopieDeSaisie.current)
 
 /**
  * Writes [texte], copied from a field, to the clipboard: through [deposer] — the menu's protections —
