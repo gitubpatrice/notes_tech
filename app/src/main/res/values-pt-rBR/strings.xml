@@ -179,6 +179,7 @@
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota movida para a lixeira</string>
     <string name="common_undo">Desfazer</string>
+    <string name="note_editor_redo">Refazer</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Arquivo</string>
     <string name="archive_title">Arquivo</string>

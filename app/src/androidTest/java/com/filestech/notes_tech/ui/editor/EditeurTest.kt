@@ -107,6 +107,8 @@ class EditeurTest {
     private val insertionsDeLien = mutableListOf<Unit>()
     private val listesACocher = mutableListOf<Unit>()
     private val casesBasculees = mutableListOf<Int>()
+    private val annulations = mutableListOf<Unit>()
+    private val retablissements = mutableListOf<Unit>()
     private val epingles = mutableListOf<Boolean>()
     private val favoris = mutableListOf<Boolean>()
     private val infos = mutableListOf<Unit>()
@@ -181,6 +183,8 @@ class EditeurTest {
                             insererUnLien = { insertionsDeLien += Unit },
                             basculerListeACocher = { listesACocher += Unit },
                             basculerCase = { casesBasculees += it },
+                            annuler = { annulations += Unit },
+                            retablir = { retablissements += Unit },
                         ),
                         onEpingler = { epingles += it },
                         onFavori = { favoris += it },
@@ -559,6 +563,30 @@ class EditeurTest {
         regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
         regle.onNodeWithText(texte(R.string.note_editor_menu_find)).assertExists()
         regle.onNodeWithText(texte(R.string.note_editor_menu_checklist)).assertDoesNotExist()
+    }
+
+    /**
+     * D-056 (3.7.0): Undo and Redo, in the bar under the note while writing — greyed when the history has
+     * nothing, passed up when it has; absent while reading, where nothing is written.
+     */
+    @Test
+    fun undo_and_redo_follow_the_history_while_writing_only() {
+        val annuler = { regle.onNodeWithContentDescription(texte(R.string.common_undo)) }
+        val retablir = { regle.onNodeWithContentDescription(texte(R.string.note_editor_redo)) }
+
+        poser(noteChargee())
+        annuler().assertIsNotEnabled()
+        retablir().assertIsNotEnabled()
+
+        poser(noteChargee().copy(peutAnnuler = true, peutRetablir = true))
+        annuler().performClick()
+        retablir().performClick()
+        assertThat(annulations).hasSize(1)
+        assertThat(retablissements).hasSize(1)
+
+        poser(noteChargee(corps = "A paragraph.").copy(peutAnnuler = true), lecture = true)
+        annuler().assertDoesNotExist()
+        retablir().assertDoesNotExist()
     }
 
     // ------------------------------------------------------------- le menu de débordement

@@ -159,6 +159,7 @@
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Note mise à la corbeille</string>
     <string name="common_undo">Annuler</string>
+    <string name="note_editor_redo">Rétablir</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archives</string>
     <string name="archive_title">Archives</string>

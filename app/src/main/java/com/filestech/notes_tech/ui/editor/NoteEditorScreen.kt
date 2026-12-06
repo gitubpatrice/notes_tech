@@ -456,6 +456,8 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
                 insererUnLien = { autocompletionOuverte = true },
                 basculerListeACocher = viewModel::basculerListeACocher,
                 basculerCase = viewModel::basculerCase,
+                annuler = viewModel::annuler,
+                retablir = viewModel::retablir,
             ),
             onEpingler = viewModel::setPinned,
             onFavori = viewModel::setFavorite,
@@ -512,15 +514,17 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
 /**
  * The gestures that WRITE into the note's body: from the writing bar and its menu, the microphone, the
  * `[[Title]]` link, and since 3.5.0 the checklist (D-048); from the reading, a task box turned over, given
- * its `[`'s offset in the note (D-047). Grouped as [FeuillesDeLaFiche] groups the card's sheets, which
- * keeps the screen under detekt's parameter threshold. No default anywhere: an entry wired to `{}` would
- * be a dead button that compiles.
+ * its `[`'s offset in the note (D-047); since 3.7.0, Undo and Redo (D-056). Grouped as [FeuillesDeLaFiche]
+ * groups the card's sheets, which keeps the screen under detekt's parameter threshold. No default anywhere:
+ * an entry wired to `{}` would be a dead button that compiles.
  */
 data class GestesDEcriture(
     val dicter: () -> Unit,
     val insererUnLien: () -> Unit,
     val basculerListeACocher: () -> Unit,
     val basculerCase: (position: Int) -> Unit,
+    val annuler: () -> Unit,
+    val retablir: () -> Unit,
 )
 
 /**
@@ -907,7 +911,16 @@ fun NoteEditorScreen(
                                 PiedDeLEditeur(liens, onOuvrirNote, onLienFantome)
                                 // Room for the "Edit" button: without it, the button would sit over the
                                 // last links of the panel, which a tap could then no longer reach.
-                                if (lecture) Spacer(Modifier.height(HAUTEUR_DU_BOUTON_MODIFIER))
+                                if (lecture) {
+                                    Spacer(Modifier.height(HAUTEUR_DU_BOUTON_MODIFIER))
+                                } else {
+                                    BarreDEcriture(
+                                        peutAnnuler = state.peutAnnuler,
+                                        peutRetablir = state.peutRetablir,
+                                        onAnnuler = gestes.annuler,
+                                        onRetablir = gestes.retablir,
+                                    )
+                                }
                             }
                         },
                         modifier = Modifier.fillMaxSize().imePadding(),
@@ -930,6 +943,12 @@ fun NoteEditorScreen(
                                 focaliser = focaliserLeCorps,
                                 onFocalise = { focaliserLeCorps = false },
                                 modifier = Modifier.fillMaxSize(),
+                                onAnnulerOuRetablir = { geste ->
+                                    when (geste) {
+                                        GesteDHistorique.ANNULER -> gestes.annuler()
+                                        GesteDHistorique.RETABLIR -> gestes.retablir()
+                                    }
+                                },
                             )
                         }
                     }

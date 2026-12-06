@@ -1,8 +1,8 @@
-# Notes Tech 3.7.0 — filtre par couleur, export de la sélection, titres d'un coffre ouvert
+# Notes Tech 3.7.0 — filtre par couleur, export de la sélection, titres d'un coffre ouvert, Annuler / Rétablir
 
 > Décidée par Patrice le 2026-12-06, sur cinq idées proposées : « fais le 1, le 2, 3, 4 et 5 et audit
-> complet ». Les n° 1 (historique des versions, issue #10 point 2) et n° 5 (Annuler / Rétablir dans
-> l'éditeur) suivent ; ce fichier les recevra quand ils seront tranchés.
+> complet ». Le n° 1 (historique des versions, issue #10 point 2) suit ; ce fichier le recevra quand ses
+> choix seront tranchés.
 
 ## Contenu
 
@@ -11,9 +11,9 @@
 | **D-053** Filtre par couleur dans les listes | idée n° 3, Patrice 2026-12-06 | codé, tests JVM verts |
 | **D-054** Exporter la sélection en archive ZIP | idée n° 4, Patrice 2026-12-06 | codé, tests JVM verts |
 | **D-055** Titres dans un coffre ouvert (réglage, éteint par défaut) | issue #10 point 1, idée n° 2 | codé, tests JVM verts |
-| Annuler / Rétablir dans l'éditeur | idée n° 5 | à faire |
+| **D-056** Annuler / Rétablir dans l'éditeur | idée n° 5, Patrice 2026-12-06 | codé, tests JVM verts |
 | Historique des versions d'une note | issue #10 point 2, idée n° 1 | choix à confirmer par Patrice |
-| Audit de sécurité complet (palier profond) | Patrice 2026-12-06 | en cours, rapport dans `audits/` |
+| Audit de sécurité complet (palier profond) | Patrice 2026-12-06 | rendu : `audits/securite-2026-12-06.md` (5 constats FAIBLE) |
 
 ## D-053 — Filtre par couleur
 
@@ -61,15 +61,47 @@
 - **Un coffre fermé entre-temps** (`VaultSessionClosedException`) ou un déchiffrement refusé
   (`GeneralSecurityException`) laisse la note verrouillée, sans erreur (`titresAMontrer`).
 
+## D-056 — Annuler / Rétablir
+
+- **Où** : une barre fine sous la note, donc au-dessus du clavier, en écriture seulement (`BarreDEcriture`).
+  Pas dans la barre du haut : elle porte déjà quatre actions en écriture, et une cinquième écrasait le
+  titre à 0 px sur le S9. Pas dans le menu ⋮ : un Annuler à deux touchers n'en est pas un. Les deux
+  boutons restent, grisés quand il n'y a rien à faire (pas de barre qui bouge sous le doigt).
+- **Un seul historique pour le titre et le corps** (`HistoriqueDEcriture`), comme dans tout éditeur :
+  chaque pas revient dans son propre champ.
+- **Des différences, pas des copies** : une note n'a pas de taille limite ; chaque pas ne garde que ce
+  qui a changé (`DifferenceDeTexte`, celle du champ). Bornes : 200 pas, 1 000 000 caractères retenus
+  (le plus ancien part en premier ; un collage géant unique est gardé, seul).
+- **Un pas par mot** : une insertion qui prolonge la précédente à moins d'1 s la rejoint, jusqu'à un
+  espace après un mot ou un saut de ligne ; une suite de Retour arrière (ou de Suppr) se rejoint de même.
+  Un collage, une dictée, un lien, une case cochée : chacun son pas.
+- **Toutes les écritures du modèle de vue y passent** : `onTitleChange`, `onContentChange`,
+  `basculerCase`, `basculerListeACocher`, `insererAuCurseur`, `copieRefusee`. **Garde de
+  désynchronisation** : si le texte ne contient plus ce que le pas y a mis, rien n'est appliqué et tout
+  l'historique est oublié (mieux vaut ne rien annuler qu'effacer les mauvais caractères).
+- **Oublié au chargement d'une note et à la fermeture de son coffre** : il contient des morceaux du texte
+  en clair. En mémoire seulement, jamais dans le `SavedStateHandle` (la mort du processus le perd).
+- **Clavier** : Ctrl+Z annule, Ctrl+Maj+Z et Ctrl+Y rétablissent (`gesteDHistorique`) ; les touches
+  Annuler / Rétablir d'un clavier (`android.R.id.undo` / `redo`) passent aussi par l'historique de la
+  note, pas par celui de `TextView`, qui ignore liens, dictées et cases. Le titre (champ Compose) garde
+  son propre Ctrl+Z, dont le résultat est noté comme une modification ordinaire.
+- Une annulation est enregistrée comme toute modification (`programmerLaSauvegarde`).
+
 ## Tests
 
+- JVM : `HistoriqueDEcritureTest` (14 : regroupement par mot, pause, saut de ligne, Retour arrière,
+  rétablir puis nouvelle frappe, modification au milieu, deux champs, désynchronisation, oubli, bornes,
+  sélection seule, raccourcis).
 - JVM : `CouleurVisibleTest` (filtre : sans filtre, une couleur, note d'un coffre fermé ; titres : coffre
   ouvert seulement, coffre fermé entre-temps ou titre vide, rien à déchiffrer sans coffre ouvert).
 - Instrumentés : `ReglagesTest` compte trois interrupteurs et vérifie le nouveau (éteint par défaut,
-  remonte le choix, suit l'état) ; `AccueilTest` reçoit le geste « exporter ».
+  remonte le choix, suit l'état) ; `AccueilTest` reçoit le geste « exporter » ; `EditeurTest` vérifie
+  que la barre Annuler / Rétablir suit l'historique, en écriture seulement. **Pas encore exécutés** (CI de
+  la PR, ou émulateur).
 - Parité des sept langues : `i18n.*`.
 
 ## Textes et surfaces publiques
 
-Neuf chaînes × sept langues (`home_filter_*`, `selection_export*`, `settings_vault_titles*`). À écrire au
+Dix chaînes × sept langues (`home_filter_*`, `selection_export*`, `settings_vault_titles*`,
+`note_editor_redo` ; Annuler reprend `common_undo`). À écrire au
 moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).

@@ -16,6 +16,7 @@ import android.util.TypedValue
 import android.view.ActionMode
 import android.view.DragEvent
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
@@ -112,6 +113,8 @@ internal fun ChampDuCorps(
     focaliser: Boolean,
     onFocalise: () -> Unit,
     modifier: Modifier = Modifier,
+    /** D-056 (3.7.0): Ctrl+Z and the like, and a keyboard's own Undo / Redo keys. */
+    onAnnulerOuRetablir: (GesteDHistorique) -> Unit = {},
 ) {
     val protegee = LocalSaisieProtegee.current
     val sansApprentissage = LocalClavierSansApprentissage.current
@@ -161,6 +164,7 @@ internal fun ChampDuCorps(
                 champ.onValeur = onValeurChange
                 champ.onFocus = { focalise = it }
                 champ.ecrire = { texte, fini -> portee.launch { fini(copie(texte)) } }
+                champ.annulerOuRetablir = onAnnulerOuRetablir
                 champ.protegee = protegee
                 champ.sansApprentissage = sansApprentissage
                 champ.apparence(Apparence.de(style, schema, champ.context, enHaut = !flottant))
@@ -267,6 +271,9 @@ internal class ChampNatifDuCorps(context: Context) : EditText(context) {
 
     /** Writes a copied text to the clipboard, then says whether it was written. */
     var ecrire: (texte: String, fini: (Boolean) -> Unit) -> Unit = { _, fini -> fini(false) }
+
+    /** D-056 (3.7.0): an Undo or a Redo asked from the keyboard — the note's history, not the platform's. */
+    var annulerOuRetablir: (GesteDHistorique) -> Unit = {}
 
     /** A vault note: see the class. */
     var protegee: Boolean = false
@@ -599,7 +606,21 @@ internal class ChampNatifDuCorps(context: Context) : EditText(context) {
         android.R.id.cut -> copier(couper = true)
         // A note is plain text: a styled clip would show styles the note does not keep.
         android.R.id.paste -> super.onTextContextMenuItem(android.R.id.pasteAsPlainText)
+        // D-056 (3.7.0): a keyboard's own Undo / Redo keys reach here too — the note's history answers.
+        android.R.id.undo -> historiser(GesteDHistorique.ANNULER)
+        android.R.id.redo -> historiser(GesteDHistorique.RETABLIR)
         else -> super.onTextContextMenuItem(id)
+    }
+
+    /** D-056: Ctrl+Z, Ctrl+Shift+Z, Ctrl+Y — see [gesteDHistorique]; the platform keeps the others. */
+    override fun onKeyShortcut(keyCode: Int, event: KeyEvent): Boolean {
+        val geste = gesteDHistorique(keyCode, event.isCtrlPressed, event.isShiftPressed)
+        return if (geste != null) historiser(geste) else super.onKeyShortcut(keyCode, event)
+    }
+
+    private fun historiser(geste: GesteDHistorique): Boolean {
+        annulerOuRetablir(geste)
+        return true
     }
 
     private fun copier(couper: Boolean): Boolean {

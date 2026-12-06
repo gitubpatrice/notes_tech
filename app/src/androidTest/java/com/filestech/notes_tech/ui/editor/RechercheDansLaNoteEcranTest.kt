@@ -85,6 +85,8 @@ class RechercheDansLaNoteEcranTest {
                         insererUnLien = {},
                         basculerListeACocher = {},
                         basculerCase = {},
+                        annuler = {},
+                        retablir = {},
                     ),
                     onEpingler = {},
                     onFavori = {},

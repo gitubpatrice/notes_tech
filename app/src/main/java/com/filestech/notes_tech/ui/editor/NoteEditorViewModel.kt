@@ -1,5 +1,6 @@
 package com.filestech.notes_tech.ui.editor
 
+import android.os.SystemClock
 import androidx.annotation.StringRes
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.SavedStateHandle
@@ -118,6 +119,9 @@ data class EditorUiState(
      */
     val originalTitle: String = "",
     val originalContent: String = "",
+    /** D-056 (3.7.0): what the writing bar's Undo and Redo can do — see [HistoriqueDEcriture]. */
+    val peutAnnuler: Boolean = false,
+    val peutRetablir: Boolean = false,
 ) {
     val isVaultNote: Boolean get() = folder?.isVault == true
 
@@ -237,6 +241,14 @@ class NoteEditorViewModel @Inject constructor(
      * A vault note left locked was not read, and stays.
      */
     private var lueUneFoisALOuverture = false
+
+    /**
+     * D-056 (3.7.0): Undo / Redo. Every change of the two texts below goes into it — [onTitleChange],
+     * [onContentChange], [basculerCase], [basculerListeACocher], [insererAuCurseur], [copieRefusee] —; it is
+     * forgotten when the note is loaded and when its vault closes: it holds pieces of a vault note's plaintext.
+     * In memory only, never in [SavedStateHandle].
+     */
+    private val historique = HistoriqueDEcriture()
 
     /** A lifetime chosen in this session: no erasing at this closing — "after reading" counts from the next. */
     private var dureeDeVieChoisieIci = false
@@ -676,11 +688,13 @@ class NoteEditorViewModel @Inject constructor(
         val titreAvant = titrePrecedent
         when {
             avant != null && estLaCoupe(avant.text, avant.selection.min, texte, etat.content.text) -> {
-                _state.value = etat.copy(content = avant)
+                noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, etat.content, avant)
+                _state.value = etat.copy(content = avant).avecHistorique()
                 programmerLaSauvegarde()
             }
             titreAvant != null && estLaCoupe(titreAvant.text, titreAvant.selection.min, texte, etat.title) -> {
-                _state.value = etat.copy(titre = titreAvant)
+                noterPourAnnuler(HistoriqueDEcriture.Champ.TITRE, etat.titre, titreAvant)
+                _state.value = etat.copy(titre = titreAvant).avecHistorique()
                 programmerLaSauvegarde()
             }
         }
@@ -787,6 +801,8 @@ class NoteEditorViewModel @Inject constructor(
     /** The locked state, with no plaintext left in it. */
     private fun passerALEtatVerrouille(perte: Boolean) {
         if (perte) settings.addVaultLostDraft(noteId)
+        // Pieces of the plaintext live in the undo history too: they go with the text.
+        historique.oublier()
         _state.update { etat ->
             EditorUiState(
                 loading = false,
@@ -802,7 +818,8 @@ class NoteEditorViewModel @Inject constructor(
     fun onTitleChange(value: TextFieldValue) {
         val texteAChange = value.text != _state.value.title
         titrePrecedent = _state.value.titre
-        _state.value = _state.value.copy(titre = value)
+        if (texteAChange) noterPourAnnuler(HistoriqueDEcriture.Champ.TITRE, _state.value.titre, value)
+        _state.value = _state.value.copy(titre = value).avecHistorique()
         if (texteAChange) programmerLaSauvegarde()
     }
 
@@ -825,9 +842,47 @@ class NoteEditorViewModel @Inject constructor(
         val retenue = SuiteDeListe.apres(avant, value) ?: value
         val texteAChange = retenue.text != avant.text
         contenuPrecedent = avant
-        _state.value = _state.value.copy(content = retenue)
+        if (texteAChange) noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, retenue)
+        _state.value = _state.value.copy(content = retenue).avecHistorique()
         if (texteAChange) programmerLaSauvegarde()
     }
+
+    /**
+     * D-056 (3.7.0): the writing bar's Undo — and Ctrl+Z on a keyboard. The step undone is the last change
+     * of either field, as in every editor; it is saved as any change is.
+     */
+    fun annuler() = appliquerLHistorique(historique.annuler(_state.value.titre, _state.value.content))
+
+    /** D-056 (3.7.0): Redo — and Ctrl+Shift+Z, Ctrl+Y. */
+    fun retablir() = appliquerLHistorique(historique.retablir(_state.value.titre, _state.value.content))
+
+    private fun appliquerLHistorique(retour: HistoriqueDEcriture.Retour?) {
+        val etat = _state.value
+        // Nothing to undo on a note not shown: loading, failed, or its vault locked (whose lock forgot it).
+        val montree = !etat.loading && etat.loadError == null && etat.lockedVault == null
+        if (retour == null || !montree) {
+            _state.value = etat.avecHistorique()
+            return
+        }
+        _state.value = when (retour.champ) {
+            HistoriqueDEcriture.Champ.TITRE -> {
+                titrePrecedent = etat.titre
+                etat.copy(titre = retour.valeur)
+            }
+            HistoriqueDEcriture.Champ.CORPS -> {
+                contenuPrecedent = etat.content
+                etat.copy(content = retour.valeur)
+            }
+        }.avecHistorique()
+        programmerLaSauvegarde()
+    }
+
+    /** [avant] becomes [apres] in [champ]: a step of the undo history, timed on the monotonic clock. */
+    private fun noterPourAnnuler(champ: HistoriqueDEcriture.Champ, avant: TextFieldValue, apres: TextFieldValue) =
+        historique.noter(champ, avant, apres, SystemClock.uptimeMillis())
+
+    private fun EditorUiState.avecHistorique() =
+        copy(peutAnnuler = historique.peutAnnuler, peutRetablir = historique.peutRetablir)
 
     /**
      * D-047 (3.5.0) : une case touchée dans la lecture, son `[` à [position] dans le texte de la note.
@@ -838,7 +893,9 @@ class NoteEditorViewModel @Inject constructor(
     fun basculerCase(position: Int) {
         val avant = _state.value.content
         val texte = TaskBoxes.toggle(avant.text, position) ?: return
-        _state.value = _state.value.copy(content = TextFieldValue(texte, avant.selection))
+        val apres = TextFieldValue(texte, avant.selection)
+        noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, apres)
+        _state.value = _state.value.copy(content = apres).avecHistorique()
         programmerLaSauvegarde()
     }
 
@@ -851,7 +908,8 @@ class NoteEditorViewModel @Inject constructor(
         val avant = _state.value.content
         val apres = ListeACocher.basculer(avant)
         if (apres.text == avant.text) return
-        _state.value = _state.value.copy(content = apres)
+        noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, apres)
+        _state.value = _state.value.copy(content = apres).avecHistorique()
         programmerLaSauvegarde()
     }
 
@@ -862,9 +920,10 @@ class NoteEditorViewModel @Inject constructor(
      * partie qui puisse se tromper d'un caractère sans que rien ne le montre.
      */
     fun insererAuCurseur(fragment: String) {
-        _state.value = _state.value.copy(
-            content = InsertionDeTexte.dansLaSelection(_state.value.content, fragment),
-        )
+        val avant = _state.value.content
+        val apres = InsertionDeTexte.dansLaSelection(avant, fragment)
+        noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, apres)
+        _state.value = _state.value.copy(content = apres).avecHistorique()
         programmerLaSauvegarde()
     }
 
@@ -1040,6 +1099,8 @@ class NoteEditorViewModel @Inject constructor(
 
     private fun charger() {
         viewModelScope.launch {
+            // A note loaded again starts with nothing to undo: no step of the text it replaces applies.
+            historique.oublier()
             val note = notes.find(noteId)
             if (note == null) {
                 _state.value = EditorUiState(loading = false, notFound = true)

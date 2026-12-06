@@ -1,5 +1,7 @@
 package com.filestech.notes_tech.ui.editor
 
+import android.view.KeyEvent
+
 /**
  * The smallest replacement turning one text into another: `avant[debut until finAvant]` becomes
  * `apres[debut until finApres]`, the rest is common to both.
@@ -67,3 +69,18 @@ internal fun glisserRetenu(protegee: Boolean, selectionDebut: Int, selectionFin:
     protegee &&
         selectionDebut != selectionFin &&
         toucher in minOf(selectionDebut, selectionFin) until maxOf(selectionDebut, selectionFin)
+
+/** D-056 (3.7.0): a keyboard shortcut of the undo history. */
+internal enum class GesteDHistorique { ANNULER, RETABLIR }
+
+/**
+ * The shortcut a key pressed with Ctrl means for the undo history: Ctrl+Z undoes, Ctrl+Shift+Z and Ctrl+Y
+ * redo; `null` for any other. 🔴 The body field answers these itself: left to `TextView`, Ctrl+Z would
+ * undo through the platform's own history, which knows nothing of a link, a dictation or a box ticked.
+ */
+internal fun gesteDHistorique(touche: Int, ctrl: Boolean, shift: Boolean): GesteDHistorique? = when {
+    !ctrl -> null
+    touche == KeyEvent.KEYCODE_Z -> if (shift) GesteDHistorique.RETABLIR else GesteDHistorique.ANNULER
+    touche == KeyEvent.KEYCODE_Y && !shift -> GesteDHistorique.RETABLIR
+    else -> null
+}
