@@ -27,8 +27,9 @@ import com.filestech.notes_tech.R
  *
  * - No contributor's name: nobody agreed to appear in the app, and a list of names would never be up to
  *   date (the same choice as SMS Tech, written next to `about_thanks_body`).
- * - The folded hands are a picture, Patrice's: gold hands on a blue lotus (2026-12-06), the same in SMS Tech
- *   and Agenda Tech, after gold hands before a golden heart (2026-12-05), themselves in place of the 🙏 emoji,
+ * - The folded hands are a picture, Patrice's: natural hands with blue checked cuffs on a blue lotus
+ *   (2026-12-07), the same in SMS Tech, Agenda Tech and on files-tech.com, after gold hands on that lotus
+ *   (2026-12-06) and gold hands before a golden heart (2026-12-05), themselves in place of the 🙏 emoji,
  *   white then gold, that a colour matrix tinted and an outline drawn around it framed (2026-11-17 to 12-04).
  *   Transparent around it, it sits on a light surface as on a dark one. 200 × 174 px in `drawable-nodpi`, five
  *   times the 40 dp width it is shown at: sharp up to xxxhdpi (4×). Wider than tall, it is fitted into a 40 dp
