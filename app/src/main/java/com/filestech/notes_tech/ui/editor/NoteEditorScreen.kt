@@ -84,6 +84,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.Layout
@@ -463,7 +464,7 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
             gestes = GestesDEcriture(
                 dicter = dictee.demarrer,
                 insererUnLien = { autocompletionOuverte = true },
-                basculerListeACocher = viewModel::basculerListeACocher,
+                mettreEnForme = viewModel::mettreEnForme,
                 basculerCase = viewModel::basculerCase,
                 annuler = viewModel::annuler,
                 retablir = viewModel::retablir,
@@ -524,14 +525,15 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
 /**
  * The gestures that WRITE into the note's body: from the writing bar and its menu, the microphone, the
  * `[[Title]]` link, and since 3.5.0 the checklist (D-048); from the reading, a task box turned over, given
- * its `[`'s offset in the note (D-047); since 3.7.0, Undo and Redo (D-056). Grouped as [FeuillesDeLaFiche]
+ * its `[`'s offset in the note (D-047); since 3.7.0, Undo and Redo (D-056), and the formatting bar (D-058),
+ * whose checklist button is the menu entry's gesture. Grouped as [FeuillesDeLaFiche]
  * groups the card's sheets, which keeps the screen under detekt's parameter threshold. No default anywhere:
  * an entry wired to `{}` would be a dead button that compiles.
  */
 data class GestesDEcriture(
     val dicter: () -> Unit,
     val insererUnLien: () -> Unit,
-    val basculerListeACocher: () -> Unit,
+    val mettreEnForme: (GesteDeMiseEnForme) -> Unit,
     val basculerCase: (position: Int) -> Unit,
     val annuler: () -> Unit,
     val retablir: () -> Unit,
@@ -606,6 +608,9 @@ fun NoteEditorScreen(
     // Since 3.3.0 a note that OPENS to be written gets them too ([ecrireALOuverture]) — until then it
     // opened with nothing focused. Taken by the body field once it is there (see `ChampDuCorps`).
     var focaliserLeCorps by remember { mutableStateOf(false) }
+    // D-058: the formatting buttons write into the body — greyed while the title is being written. Started
+    // again with each side: the title field is not there while reading, and says nothing when it goes.
+    var titreFocalise by remember(lecture) { mutableStateOf(false) }
     val noteOuverte = state.note != null && state.lockedVault == null && state.loadError == null && !state.loading
     // The same two steps as the "Edit" button below: the cursor at the END — a note created from a
     // `[[Title]]` has a title and an empty body, a note opened by "Edit" goes on being written —, then
@@ -818,7 +823,7 @@ fun NoteEditorScreen(
                                 null
                             } else {
                                 {
-                                    gestes.basculerListeACocher()
+                                    gestes.mettreEnForme(GesteDeMiseEnForme.CASE)
                                     focaliserLeCorps = true
                                 }
                             },
@@ -920,7 +925,7 @@ fun NoteEditorScreen(
                 // the panel, the three scroll together — see `MiseEnPageDeLEditeur`.
                 else -> CompositionLocalProvider(LocalSurlignage provides surlignage) {
                     MiseEnPageDeLEditeur(
-                        enTete = { EnTeteDeLEditeur(state, onTitreChange, lecture) },
+                        enTete = { EnTeteDeLEditeur(state, onTitreChange, lecture) { titreFocalise = it } },
                         pied = {
                             Column {
                                 PiedDeLEditeur(liens, onOuvrirNote, onLienFantome)
@@ -934,6 +939,13 @@ fun NoteEditorScreen(
                                         peutRetablir = state.peutRetablir,
                                         onAnnuler = gestes.annuler,
                                         onRetablir = gestes.retablir,
+                                        formatage = !titreFocalise,
+                                        // As the menu's checklist: the body keeps — or gets back — the
+                                        // focus and the keyboard, to write on in the format chosen.
+                                        onMettreEnForme = { geste ->
+                                            gestes.mettreEnForme(geste)
+                                            focaliserLeCorps = true
+                                        },
                                     )
                                 }
                             }
@@ -1102,7 +1114,12 @@ private val HAUTEUR_DU_BOUTON_MODIFIER = 80.dp
  * [MiseEnPageDeLEditeur].
  */
 @Composable
-private fun EnTeteDeLEditeur(state: EditorUiState, onTitreChange: (TextFieldValue) -> Unit, lecture: Boolean) {
+private fun EnTeteDeLEditeur(
+    state: EditorUiState,
+    onTitreChange: (TextFieldValue) -> Unit,
+    lecture: Boolean,
+    onFocusDuTitre: (Boolean) -> Unit,
+) {
     Column(Modifier.fillMaxWidth()) {
         if (state.saveFailed) BanniereEchecEnregistrement(state.saveFailureReason)
         // While reading, the title is on the note's card itself — see [FicheDeLecture].
@@ -1163,7 +1180,7 @@ private fun EnTeteDeLEditeur(state: EditorUiState, onTitreChange: (TextFieldValu
             singleLine = true,
             visualTransformation = surlignageDuChamp(CleDuTitre),
             colors = champSansDecor(),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().onFocusChanged { onFocusDuTitre(it.isFocused) },
         )
     }
 }

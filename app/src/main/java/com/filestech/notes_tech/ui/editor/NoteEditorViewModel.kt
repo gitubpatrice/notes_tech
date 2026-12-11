@@ -280,7 +280,7 @@ class NoteEditorViewModel @Inject constructor(
 
     /**
      * D-056 (3.7.0): Undo / Redo. Every change of the two texts below goes into it — [onTitleChange],
-     * [onContentChange], [basculerCase], [basculerListeACocher], [insererAuCurseur], [copieRefusee],
+     * [onContentChange], [basculerCase], [mettreEnForme], [insererAuCurseur], [copieRefusee],
      * [restaurerLaVersion] —; it is
      * forgotten when the note is loaded and when its vault closes: it holds pieces of a vault note's plaintext.
      * In memory only, never in [SavedStateHandle].
@@ -928,9 +928,16 @@ class NoteEditorViewModel @Inject constructor(
         programmerLaSauvegarde()
     }
 
-    /** [avant] becomes [apres] in [champ]: a step of the undo history, timed on the monotonic clock. */
-    private fun noterPourAnnuler(champ: HistoriqueDEcriture.Champ, avant: TextFieldValue, apres: TextFieldValue) =
-        historique.noter(champ, avant, apres, SystemClock.uptimeMillis())
+    /**
+     * [avant] becomes [apres] in [champ]: a step of the undo history, timed on the monotonic clock.
+     * [isolee]: a step of its own, never joined to the typing around it (D-058).
+     */
+    private fun noterPourAnnuler(
+        champ: HistoriqueDEcriture.Champ,
+        avant: TextFieldValue,
+        apres: TextFieldValue,
+        isolee: Boolean = false,
+    ) = historique.noter(champ, avant, apres, SystemClock.uptimeMillis(), isolee)
 
     /**
      * D-047 (3.5.0) : une case touchée dans la lecture, son `[` à [position] dans le texte de la note.
@@ -948,17 +955,25 @@ class NoteEditorViewModel @Inject constructor(
     }
 
     /**
-     * D-048 (3.5.0) : « Liste à cocher » du menu d'écriture, sur les lignes du curseur ou de la sélection —
-     * une case ajoutée à chacune, ou retirée quand toutes en ont une. La règle est [ListeACocher], pure et
-     * testée.
+     * D-058 (3.7.0) : un bouton de la barre de mise en forme — gras, italique, titre, liste, case à cocher —,
+     * sur le curseur ou la sélection du corps ; « Liste à cocher » du menu d'écriture (D-048) passe ici aussi.
+     * Les règles sont [MiseEnForme], pures et testées.
+     *
+     * Chaque appui est une étape d'annulation à part ([noterPourAnnuler] `isolee`). Un appui qui ne déplace que
+     * le curseur — sortir d'un gras qu'on vient d'écrire — n'enregistre rien et n'entre pas dans l'historique.
      */
-    fun basculerListeACocher() {
-        val avant = _state.value.content
-        val apres = ListeACocher.basculer(avant)
-        if (apres.text == avant.text) return
-        noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, apres)
-        _state.value = _state.value.copy(content = apres).avec(historique)
-        programmerLaSauvegarde()
+    fun mettreEnForme(geste: GesteDeMiseEnForme) {
+        val etat = _state.value
+        // A note not shown — loading, failed, its vault locked — has no text to format: nothing is written.
+        if (!etat.texteAffiche) return
+        val avant = etat.content
+        val apres = MiseEnForme.appliquer(geste, avant)
+        if (apres == avant) return
+        val texteAChange = apres.text != avant.text
+        contenuPrecedent = avant
+        if (texteAChange) noterPourAnnuler(HistoriqueDEcriture.Champ.CORPS, avant, apres, isolee = true)
+        _state.value = etat.copy(content = apres).avec(historique)
+        if (texteAChange) programmerLaSauvegarde()
     }
 
     /**

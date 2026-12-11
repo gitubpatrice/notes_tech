@@ -156,6 +156,10 @@
     <string name="note_moved_to_trash">Notitie naar prullenbak verplaatst</string>
     <string name="common_undo">Ongedaan maken</string>
     <string name="note_editor_redo">Opnieuw uitvoeren</string>
+    <string name="note_editor_format_bold">Vet</string>
+    <string name="note_editor_format_italic">Cursief</string>
+    <string name="note_editor_format_heading">Kop</string>
+    <string name="note_editor_format_bullets">Opsommingslijst</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archief</string>
     <string name="archive_title">Archief</string>

@@ -156,7 +156,7 @@ class CasesDeLaNoteTest {
 
         withContext(Dispatchers.Main) {
             editeur.onContentChange(TextFieldValue("Lait", TextRange(4)))
-            editeur.basculerListeACocher()
+            editeur.mettreEnForme(GesteDeMiseEnForme.CASE)
         }
         assertThat(editeur.state.value.content.text).isEqualTo("- [ ] Lait")
         assertThat(editeur.state.value.content.selection).isEqualTo(TextRange(10))

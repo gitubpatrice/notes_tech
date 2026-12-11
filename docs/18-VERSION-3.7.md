@@ -1,11 +1,15 @@
-# Notes Tech 3.7.0 — filtre par couleur, export de la sélection, titres d'un coffre ouvert, Annuler / Rétablir, versions précédentes
+# Notes Tech 3.7.0 — filtre par couleur, export de la sélection, titres d'un coffre ouvert, Annuler / Rétablir, versions précédentes, mise en forme, modèles, impression, étiquettes, widget
 
 > Décidée par Patrice le 2026-12-06, sur cinq idées proposées : « fais le 1, le 2, 3, 4 et 5 et audit
 > complet ». Le n° 1 (historique des versions, issue #10 point 2) est la D-057, sur les choix par défaut
 > validés le même jour (« fais ce qu'il y a de mieux »).
 >
-> **Tag prévu le 2026-12-20** (Patrice, 2026-12-06) : passage de version, changelog fastlane, README et
-> site se font cette semaine-là, pas avant.
+> **Suite décidée le 2026-12-11** (« fais tout pour la prochaine version, la 3.7.0… fais tout ce qui est
+> nécessaire et proprement ! »), sur cinq idées proposées le même jour : D-058 à D-062, branche
+> `feat/3.7.0-suite`.
+>
+> **Tag prévu le 2026-12-14** (Patrice, 2026-12-11 ; le 2026-12-20 jusque-là) : passage de version,
+> changelog fastlane, README et site juste avant, pas plus tôt.
 
 ## Contenu
 
@@ -19,6 +23,11 @@
 | Audit de sécurité complet (palier profond) | Patrice 2026-12-06 | rendu : `audits/securite-2026-12-06.md` (5 constats FAIBLE) |
 | Correctifs P-1 à P-5 de cet audit | Patrice 2026-12-06, « fais ce qu'il y a de mieux » | codés, tests JVM verts ; détail au §8 du rapport |
 | Audits de fin (3 axes, i18n, plongée data-room sur D-057) et leurs correctifs | « fais tout ce qu'il faut », 2026-12-06 | ci-dessous, § Audits de fin |
+| **D-058** Barre de mise en forme | Patrice 2026-12-11 | codé, tests JVM |
+| **D-059** Modèles de notes intégrés, « Dupliquer » | Patrice 2026-12-11 | prévu |
+| **D-060** Imprimer / enregistrer en PDF | Patrice 2026-12-11 | prévu |
+| **D-061** Étiquettes | Patrice 2026-12-11 | prévu |
+| **D-062** Widget d'écran d'accueil | Patrice 2026-12-11 | prévu |
 
 ## D-053 — Filtre par couleur
 
@@ -81,7 +90,7 @@
   espace après un mot ou un saut de ligne ; une suite de Retour arrière (ou de Suppr) se rejoint de même.
   Un collage, une dictée, un lien, une case cochée : chacun son pas.
 - **Toutes les écritures du modèle de vue y passent** : `onTitleChange`, `onContentChange`,
-  `basculerCase`, `basculerListeACocher`, `insererAuCurseur`, `copieRefusee`. **Garde de
+  `basculerCase`, `mettreEnForme` (D-058), `insererAuCurseur`, `copieRefusee`. **Garde de
   désynchronisation** : si le texte ne contient plus ce que le pas y a mis, rien n'est appliqué et tout
   l'historique est oublié (mieux vaut ne rien annuler qu'effacer les mauvais caractères).
 - **Oublié au chargement d'une note et à la fermeture de son coffre** : il contient des morceaux du texte
@@ -123,6 +132,37 @@ deux dossiers ordinaires les garde.
 
 **Base** : schéma 12, table `note_versions` (`MIGRATION_11_12`, additive), vérifiée contre l'export de
 KSP par `audits/verifier-schema-room-vs-flutter.py`.
+
+## D-058 — Barre de mise en forme
+
+- **Où** : à gauche de la barre d'écriture de D-056, sous la note, en écriture seulement : gras, italique,
+  titre, liste à puces, liste à cocher ; Annuler / Rétablir restent à droite. Les cinq boutons défilent
+  de côté sur un écran étroit (sept boutons de 48 dp demandent 336 dp), Annuler / Rétablir jamais.
+- **Grisés quand le titre a le focus** : ils écrivent dans le corps, et un gras qu'on ne voit pas se faire
+  serait pire qu'aucun. Après un appui, le corps garde (ou reprend) le focus et le clavier, comme après
+  l'entrée « Liste à cocher » du menu.
+- **Un second appui reprend le premier** : gras sur un mot gras le remet droit ; titre en cycle `#`,
+  `##`, `###`, puis rien (lu sur la première ligne, écrit sur toutes) ; liste à puces ajoutée aux lignes
+  qui n'ont pas de marqueur, ou retirée (marqueur et case) quand toutes en ont un ; case = la règle de
+  D-048, que l'entrée du menu garde.
+- **Gras et italique, ligne par ligne** : une emphase ne traverse pas une ligne en Markdown, et
+  `**- a⏎- b**` casserait la liste ; jamais autour du marqueur d'une ligne ni de son `#`. Les espaces aux
+  bords d'une sélection restent dehors (`** a**` n'est pas une emphase). L'italique s'écrit `*`, qui
+  marche aussi au milieu d'un mot (`_` n'y fait rien en CommonMark) ; `_` et `__` tapés à la main sont lus.
+  Les marques se comptent comme CommonMark : `***a***` est gras ET italique, et chaque bouton retire la
+  sienne seulement.
+- **Au curseur, sans sélection**, dans cet ordre : juste avant les marques fermantes de ce qu'on écrit
+  (`**gras|**`), le curseur passe après elles, texte inchangé — l'appui qui finit un gras dans un
+  traitement de texte ; sur un mot, ou contre les marques qui l'entourent (`**mot**|`), le mot ; dans une
+  paire vide (`**|**`), la paire part ; sinon une paire vide, le curseur dedans.
+- **Une étape d'annulation par appui, seule** (`HistoriqueDEcriture.noter(…, isolee = true)`) : sans ça, le
+  `****` tapé juste après un mot se joignait au mot, et un seul Annuler emportait les deux. Un appui qui ne
+  déplace que le curseur n'est ni enregistré ni noté.
+- Règles pures : `MiseEnForme`, `Emphase` ; les lignes et le suivi du curseur sont sortis de `ListeACocher`
+  dans `ParLignes`, que les deux partagent. Le modèle de vue a une seule entrée, `mettreEnForme(geste)`, qui
+  remplace `basculerListeACocher` (le plafond detekt de 45 fonctions est à 44).
+- Pas de Ctrl+B / Ctrl+I dans cette version : la barre est le geste d'un téléphone ; un raccourci se
+  brancherait plus tard à côté de `gesteDHistorique`.
 
 ## Audits de fin (2026-12-06)
 
@@ -173,10 +213,16 @@ Non retenus ou laissés : B5 (un checkpoint à chaque élagage — choix assumé
 - Audits de fin — JVM : `CouleurVisibleTest` (un blob qui ne s'ouvre pas garde sa note verrouillée, pas
   toute la liste). Instrumentés : `VersionsDeNotesTest` (instants égaux, blob d'une autre version, note
   vidée déplacée vers un coffre, version en clair dans un coffre jamais montrée puis effacée à l'ouverture).
+- D-058 — JVM : `MiseEnFormeTest` (sélection, curseur, titres, listes), `HistoriqueDEcritureTest` (une étape
+  isolée ne se joint à rien), `ListesDeMarkdownTest` inchangé (la liste à cocher passe par `ParLignes`).
+  Instrumentés : `EditeurTest` (les cinq boutons remontent leur geste, grisés quand le titre a le focus,
+  absents en lecture ; l'entrée du menu remonte la case), `CasesDeLaNoteTest` (l'entrée passe par
+  `mettreEnForme`).
 
 ## Textes et surfaces publiques
 
 Dix-sept chaînes × sept langues (`home_filter_*`, `selection_export*`, `settings_vault_titles*`,
 `note_editor_redo` ; Annuler reprend `common_undo` ; `depot_erased_when_away`, correctif P-1 ;
-`note_versions*`, D-057). À écrire au
+`note_versions*`, D-057) ; quatre de plus pour D-058 (`note_editor_format_*` ; la case reprend
+`note_editor_menu_checklist`). À écrire au
 moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).

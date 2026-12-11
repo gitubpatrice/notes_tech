@@ -161,6 +161,10 @@
     <string name="note_moved_to_trash">Nota movida a la papelera</string>
     <string name="common_undo">Deshacer</string>
     <string name="note_editor_redo">Rehacer</string>
+    <string name="note_editor_format_bold">Negrita</string>
+    <string name="note_editor_format_italic">Cursiva</string>
+    <string name="note_editor_format_heading">Encabezado</string>
+    <string name="note_editor_format_bullets">Lista con viñetas</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archivo</string>
     <string name="archive_title">Archivo</string>

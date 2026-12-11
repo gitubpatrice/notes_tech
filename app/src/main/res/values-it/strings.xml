@@ -161,6 +161,10 @@
     <string name="note_moved_to_trash">Nota spostata nel cestino</string>
     <string name="common_undo">Annulla</string>
     <string name="note_editor_redo">Ripeti</string>
+    <string name="note_editor_format_bold">Grassetto</string>
+    <string name="note_editor_format_italic">Corsivo</string>
+    <string name="note_editor_format_heading">Titolo di sezione</string>
+    <string name="note_editor_format_bullets">Elenco puntato</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archivio</string>
     <string name="archive_title">Archivio</string>

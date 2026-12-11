@@ -16,7 +16,9 @@ import androidx.compose.ui.text.input.TextFieldValue
  *
  * One step per word, not per letter: an insertion that goes on from the last one, within [regroupementMs],
  * joins it, until a space or a line break starts a new word; a run of Backspace (or of Delete) joins the
- * same way. A paste, a dictation, a link, a box ticked: each its own step.
+ * same way. A paste, a dictation, a link, a box ticked: each its own step. A press of the formatting bar
+ * (D-058) is noted `isolee`: nothing joins it, nor it anything — the `****` of the bold button pressed
+ * right after a word would otherwise go with the word, and one Undo take both.
  *
  * ## Out of step, nothing is applied
  *
@@ -44,6 +46,7 @@ internal class HistoriqueDEcriture(
         val selectionAvant: TextRange,
         val selectionApres: TextRange,
         val instant: Long,
+        val isolee: Boolean = false,
     ) {
         val poids: Int get() = avant.length + apres.length
     }
@@ -61,8 +64,10 @@ internal class HistoriqueDEcriture(
     /**
      * [avant] became [apres] in [champ]. A change of the selection alone is not a step. Any new step
      * drops what could be redone, as in every editor.
+     *
+     * @param isolee a step of its own, never joined to the one before or after it.
      */
-    fun noter(champ: Champ, avant: TextFieldValue, apres: TextFieldValue, instant: Long) {
+    fun noter(champ: Champ, avant: TextFieldValue, apres: TextFieldValue, instant: Long, isolee: Boolean = false) {
         val d = DifferenceDeTexte.entre(avant.text, apres.text) ?: return
         val nouvelle = Modification(
             champ = champ,
@@ -72,6 +77,7 @@ internal class HistoriqueDEcriture(
             selectionAvant = avant.selection,
             selectionApres = apres.selection,
             instant = instant,
+            isolee = isolee,
         )
         futur.clear()
         val derniere = passe.lastOrNull()
@@ -139,6 +145,7 @@ internal class HistoriqueDEcriture(
 
     /** [nouvelle] joined to [derniere] when it goes on typing — or erasing — the same word; `null` otherwise. */
     private fun joindre(derniere: Modification, nouvelle: Modification): Modification? {
+        if (derniere.isolee || nouvelle.isolee) return null
         if (derniere.champ != nouvelle.champ || nouvelle.instant - derniere.instant > regroupementMs) return null
         val insertions = derniere.avant.isEmpty() && nouvelle.avant.isEmpty()
         val effacements = derniere.apres.isEmpty() && nouvelle.apres.isEmpty()

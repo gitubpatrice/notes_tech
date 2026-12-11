@@ -83,7 +83,7 @@ class RechercheDansLaNoteEcranTest {
                     gestes = GestesDEcriture(
                         dicter = {},
                         insererUnLien = {},
-                        basculerListeACocher = {},
+                        mettreEnForme = {},
                         basculerCase = {},
                         annuler = {},
                         retablir = {},

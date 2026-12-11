@@ -186,6 +186,10 @@
     <string name="note_moved_to_trash">Nota movida para a lixeira</string>
     <string name="common_undo">Desfazer</string>
     <string name="note_editor_redo">Refazer</string>
+    <string name="note_editor_format_bold">Negrito</string>
+    <string name="note_editor_format_italic">Itálico</string>
+    <string name="note_editor_format_heading">Título de seção</string>
+    <string name="note_editor_format_bullets">Lista com marcadores</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Arquivo</string>
     <string name="archive_title">Arquivo</string>

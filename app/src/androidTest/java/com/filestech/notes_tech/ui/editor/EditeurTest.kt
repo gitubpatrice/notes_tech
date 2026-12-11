@@ -105,7 +105,7 @@ class EditeurTest {
     private val curseurs = mutableListOf<TextRange>()
     private val dictees = mutableListOf<Unit>()
     private val insertionsDeLien = mutableListOf<Unit>()
-    private val listesACocher = mutableListOf<Unit>()
+    private val gestesDeMiseEnForme = mutableListOf<GesteDeMiseEnForme>()
     private val casesBasculees = mutableListOf<Int>()
     private val annulations = mutableListOf<Unit>()
     private val retablissements = mutableListOf<Unit>()
@@ -182,7 +182,7 @@ class EditeurTest {
                         gestes = GestesDEcriture(
                             dicter = { dictees += Unit },
                             insererUnLien = { insertionsDeLien += Unit },
-                            basculerListeACocher = { listesACocher += Unit },
+                            mettreEnForme = { gestesDeMiseEnForme += it },
                             basculerCase = { casesBasculees += it },
                             annuler = { annulations += Unit },
                             retablir = { retablissements += Unit },
@@ -561,7 +561,7 @@ class EditeurTest {
         poser(noteChargee())
         regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
         regle.onNodeWithText(texte(R.string.note_editor_menu_checklist)).performClick()
-        assertThat(listesACocher).hasSize(1)
+        assertThat(gestesDeMiseEnForme).containsExactly(GesteDeMiseEnForme.CASE)
 
         poser(noteChargee(corps = "A paragraph."), lecture = true)
         regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
@@ -591,6 +591,34 @@ class EditeurTest {
         poser(noteChargee(corps = "A paragraph.").copy(peutAnnuler = true), lecture = true)
         annuler().assertDoesNotExist()
         retablir().assertDoesNotExist()
+    }
+
+    /**
+     * D-058 (3.7.0): the formatting buttons pass their gesture up — the checklist's is the menu entry's —;
+     * greyed while the title is being written, as they write into the body; absent while reading.
+     */
+    @Test
+    fun the_formatting_buttons_pass_their_gesture_up_and_rest_while_the_title_is_written() {
+        val boutons = listOf(
+            R.string.note_editor_format_bold to GesteDeMiseEnForme.GRAS,
+            R.string.note_editor_format_italic to GesteDeMiseEnForme.ITALIQUE,
+            R.string.note_editor_format_heading to GesteDeMiseEnForme.TITRE,
+            R.string.note_editor_format_bullets to GesteDeMiseEnForme.LISTE,
+            R.string.note_editor_menu_checklist to GesteDeMiseEnForme.CASE,
+        )
+        val bouton = { libelle: Int -> regle.onNodeWithContentDescription(texte(libelle)) }
+
+        poser(noteChargee())
+        boutons.forEach { (libelle, _) -> bouton(libelle).performScrollTo().performClick() }
+        assertThat(gestesDeMiseEnForme).containsExactlyElementsIn(boutons.map { it.second }).inOrder()
+
+        champDuTitre().performSemanticsAction(SemanticsActions.RequestFocus)
+        boutons.forEach { (libelle, _) -> bouton(libelle).assertIsNotEnabled() }
+        // Undo and Redo still follow the history: the title has one too.
+        regle.onNodeWithContentDescription(texte(R.string.common_undo)).assertExists()
+
+        poser(noteChargee(corps = "A paragraph."), lecture = true)
+        boutons.forEach { (libelle, _) -> bouton(libelle).assertDoesNotExist() }
     }
 
     // ------------------------------------------------------------- le menu de débordement

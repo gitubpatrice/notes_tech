@@ -181,6 +181,10 @@
     <string name="note_moved_to_trash">Note moved to trash</string>
     <string name="common_undo">Undo</string>
     <string name="note_editor_redo">Redo</string>
+    <string name="note_editor_format_bold">Bold</string>
+    <string name="note_editor_format_italic">Italic</string>
+    <string name="note_editor_format_heading">Heading</string>
+    <string name="note_editor_format_bullets">Bulleted list</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archive</string>
     <string name="archive_title">Archive</string>

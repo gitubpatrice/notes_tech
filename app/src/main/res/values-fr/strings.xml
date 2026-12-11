@@ -166,6 +166,10 @@
     <string name="note_moved_to_trash">Note mise à la corbeille</string>
     <string name="common_undo">Annuler</string>
     <string name="note_editor_redo">Rétablir</string>
+    <string name="note_editor_format_bold">Gras</string>
+    <string name="note_editor_format_italic">Italique</string>
+    <string name="note_editor_format_heading">Titre de section</string>
+    <string name="note_editor_format_bullets">Liste à puces</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archives</string>
     <string name="archive_title">Archives</string>
