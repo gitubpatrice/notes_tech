@@ -336,6 +336,19 @@ rouge parce que Compose 1.13 exige l'API de compilation 37.1. Pris dans la 3.7.0
 `targetSdk` ne bouge pas. ⚠️ À vérifier après le tag : la build F-Droid (journal
 `repo/com.filestech.notes_tech_5101.log.gz`), première de Notes contre l'API 37.1.
 
+La nouvelle BOM apporte **material3 1.5.0**, et la CI de la PR #96 a fait tomber 7 tests instrumentés
+(656 cas, gate, release et zéro réseau verts). Aucun défaut de l'appli, deux changements de material3 :
+
+- **6 cas, la poignée des feuilles** : `BottomSheetDefaults.DragHandle` laissait un nœud jumeau muet,
+  seule exception admise par `seuleLaPoigneeEstSansNom`, dont la KDoc disait que le jour où material3
+  le nommerait serait l'ordre de la retirer. Ce jour est venu (liste vide, poignée présente) :
+  remplacée par `aucunActionnableDeLaFeuilleNEstSansNom` — poignée exigée, AUCUN actionnable muet.
+- **1 cas, le Retour sur une feuille avec veto** (`FermetureDeFeuilleTest`) : il appelait
+  `onDismissRequest` sans passer par l'état (mesuré le 2026-08-16) ; il passe désormais par l'état, que
+  le veto arrête, et l'appelant n'est plus appelé. La feuille reste à l'écran, ce qui compte. Les deux
+  gardes de `VaultSheets.kt` et `AppLockSettings.kt` (veto + garde de `onDismissRequest`) restent ;
+  seuls les commentaires de `VaultSheets.kt` changent.
+
 ## Audits de fin (2026-12-06)
 
 Trois audits sur le delta `v3.6.0..feat/3.7.0` : `android-3-axes-auditor`, `android-i18n-strings-cleaner`

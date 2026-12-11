@@ -15,8 +15,8 @@ import com.filestech.notes_tech.R
 import com.filestech.notes_tech.domain.model.Note
 import com.filestech.notes_tech.ui.CHAMP_DE_SAISIE
 import com.filestech.notes_tech.ui.actionsPerduesALaFusion
+import com.filestech.notes_tech.ui.aucunActionnableDeLaFeuilleNEstSansNom
 import com.filestech.notes_tech.ui.champsDeSaisieSansNom
-import com.filestech.notes_tech.ui.seuleLaPoigneeEstSansNom
 import com.filestech.notes_tech.ui.theme.NotesTechTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -313,9 +313,10 @@ class AutocompletionTest {
         // 2026-08-17, et elle était justifiée. Ce constat en est le premier effet de bord : *un filtre
         // élargi voit aussi ce que les bibliothèques laissent traîner.*
         //
-        // Since 2026-09-24 the check is `seuleLaPoigneeEstSansNom`, shared by every sheet: the same
-        // exception, with both bounds read in one frame.
-        regle.seuleLaPoigneeEstSansNom()
+        // Since 2026-09-24 the check is shared by every sheet. On 2026-12-11 material3 1.5.0 no
+        // longer left the handle's twin unnamed, the day foretold above: the exception is gone.
+        // Handle present, and no unnamed actionable at all.
+        regle.aucunActionnableDeLaFeuilleNEstSansNom()
     }
 
     /** Le filet de régression de §74. */

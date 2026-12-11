@@ -47,23 +47,21 @@ private fun estSansNom(noeud: SemanticsNode): Boolean {
 }
 
 /**
- * **On a sheet, the one unnamed actionable allowed: material3's handle.**
+ * **On a sheet: the handle is there, and no actionable is unnamed.**
  *
- * `BottomSheetDefaults.DragHandle` lays TWO nodes at the same coordinates, one named, the other
- * carrying `OnLongClick` alone and no name — not the port's, and not nameable from the caller. The
- * exception is anchored on the node carrying `Dismiss`, and the check stays a `containsExactly`: it
- * will fail the day material3 names its node, which will be the order to drop the exception.
+ * Up to material3 1.4, `BottomSheetDefaults.DragHandle` laid TWO nodes at the same coordinates, one
+ * named, the other carrying `OnLongClick` alone and no name — not the port's, and not nameable from
+ * the caller. The check allowed that one node and no other (`seuleLaPoigneeEstSansNom`, anchored on
+ * the node carrying `Dismiss`), and its KDoc said the day material3 named it would be the order to
+ * drop the exception. That day was material3 1.5.0 (Compose BOM 2026.12.00): in CI on 2026-12-11 the
+ * unnamed list came back EMPTY on all six sheets, handle still present. Exception dropped.
  *
- * ⚠️ Both bounds are read in ONE task on the UI thread, so in the same frame. Read one after the
- * other, they were once 72 px apart on the S9 (full run, 2026-09-24): typing had brought up the
- * keyboard, and a sheet's `imePadding()` follows it over frames that `waitForIdle` does not wait
- * for. No layout can come between two reads made in one UI task.
+ * The handle is still looked for: `fetchSemanticsNode` fails when no node carries `Dismiss`, so each
+ * sheet's check still measures that its handle is there.
  */
-internal fun ComposeTestRule.seuleLaPoigneeEstSansNom() {
-    val sansNom = onAllNodes(hasClickAction() or APPUI_LONG).fetchSemanticsNodes().filter(::estSansNom)
-    val poignee = onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Dismiss)).fetchSemanticsNode()
-    val (bornes, bornesDeLaPoignee) = runOnUiThread { sansNom.map { it.boundsInRoot } to poignee.boundsInRoot }
-    assertThat(bornes).containsExactly(bornesDeLaPoignee)
+internal fun ComposeTestRule.aucunActionnableDeLaFeuilleNEstSansNom() {
+    onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Dismiss)).fetchSemanticsNode()
+    assertThat(actionnablesSansNom()).isEmpty()
 }
 
 /**

@@ -173,8 +173,10 @@ private fun Modifier.contenuDeFeuilleDeCoffre(): Modifier = this
  *    bataille : la feuille a disparu de l'écran, et le chiffrement continue sans que rien ne le
  *    dise. C'est exactement le scénario que le dialogue publié interdit — et le portage l'avait
  *    rouvert ;
- *  • **le Retour** appelle `onDismissRequest` directement, sans passer par l'état. Là, et là
- *    seulement, la garde fonctionne.
+ *  • **le Retour** appelait `onDismissRequest` directement, sans passer par l'état (material3
+ *    1.4). Là, et là seulement, la garde fonctionnait. Depuis material3 1.5.0 (Compose BOM
+ *    2026.12.00, mesuré le 2026-12-11), le Retour passe par l'état et le veto l'arrête ; la garde
+ *    reste, pour tout chemin qui appellerait encore l'appelant directement.
  *
  * D'où deux mécanismes, pas un : ce paramètre refuse la transition vers `Hidden`, la garde de
  * `onDismissRequest` refuse l'action. Aucun des deux ne couvre le chemin de l'autre, et la paire
@@ -435,10 +437,11 @@ internal fun FeuilleDePhraseSecrete(
             // (`folders_drawer.dart:654`). Pendant la dérivation, en revanche, fermer annule
             // vraiment : rien n'a encore été écrit.
             //
-            // ⚠️ **Cette garde reste indispensable, et ne couvre que le Retour.** Mesuré sur le S9
-            // le 2026-08-16 : le Retour arrive ici sans toucher à l'état, le balayage n'y arrive
-            // qu'après avoir déjà fait disparaître la feuille. Le veto du balayage est posé sur
-            // l'état ci-dessous. Cf. `FermetureDeFeuilleTest`.
+            // ⚠️ **Cette garde reste en place.** Mesuré sur le S9 le 2026-08-16 (material3 1.4) :
+            // le Retour arrivait ici sans toucher à l'état ; depuis material3 1.5.0 (2026-12-11), le
+            // veto de l'état l'arrête avant. Le balayage n'y arrive qu'après avoir déjà fait
+            // disparaître la feuille. Le veto est posé sur l'état ci-dessous. Cf.
+            // `FermetureDeFeuilleTest`.
             if (chiffrementEnCours()) return@ModalBottomSheet
             onQuitter()
         },
@@ -713,10 +716,11 @@ internal fun FeuilleDeCode(
             // (`folders_drawer.dart:654`). Pendant la dérivation, en revanche, fermer annule
             // vraiment : rien n'a encore été écrit.
             //
-            // ⚠️ **Cette garde reste indispensable, et ne couvre que le Retour.** Mesuré sur le S9
-            // le 2026-08-16 : le Retour arrive ici sans toucher à l'état, le balayage n'y arrive
-            // qu'après avoir déjà fait disparaître la feuille. Le veto du balayage est posé sur
-            // l'état ci-dessous. Cf. `FermetureDeFeuilleTest`.
+            // ⚠️ **Cette garde reste en place.** Mesuré sur le S9 le 2026-08-16 (material3 1.4) :
+            // le Retour arrivait ici sans toucher à l'état ; depuis material3 1.5.0 (2026-12-11), le
+            // veto de l'état l'arrête avant. Le balayage n'y arrive qu'après avoir déjà fait
+            // disparaître la feuille. Le veto est posé sur l'état ci-dessous. Cf.
+            // `FermetureDeFeuilleTest`.
             if (chiffrementEnCours()) return@ModalBottomSheet
             onQuitter()
         },

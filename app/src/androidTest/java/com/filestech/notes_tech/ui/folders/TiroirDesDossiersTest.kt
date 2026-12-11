@@ -24,8 +24,8 @@ import com.filestech.notes_tech.domain.model.VaultMode
 import com.filestech.notes_tech.ui.CHAMP_DE_SAISIE
 import com.filestech.notes_tech.ui.actionnablesSansNom
 import com.filestech.notes_tech.ui.actionsPerduesALaFusion
+import com.filestech.notes_tech.ui.aucunActionnableDeLaFeuilleNEstSansNom
 import com.filestech.notes_tech.ui.champsDeSaisieSansNom
-import com.filestech.notes_tech.ui.seuleLaPoigneeEstSansNom
 import com.filestech.notes_tech.ui.theme.NotesTechTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -289,16 +289,16 @@ class TiroirDesDossiersTest {
     }
 
     /**
-     * 🔴 Sur une feuille, `actionnablesSansNom` signale **toujours** le nœud muet que
-     * `BottomSheetDefaults.DragHandle` pose à côté du nœud nommé. Exception ancrée sur le nœud qui
-     * porte `Dismiss`, `containsExactly` conservé — même idiome qu'`AutocompletionTest` et
-     * `FeuillesDeCoffreTest`.
+     * 🔴 Jusqu'à material3 1.4, `actionnablesSansNom` signalait **toujours** sur une feuille le nœud
+     * muet que `BottomSheetDefaults.DragHandle` posait à côté du nœud nommé, seule exception admise.
+     * Avec material3 1.5.0 (2026-12-11), plus aucun : la feuille n'a droit à aucun actionnable muet,
+     * et sa poignée doit être là — même aide qu'`AutocompletionTest` et `FeuillesDeCoffreTest`.
      */
     @Test
-    fun aucun_actionnable_du_menu_n_est_sans_nom_hormis_la_poignee() {
+    fun aucun_actionnable_du_menu_n_est_sans_nom() {
         poserLeMenu(coffre("secrets", "Secrets"), deverrouille = true)
 
-        regle.seuleLaPoigneeEstSansNom()
+        regle.aucunActionnableDeLaFeuilleNEstSansNom()
         assertThat(regle.actionsPerduesALaFusion()).isEmpty()
     }
 
