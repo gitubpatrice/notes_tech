@@ -135,6 +135,7 @@
     <string name="note_editor_tooltip_dictate">Dictado por voz</string>
     <string name="note_editor_tooltip_done">Listo</string>
     <string name="note_editor_menu_export">Exportar a Markdown</string>
+    <string name="note_editor_menu_print">Imprimir o guardar como PDF</string>
     <string name="note_editor_menu_trash">Mover a la papelera</string>
     <string name="note_editor_backlinks">Notas que enlazan aquí</string>
     <string name="note_editor_backlink_dangling">Enlace a una nota inexistente: %1$s</string>
@@ -157,10 +158,24 @@
     <string name="note_versions_failed">No se pudieron leer las versiones.</string>
     <string name="note_versions_restored">Versión restaurada: el texto anterior está entre las versiones.</string>
     <string name="note_versions_restore_failed">Versión no restaurada: %1$s</string>
+    <string name="note_editor_menu_duplicate">Duplicar</string>
+    <string name="note_duplicate_title">%1$s (copia)</string>
+    <string name="note_duplicate_failed">Nota no duplicada: %1$s</string>
+    <string name="note_tags_title">Etiquetas</string>
+    <string name="note_tags_none">Aún no hay etiquetas. Aparecen en la lista de notas, que se puede filtrar por etiqueta.</string>
+    <string name="note_tags_add">Añadir etiquetas, separadas por comas</string>
+    <string name="note_tags_add_button">Añadir</string>
+    <string name="note_tags_in_use">Usadas en otras notas</string>
+    <string name="note_tags_remove">Quitar la etiqueta %1$s</string>
+    <string name="note_tags_failed">Etiquetas no guardadas: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota movida a la papelera</string>
     <string name="common_undo">Deshacer</string>
     <string name="note_editor_redo">Rehacer</string>
+    <string name="note_editor_format_bold">Negrita</string>
+    <string name="note_editor_format_italic">Cursiva</string>
+    <string name="note_editor_format_heading">Encabezado</string>
+    <string name="note_editor_format_bullets">Lista con viñetas</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archivo</string>
     <string name="archive_title">Archivo</string>
@@ -229,6 +244,7 @@
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
     <string name="note_editor_menu_color">Color</string>
+    <string name="note_editor_menu_tags">Etiquetas</string>
     <string name="note_color_title">Color de la nota</string>
     <string name="note_color_vault_hint">Visible en la lista solo mientras la caja fuerte está desbloqueada.</string>
     <string name="note_color_none">Sin color</string>
@@ -245,6 +261,12 @@
     <string name="home_filter_active">Color: %1$s</string>
     <string name="home_filter_clear">Quitar el filtro de color</string>
     <string name="home_filter_empty">Ninguna nota de este color</string>
+    <string name="home_filter_tag">Filtrar por etiqueta</string>
+    <string name="home_filter_tag_all">Todas las etiquetas</string>
+    <string name="home_filter_tag_none">Aún no hay etiquetas. Para añadir una, abra una nota y elija Etiquetas en su menú.</string>
+    <string name="home_filter_tag_active">Etiqueta: %1$s</string>
+    <string name="home_filter_tag_clear">Quitar el filtro de etiqueta</string>
+    <string name="home_filter_tag_empty">Ninguna nota con esta etiqueta</string>
     <string name="note_editor_move_failed">No se pudo mover: %1$s</string>
     <string name="note_editor_exit_vault_title">¿Sacar la nota de la caja fuerte?</string>
     <string name="note_editor_exit_vault_body">El contenido se descifrará y se guardará sin cifrar en la base de datos, sin protección por contraseña. Irreversible: la nota habrá existido fuera del cifrado, aunque más adelante la vuelva a mover a una caja fuerte.</string>
@@ -389,6 +411,8 @@
     <string name="shortcut_new_note_long">Nueva nota</string>
     <string name="shortcut_dictation">Dictar</string>
     <string name="shortcut_dictation_long">Dictar una nota</string>
+    <string name="widget_actions_label">Acciones rápidas</string>
+    <string name="widget_actions_description">Nueva nota, dictar, depósito rápido: con un toque desde la pantalla de inicio. No muestra ninguna de sus notas.</string>
     <string name="depot_title">Depósito rápido</string>
     <string name="depot_explanation">Se escribe en la Bandeja de entrada sin desbloquear Notes Tech. Aquí no se puede leer nada de lo que contiene la app.</string>
     <string name="depot_erased_when_away">Si la pantalla se apaga, o sale de esta pantalla más de un minuto, su texto se borra.</string>
@@ -435,6 +459,26 @@
     </plurals>
     <string name="note_share_sealed">Compartir sellada</string>
     <string name="home_open_sealed">Abrir una nota sellada</string>
+    <string name="home_new_from_template">Nueva nota desde una plantilla</string>
+    <string name="template_todo">Tareas</string>
+    <string name="template_shopping">Lista de la compra</string>
+    <string name="template_shopping_produce">Frutas y verduras</string>
+    <string name="template_shopping_groceries">Despensa</string>
+    <string name="template_shopping_household">Hogar</string>
+    <string name="template_meeting">Reunión</string>
+    <string name="template_meeting_attendees">Asistentes:</string>
+    <string name="template_meeting_agenda">Orden del día</string>
+    <string name="template_meeting_notes">Notas</string>
+    <string name="template_meeting_actions">Acciones</string>
+    <string name="template_journal">Diario</string>
+    <string name="template_journal_today">Hoy</string>
+    <string name="template_journal_grateful">Agradecimientos</string>
+    <string name="template_journal_tomorrow">Mañana</string>
+    <string name="template_recipe">Receta</string>
+    <string name="template_recipe_servings">Raciones:</string>
+    <string name="template_recipe_time">Tiempo:</string>
+    <string name="template_recipe_ingredients">Ingredientes</string>
+    <string name="template_recipe_steps">Preparación</string>
     <string name="sealed_title">Nota sellada</string>
     <string name="sealed_explanation">La nota se cifra en un archivo que solo su código abre. Envíe el archivo con cualquier app y el código por otra vía — de viva voz, por SMS: quien tenga ambos puede leerla.</string>
     <string name="sealed_read_once">Lectura única para el destinatario</string>

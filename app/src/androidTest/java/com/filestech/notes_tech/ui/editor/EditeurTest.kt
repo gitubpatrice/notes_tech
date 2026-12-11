@@ -53,6 +53,8 @@ import com.filestech.notes_tech.data.repository.NotesRepository
 import com.filestech.notes_tech.domain.markdown.LinkTarget
 import com.filestech.notes_tech.domain.model.Folder
 import com.filestech.notes_tech.domain.model.Note
+import com.filestech.notes_tech.domain.model.VaultDescriptor
+import com.filestech.notes_tech.domain.model.VaultMode
 import com.filestech.notes_tech.ui.CHAMP_DE_SAISIE
 import com.filestech.notes_tech.ui.actionnablesSansNom
 import com.filestech.notes_tech.ui.actionsPerduesALaFusion
@@ -105,7 +107,7 @@ class EditeurTest {
     private val curseurs = mutableListOf<TextRange>()
     private val dictees = mutableListOf<Unit>()
     private val insertionsDeLien = mutableListOf<Unit>()
-    private val listesACocher = mutableListOf<Unit>()
+    private val gestesDeMiseEnForme = mutableListOf<GesteDeMiseEnForme>()
     private val casesBasculees = mutableListOf<Int>()
     private val annulations = mutableListOf<Unit>()
     private val retablissements = mutableListOf<Unit>()
@@ -115,8 +117,11 @@ class EditeurTest {
     private val deplacements = mutableListOf<Unit>()
     private val archivages = mutableListOf<Boolean>()
     private val couleurs = mutableListOf<Unit>()
+    private val etiquettes = mutableListOf<Unit>()
     private val exports = mutableListOf<Unit>()
     private val versionsOuvertes = mutableListOf<Unit>()
+    private val duplications = mutableListOf<Unit>()
+    private val impressions = mutableListOf<Unit>()
     private val copies = mutableListOf<Unit>()
     private val corbeilles = mutableListOf<Unit>()
     private val suppressions = mutableListOf<Unit>()
@@ -182,7 +187,7 @@ class EditeurTest {
                         gestes = GestesDEcriture(
                             dicter = { dictees += Unit },
                             insererUnLien = { insertionsDeLien += Unit },
-                            basculerListeACocher = { listesACocher += Unit },
+                            mettreEnForme = { gestesDeMiseEnForme += it },
                             basculerCase = { casesBasculees += it },
                             annuler = { annulations += Unit },
                             retablir = { retablissements += Unit },
@@ -194,9 +199,12 @@ class EditeurTest {
                         onArchiver = { archivages += it },
                         feuilles = FeuillesDeLaFiche(
                             couleur = { couleurs += Unit },
+                            etiquettes = { etiquettes += Unit },
                             dureeDeVie = {},
                             partageScelle = {},
                             versions = { versionsOuvertes += Unit },
+                            dupliquer = { duplications += Unit },
+                            imprimer = { impressions += Unit },
                         ),
                         onExporter = { exports += Unit },
                         onCopier = { copies += Unit },
@@ -561,7 +569,7 @@ class EditeurTest {
         poser(noteChargee())
         regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
         regle.onNodeWithText(texte(R.string.note_editor_menu_checklist)).performClick()
-        assertThat(listesACocher).hasSize(1)
+        assertThat(gestesDeMiseEnForme).containsExactly(GesteDeMiseEnForme.CASE)
 
         poser(noteChargee(corps = "A paragraph."), lecture = true)
         regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
@@ -591,6 +599,34 @@ class EditeurTest {
         poser(noteChargee(corps = "A paragraph.").copy(peutAnnuler = true), lecture = true)
         annuler().assertDoesNotExist()
         retablir().assertDoesNotExist()
+    }
+
+    /**
+     * D-058 (3.7.0): the formatting buttons pass their gesture up — the checklist's is the menu entry's —;
+     * greyed while the title is being written, as they write into the body; absent while reading.
+     */
+    @Test
+    fun the_formatting_buttons_pass_their_gesture_up_and_rest_while_the_title_is_written() {
+        val boutons = listOf(
+            R.string.note_editor_format_bold to GesteDeMiseEnForme.GRAS,
+            R.string.note_editor_format_italic to GesteDeMiseEnForme.ITALIQUE,
+            R.string.note_editor_format_heading to GesteDeMiseEnForme.TITRE,
+            R.string.note_editor_format_bullets to GesteDeMiseEnForme.LISTE,
+            R.string.note_editor_menu_checklist to GesteDeMiseEnForme.CASE,
+        )
+        val bouton = { libelle: Int -> regle.onNodeWithContentDescription(texte(libelle)) }
+
+        poser(noteChargee())
+        boutons.forEach { (libelle, _) -> bouton(libelle).performScrollTo().performClick() }
+        assertThat(gestesDeMiseEnForme).containsExactlyElementsIn(boutons.map { it.second }).inOrder()
+
+        champDuTitre().performSemanticsAction(SemanticsActions.RequestFocus)
+        boutons.forEach { (libelle, _) -> bouton(libelle).assertIsNotEnabled() }
+        // Undo and Redo still follow the history: the title has one too.
+        regle.onNodeWithContentDescription(texte(R.string.common_undo)).assertExists()
+
+        poser(noteChargee(corps = "A paragraph."), lecture = true)
+        boutons.forEach { (libelle, _) -> bouton(libelle).assertDoesNotExist() }
     }
 
     // ------------------------------------------------------------- le menu de débordement
@@ -641,9 +677,12 @@ class EditeurTest {
         poser(noteChargee())
 
         listOf(
+            R.string.note_editor_menu_tags,
             R.string.note_versions,
+            R.string.note_editor_menu_duplicate,
             R.string.note_editor_menu_move,
             R.string.note_editor_menu_export,
+            R.string.note_editor_menu_print,
             R.string.note_editor_menu_copy_markdown,
             R.string.note_editor_menu_trash,
             R.string.trash_delete_forever,
@@ -654,9 +693,12 @@ class EditeurTest {
             regle.waitForIdle()
         }
 
+        assertThat(etiquettes).hasSize(1)
         assertThat(versionsOuvertes).hasSize(1)
+        assertThat(duplications).hasSize(1)
         assertThat(deplacements).hasSize(1)
         assertThat(exports).hasSize(1)
+        assertThat(impressions).hasSize(1)
         assertThat(copies).hasSize(1)
         assertThat(corbeilles).hasSize(1)
         assertThat(suppressions).hasSize(1)
@@ -676,6 +718,29 @@ class EditeurTest {
         regle.onNodeWithText(texte(R.string.note_editor_menu_export)).assertDoesNotExist()
         // D-057: nor any versions — it keeps none.
         regle.onNodeWithText(texte(R.string.note_versions)).assertDoesNotExist()
+        // D-059: nor a copy — it would outlive what was asked of the note.
+        regle.onNodeWithText(texte(R.string.note_editor_menu_duplicate)).assertDoesNotExist()
+        // D-060: nor printed — a sheet of paper outlives any lifetime.
+        regle.onNodeWithText(texte(R.string.note_editor_menu_print)).assertDoesNotExist()
+    }
+
+    /**
+     * D-061: a vault note offers no Tags — they would stay in clear, outside the vault's envelope. The
+     * witness first: the same note in an ordinary folder offers them.
+     */
+    @Test
+    fun a_vault_note_offers_no_tags() {
+        poser(noteChargee())
+        regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_tags)).assertExists()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_color)).performClick()
+        regle.waitForIdle()
+
+        val etat = noteChargee()
+        poser(etat.copy(folder = dossier().copy(vault = VaultDescriptor(VaultMode.PIN, failedAttempts = 0))))
+        regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_color)).assertExists()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_tags)).assertDoesNotExist()
     }
 
     // ------------------------------------------------------------------ le panneau de liens

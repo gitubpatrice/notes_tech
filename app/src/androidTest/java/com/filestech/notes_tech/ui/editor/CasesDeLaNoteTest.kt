@@ -15,6 +15,7 @@ import com.filestech.notes_tech.data.repository.FoldersRepository
 import com.filestech.notes_tech.data.repository.LinksRepository
 import com.filestech.notes_tech.data.repository.NotesRepository
 import com.filestech.notes_tech.data.repository.VersionsDeNotes
+import com.filestech.notes_tech.domain.model.DureeDeVie
 import com.filestech.notes_tech.security.clipboard.SensitiveClipboard
 import com.filestech.notes_tech.security.vault.FolderVaultService
 import com.filestech.notes_tech.ui.navigation.Destination
@@ -41,7 +42,9 @@ import javax.inject.Inject
 /**
  * The checklists of 3.5.0 through the real editor ViewModel, the real repositories and a passphrase vault
  * sealed for real: a box ticked from the reading (D-047), the menu's checklist (D-048), Enter continuing
- * a list (D-049) — each written into the note and SAVED, a vault note's encrypted like a keystroke.
+ * a list (D-049) — each written into the note and SAVED, a vault note's encrypted like a keystroke. Since
+ * 3.7.0, the other gestures that write a note from the editor: the formatting bar (D-058) and "Duplicate"
+ * (D-059).
  *
  * The rules themselves are tested on the JVM (`TaskBoxesTest`, `ListesDeMarkdownTest`); this class checks
  * that the ViewModel applies them and that what it writes reaches the database.
@@ -156,7 +159,7 @@ class CasesDeLaNoteTest {
 
         withContext(Dispatchers.Main) {
             editeur.onContentChange(TextFieldValue("Lait", TextRange(4)))
-            editeur.basculerListeACocher()
+            editeur.mettreEnForme(GesteDeMiseEnForme.CASE)
         }
         assertThat(editeur.state.value.content.text).isEqualTo("- [ ] Lait")
         assertThat(editeur.state.value.content.selection).isEqualTo(TextRange(10))
@@ -169,6 +172,130 @@ class CasesDeLaNoteTest {
         assertThat(editeur.state.value.content.text).isEqualTo("- [ ] Lait\n- [ ] ")
         assertThat(editeur.state.value.content.selection).isEqualTo(TextRange(17))
         attendreLeContenu(note, "- [ ] Lait\n- [ ] ")
+    }
+
+    /** D-058 (3.7.0): a formatting button writes into the note, is saved, and one Undo takes it back alone. */
+    @Test
+    fun a_formatting_button_writes_into_the_note_and_is_undone_alone(): Unit = runBlocking {
+        val note = noteOrdinaire("Lait")
+        val editeur = ouvrir(note)
+
+        withContext(Dispatchers.Main) {
+            editeur.onContentChange(TextFieldValue("Lait", TextRange(4)))
+            editeur.mettreEnForme(GesteDeMiseEnForme.GRAS)
+            editeur.saveNow()
+        }
+        assertThat(editeur.state.value.content.text).isEqualTo("**Lait**")
+        attendreLeContenu(note, "**Lait**")
+
+        withContext(Dispatchers.Main) { editeur.annuler() }
+        assertThat(editeur.state.value.content.text).isEqualTo("Lait")
+    }
+
+    /**
+     * D-059 (3.7.0): "Duplicate" copies the text ON SCREEN — not saved yet — into the same folder, under the
+     * title it is given, and asks the screen to open the copy.
+     */
+    @Test
+    fun duplicate_copies_the_text_on_screen_and_opens_the_copy(): Unit = runBlocking {
+        val note = noteOrdinaire("Lait")
+        val editeur = ouvrir(note)
+
+        withContext(Dispatchers.Main) {
+            editeur.onContentChange(TextFieldValue("Lait\nPain", TextRange(9)))
+            editeur.copieDeLaNote.dupliquer { "$it (copy)" }
+        }
+        val copie = withTimeout(ATTENTE_MS) { editeur.action.first { it.aOuvrir != null } }.aOuvrir!!
+
+        val lue = notes.find(copie)!!
+        assertThat(copie).isNotEqualTo(note)
+        assertThat(lue.title).isEqualTo("Courses $suffixe (copy)")
+        assertThat(lue.content).isEqualTo("Lait\nPain")
+        assertThat(lue.folderId).isEqualTo(notes.find(note)!!.folderId)
+    }
+
+    /** In a vault, the copy is sealed as it is written — and reads back as the original. */
+    @Test
+    fun a_vault_note_s_copy_is_sealed(): Unit = runBlocking {
+        val note = noteDeCoffre(LISTE)
+        val editeur = ouvrir(note)
+
+        withContext(Dispatchers.Main) { editeur.copieDeLaNote.dupliquer { "$it (copy)" } }
+        val copie = withTimeout(ATTENTE_MS) { editeur.action.first { it.aOuvrir != null } }.aOuvrir!!
+
+        assertThat(notes.find(copie)!!.isLocked).isTrue()
+        assertThat(texteRelu(copie)).isEqualTo(LISTE)
+    }
+
+    /** A note with a lifetime is never copied: the second lock, behind the menu that hides the entry. */
+    @Test
+    fun a_note_with_a_lifetime_is_not_copied(): Unit = runBlocking {
+        val note = noteOrdinaire("Lait")
+        val editeur = ouvrir(note)
+        withContext(Dispatchers.Main) { editeur.setLifetime(DureeDeVie.UN_JOUR) }
+        // Its outcome is posted after the state: once it is there, the note on screen carries its lifetime.
+        withTimeout(ATTENTE_MS) { editeur.action.first { it.dureeDeVie != null } }
+        assertThat(editeur.state.value.note?.expiresAt).isNotNull()
+        val dossier = notes.find(note)!!.folderId
+        val avant = notes.listAllAlive().count { it.folderId == dossier }
+
+        withContext(Dispatchers.Main) { editeur.copieDeLaNote.dupliquer { "$it (copy)" } }
+
+        // Refused before anything is launched: nothing to wait for.
+        assertThat(editeur.action.value.aOuvrir).isNull()
+        assertThat(editeur.action.value.enCours).isFalse()
+        assertThat(notes.listAllAlive().count { it.folderId == dossier }).isEqualTo(avant)
+    }
+
+    /**
+     * D-061 (3.7.0): tags changed, then the editor closed at once — its closing save, whose snapshot was taken
+     * before the tags were written, queued behind them on the lock. 🔴 It writes the text, and must not write
+     * the old tags back: `enregistrer` reads them from the state inside the lock. With `courant`'s, this fails.
+     */
+    @Test
+    fun tags_changed_just_before_closing_are_kept_by_the_closing_save(): Unit = runBlocking {
+        val note = noteOrdinaire("Lait")
+        val editeur = ouvrir(note)
+
+        withContext(Dispatchers.Main) {
+            editeur.onContentChange(TextFieldValue("Lait\nPain", TextRange(9)))
+            editeur.etiquettesDeLaNote.changer(listOf("courses-$suffixe"))
+            editeur.saveNow()
+        }
+        attendreLeContenu(note, "Lait\nPain")
+
+        assertThat(notes.find(note)!!.tags).containsExactly("courses-$suffixe")
+        assertThat(editeur.state.value.note?.tags).containsExactly("courses-$suffixe")
+    }
+
+    /** A vault note's tags are never written: they would stay in clear, outside the vault's envelope. */
+    @Test
+    fun a_vault_note_gets_no_tags(): Unit = runBlocking {
+        val note = noteDeCoffre(LISTE)
+        val editeur = ouvrir(note)
+
+        withContext(Dispatchers.Main) { editeur.etiquettesDeLaNote.changer(listOf("medical")) }
+
+        // Refused before anything is launched: nothing to wait for.
+        assertThat(editeur.action.value.enCours).isFalse()
+        assertThat(notes.find(note)!!.tags).isEmpty()
+    }
+
+    /** The suggestions: the tags other notes show — never those a sealed note carries, which its card hides. */
+    @Test
+    fun the_suggestions_hold_the_tags_lists_show_and_not_a_sealed_note_s(): Unit = runBlocking {
+        val dossier = folders.create("Plain $suffixe").id.also { dossiers += it }
+        notes.create(folderId = dossier, title = "A", content = "a", tags = listOf("visible-$suffixe"))
+        val coffre = folders.create("Vault $suffixe").id.also { dossiers += it }
+        vaults.createPassphraseVault(coffre, PHRASE)
+        val scellee = notes.create(folderId = coffre, title = "B", content = "b", tags = listOf("hidden-$suffixe"))
+        assertThat(notes.find(scellee.id)!!.isLocked).isTrue()
+        val editeur = ouvrir(noteOrdinaire("Lait"))
+
+        val enUsage = editeur.etiquettesDeLaNote.enUsage()
+
+        assertThat(enUsage).contains("visible-$suffixe")
+        assertThat(enUsage).doesNotContain("hidden-$suffixe")
     }
 
     private suspend fun noteOrdinaire(contenu: String): String {

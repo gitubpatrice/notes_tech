@@ -26,7 +26,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.repeatOnLifecycle
 import com.filestech.notes_tech.R
 import com.filestech.notes_tech.domain.model.Folder
@@ -309,7 +308,7 @@ fun HomeRoute(
                 // 🔴 Dropped once the list is no longer the screen in front (3.2.1): a second tap
                 // during the editor's opening transition created a second, empty note. The tap
                 // that comes while the creation runs is dropped by the ViewModel.
-                onNewNote = dropUnlessResumed { homeViewModel.createNote() },
+                onNewNote = nouvelleNoteAuPremierPlan(homeViewModel),
                 onOpenDrawer = { portee.launch { drawerState.open() } },
                 onQuitterLArchive = homeViewModel::quitterLArchive,
                 onOpenSearch = onOpenSearch,
@@ -317,7 +316,7 @@ fun HomeRoute(
                 onOpenAbout = onOpenAbout,
                 onOpenSealedNote = ouvrirUneNoteScellee,
                 onDismissVaultLostBanner = homeViewModel::dismissVaultLostBanner,
-                onFiltreCouleur = homeViewModel::onFiltreCouleur,
+                filtres = FiltresDeLaListe(homeViewModel::onFiltreCouleur, homeViewModel::onFiltreEtiquette),
             )
         }
 
@@ -518,6 +517,22 @@ fun HomeRoute(
                     portee.launch { snackbars.showSnackbar(message) }
                 },
             )
+        }
+    }
+}
+
+/**
+ * "New note", empty or from a template (3.7.0, D-059), **dropped once the list is no longer the screen in
+ * front** — what `dropUnlessResumed` did for the button alone (3.2.1: a second tap during the editor's
+ * opening transition created a second, empty note). `dropUnlessResumed` takes no argument; this is the same
+ * test, with the template.
+ */
+@Composable
+private fun nouvelleNoteAuPremierPlan(homeViewModel: HomeViewModel): (NoteDeModele?) -> Unit {
+    val cycleDeVie = LocalLifecycleOwner.current.lifecycle
+    return remember(cycleDeVie, homeViewModel) {
+        { modele ->
+            if (cycleDeVie.currentState.isAtLeast(Lifecycle.State.RESUMED)) homeViewModel.createNote(modele)
         }
     }
 }

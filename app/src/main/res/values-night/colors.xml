@@ -9,4 +9,8 @@
       affiche du blanc dans les deux thèmes.
     -->
     <color name="splash_background">#0D1117</color>
+
+    <!-- 3.7.0 (D-062): the home-screen widget — the app's dark surface and text (`Theme.kt`). -->
+    <color name="widget_fond">#161B22</color>
+    <color name="widget_texte">#E6EDF3</color>
 </resources>

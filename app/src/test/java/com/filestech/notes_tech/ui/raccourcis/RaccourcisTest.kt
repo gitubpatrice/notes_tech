@@ -21,6 +21,12 @@ class RaccourcisTest {
     }
 
     @Test
+    fun `the quick actions keep the ids of the shortcuts already pinned, in the shortcuts' order`() {
+        // A pinned shortcut is found again by its id: a new one would leave it dead on the home screen.
+        assertThat(ActionRapide.entries.map { it.id }).containsExactly("nouvelle_note", "dictee", "depot").inOrder()
+    }
+
+    @Test
     fun `a request is carried out once`() {
         enAttente.deposer(Raccourci.DICTEE)
 

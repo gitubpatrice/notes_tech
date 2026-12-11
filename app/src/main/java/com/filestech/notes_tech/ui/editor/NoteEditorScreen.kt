@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Resources
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
@@ -44,15 +45,18 @@ import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.EnhancedEncryption
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.FileCopy
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Unarchive
 import androidx.compose.material3.CircularProgressIndicator
@@ -84,6 +88,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.Layout
@@ -119,6 +124,9 @@ import com.filestech.notes_tech.ui.common.displayName
 import com.filestech.notes_tech.ui.common.ouvrirUnLienExterne
 import com.filestech.notes_tech.ui.common.partagerUnFichier
 import com.filestech.notes_tech.ui.common.rememberNoteDateFormatter
+import com.filestech.notes_tech.ui.impression.NoteAImprimer
+import com.filestech.notes_tech.ui.impression.impressionPossible
+import com.filestech.notes_tech.ui.impression.imprimer
 import com.filestech.notes_tech.ui.secure.SaisieDeCoffre
 import com.filestech.notes_tech.ui.secure.SecureWindowGuard
 import com.filestech.notes_tech.ui.theme.CouleursDeNote
@@ -127,7 +135,22 @@ import com.filestech.notes_tech.ui.vault.UnlockVaultSheet
 import com.filestech.notes_tech.ui.voice.SurcoucheDeDictee
 import com.filestech.notes_tech.ui.voice.rememberControleurDeDictee
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+
+/**
+ * D-060 (3.7.0): "Print / PDF" on the note [etat] holds when tapped — `null` on a device that prints nothing.
+ * [NoteAImprimer.de] refuses a note not shown, or with a lifetime.
+ */
+@Composable
+private fun rememberImpression(etat: StateFlow<EditorUiState>): (() -> Unit)? {
+    val activite = LocalActivity.current
+    return remember(activite, etat) {
+        activite?.takeIf(::impressionPossible)?.let { ecran ->
+            { NoteAImprimer.de(etat.value)?.let { imprimer(ecran, it) } }
+        }
+    }
+}
 
 /**
  * L'éditeur d'une note.
@@ -191,6 +214,7 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
 
     var deplacementOuvert by rememberSaveable { mutableStateOf(false) }
     var couleurOuverte by rememberSaveable { mutableStateOf(false) }
+    var etiquettesOuvertes by rememberSaveable { mutableStateOf(false) }
     var dureeDeVieOuverte by rememberSaveable { mutableStateOf(false) }
     var partageScelleOuvert by rememberSaveable { mutableStateOf(false) }
     var suppressionDemandee by rememberSaveable { mutableStateOf(false) }
@@ -266,6 +290,7 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
     LaunchedEffect(noteLisible) {
         if (!noteLisible) {
             couleurOuverte = false
+            etiquettesOuvertes = false
             dureeDeVieOuverte = false
             partageScelleOuvert = false
             suppressionDemandee = false
@@ -306,6 +331,9 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
             },
             onDismiss = { couleurOuverte = false },
         )
+    }
+    EtiquettesDeLEditeur(etiquettesOuvertes, state, action, viewModel.etiquettesDeLaNote) {
+        etiquettesOuvertes = false
     }
 
     // The trash's own question, word for word, as from the list's long press.
@@ -463,7 +491,7 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
             gestes = GestesDEcriture(
                 dicter = dictee.demarrer,
                 insererUnLien = { autocompletionOuverte = true },
-                basculerListeACocher = viewModel::basculerListeACocher,
+                mettreEnForme = viewModel::mettreEnForme,
                 basculerCase = viewModel::basculerCase,
                 annuler = viewModel::annuler,
                 retablir = viewModel::retablir,
@@ -475,9 +503,16 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
             onArchiver = viewModel::setArchived,
             feuilles = FeuillesDeLaFiche(
                 couleur = { couleurOuverte = true },
+                etiquettes = { etiquettesOuvertes = true },
                 dureeDeVie = { dureeDeVieOuverte = true },
                 partageScelle = { partageScelleOuvert = true },
                 versions = viewModel.versionsDeLaNote::ouvrir,
+                dupliquer = {
+                    viewModel.copieDeLaNote.dupliquer { titre ->
+                        ressources.getString(R.string.note_duplicate_title, titre)
+                    }
+                },
+                imprimer = rememberImpression(viewModel.state),
             ),
             onExporter = { viewModel.exporterLaNote(libelleBoiteDeReception, mentionDeCoffre) },
             onCopier = {
@@ -524,14 +559,15 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
 /**
  * The gestures that WRITE into the note's body: from the writing bar and its menu, the microphone, the
  * `[[Title]]` link, and since 3.5.0 the checklist (D-048); from the reading, a task box turned over, given
- * its `[`'s offset in the note (D-047); since 3.7.0, Undo and Redo (D-056). Grouped as [FeuillesDeLaFiche]
+ * its `[`'s offset in the note (D-047); since 3.7.0, Undo and Redo (D-056), and the formatting bar (D-058),
+ * whose checklist button is the menu entry's gesture. Grouped as [FeuillesDeLaFiche]
  * groups the card's sheets, which keeps the screen under detekt's parameter threshold. No default anywhere:
  * an entry wired to `{}` would be a dead button that compiles.
  */
 data class GestesDEcriture(
     val dicter: () -> Unit,
     val insererUnLien: () -> Unit,
-    val basculerListeACocher: () -> Unit,
+    val mettreEnForme: (GesteDeMiseEnForme) -> Unit,
     val basculerCase: (position: Int) -> Unit,
     val annuler: () -> Unit,
     val retablir: () -> Unit,
@@ -606,6 +642,9 @@ fun NoteEditorScreen(
     // Since 3.3.0 a note that OPENS to be written gets them too ([ecrireALOuverture]) — until then it
     // opened with nothing focused. Taken by the body field once it is there (see `ChampDuCorps`).
     var focaliserLeCorps by remember { mutableStateOf(false) }
+    // D-058: the formatting buttons write into the body — greyed while the title is being written. Started
+    // again with each side: the title field is not there while reading, and says nothing when it goes.
+    var titreFocalise by remember(lecture) { mutableStateOf(false) }
     val noteOuverte = state.note != null && state.lockedVault == null && state.loadError == null && !state.loading
     // The same two steps as the "Edit" button below: the cursor at the END — a note created from a
     // `[[Title]]` has a title and an empty body, a note opened by "Edit" goes on being written —, then
@@ -818,7 +857,7 @@ fun NoteEditorScreen(
                                 null
                             } else {
                                 {
-                                    gestes.basculerListeACocher()
+                                    gestes.mettreEnForme(GesteDeMiseEnForme.CASE)
                                     focaliserLeCorps = true
                                 }
                             },
@@ -835,14 +874,20 @@ fun NoteEditorScreen(
                             archivee = note.archived,
                             onArchiver = { onArchiver(!note.archived) },
                             onCouleur = feuilles.couleur,
+                            // D-061: never on a vault note — its tags would stay in clear, outside the vault.
+                            onEtiquettes = feuilles.etiquettes.takeIf { EtiquettesDeLaNote.permises(state) },
                             onDureeDeVie = feuilles.dureeDeVie,
                             onPartagerScellee = feuilles.partageScelle,
                             // D-057: a note with a lifetime keeps no versions — nothing to show.
                             onVersions = feuilles.versions.takeIf { note.expiresAt == null && !note.readOnce },
+                            // D-059: nor copied — the copy would outlive what was asked of the note.
+                            onDupliquer = feuilles.dupliquer.takeIf { note.expiresAt == null && !note.readOnce },
                             // Audit 2026-12-06, P-2: a note with a lifetime is never exported (D-043) —
                             // its plain copy would outlive the erasing. The archive and the backup leave it
                             // out already; the view model refuses too.
                             onExporter = onExporter.takeIf { note.expiresAt == null && !note.readOnce },
+                            // D-060: nor printed — a sheet of paper outlives any lifetime.
+                            onImprimer = feuilles.imprimer?.takeIf { note.expiresAt == null && !note.readOnce },
                             onCopier = onCopier,
                             onCorbeille = onCorbeille,
                             onSupprimerDefinitivement = onSupprimerDefinitivement,
@@ -920,7 +965,7 @@ fun NoteEditorScreen(
                 // the panel, the three scroll together — see `MiseEnPageDeLEditeur`.
                 else -> CompositionLocalProvider(LocalSurlignage provides surlignage) {
                     MiseEnPageDeLEditeur(
-                        enTete = { EnTeteDeLEditeur(state, onTitreChange, lecture) },
+                        enTete = { EnTeteDeLEditeur(state, onTitreChange, lecture) { titreFocalise = it } },
                         pied = {
                             Column {
                                 PiedDeLEditeur(liens, onOuvrirNote, onLienFantome)
@@ -934,6 +979,13 @@ fun NoteEditorScreen(
                                         peutRetablir = state.peutRetablir,
                                         onAnnuler = gestes.annuler,
                                         onRetablir = gestes.retablir,
+                                        formatage = !titreFocalise,
+                                        // As the menu's checklist: the body keeps — or gets back — the
+                                        // focus and the keyboard, to write on in the format chosen.
+                                        onMettreEnForme = { geste ->
+                                            gestes.mettreEnForme(geste)
+                                            focaliserLeCorps = true
+                                        },
                                     )
                                 }
                             }
@@ -1102,7 +1154,12 @@ private val HAUTEUR_DU_BOUTON_MODIFIER = 80.dp
  * [MiseEnPageDeLEditeur].
  */
 @Composable
-private fun EnTeteDeLEditeur(state: EditorUiState, onTitreChange: (TextFieldValue) -> Unit, lecture: Boolean) {
+private fun EnTeteDeLEditeur(
+    state: EditorUiState,
+    onTitreChange: (TextFieldValue) -> Unit,
+    lecture: Boolean,
+    onFocusDuTitre: (Boolean) -> Unit,
+) {
     Column(Modifier.fillMaxWidth()) {
         if (state.saveFailed) BanniereEchecEnregistrement(state.saveFailureReason)
         // While reading, the title is on the note's card itself — see [FicheDeLecture].
@@ -1163,7 +1220,7 @@ private fun EnTeteDeLEditeur(state: EditorUiState, onTitreChange: (TextFieldValu
             singleLine = true,
             visualTransformation = surlignageDuChamp(CleDuTitre),
             colors = champSansDecor(),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().onFocusChanged { onFocusDuTitre(it.isFocused) },
         )
     }
 }
@@ -1347,6 +1404,12 @@ internal fun IssueDUneAction(
                     // D-057: the note's text is as it was — say the restore did not happen.
                     ActionDEditeur.OrigineDErreur.VERSIONS ->
                         ressources.getString(R.string.note_versions_restore_failed, phrase)
+                    // D-059: no copy was written — the note on screen is the original.
+                    ActionDEditeur.OrigineDErreur.DUPLICATION ->
+                        ressources.getString(R.string.note_duplicate_failed, phrase)
+                    // D-061: the sheet closed to show it — the note keeps the tags it had.
+                    ActionDEditeur.OrigineDErreur.ETIQUETTES ->
+                        ressources.getString(R.string.note_tags_failed, phrase)
                     ActionDEditeur.OrigineDErreur.CORBEILLE,
                     ActionDEditeur.OrigineDErreur.SUPPRESSION,
                     ActionDEditeur.OrigineDErreur.COPIE,
@@ -1490,12 +1553,18 @@ private fun MenuDeDebordement(
     archivee: Boolean,
     onArchiver: () -> Unit,
     onCouleur: () -> Unit,
+    /** D-061 (3.7.0): `null` for a vault note, which has no tags. */
+    onEtiquettes: (() -> Unit)?,
     onDureeDeVie: () -> Unit,
     onPartagerScellee: () -> Unit,
     /** D-057 (3.7.0): `null` for a note with a lifetime, which keeps no versions. */
     onVersions: (() -> Unit)?,
+    /** D-059 (3.7.0): `null` for a note with a lifetime, never copied. */
+    onDupliquer: (() -> Unit)?,
     /** `null` for a note with a lifetime: never exported (D-043; audit 2026-12-06, P-2). */
     onExporter: (() -> Unit)?,
+    /** D-060 (3.7.0): `null` for a note with a lifetime, and on a device that prints nothing. */
+    onImprimer: (() -> Unit)?,
     onCopier: () -> Unit,
     onCorbeille: () -> Unit,
     onSupprimerDefinitivement: () -> Unit,
@@ -1584,6 +1653,17 @@ private fun MenuDeDebordement(
                 onCouleur()
             },
         )
+        // D-061 (3.7.0): next to the colour — both are about the note's card, and both filter the list.
+        if (onEtiquettes != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.note_editor_menu_tags)) },
+                leadingIcon = { Icon(Icons.Outlined.Tag, contentDescription = null) },
+                onClick = {
+                    ouvert = false
+                    onEtiquettes()
+                },
+            )
+        }
         // The info panel sits with pin and favourite: all three are about the note's record card,
         // not about its text — reading the dates or the word count is not an editing gesture.
         DropdownMenuItem(
@@ -1602,6 +1682,17 @@ private fun MenuDeDebordement(
                 onClick = {
                     ouvert = false
                     onVersions()
+                },
+            )
+        }
+        // D-059 (3.7.0): a copy to fill in, in the same folder — the note kept as one's own template.
+        if (onDupliquer != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.note_editor_menu_duplicate)) },
+                leadingIcon = { Icon(Icons.Outlined.FileCopy, contentDescription = null) },
+                onClick = {
+                    ouvert = false
+                    onDupliquer()
                 },
             )
         }
@@ -1640,6 +1731,17 @@ private fun MenuDeDebordement(
                 onClick = {
                     ouvert = false
                     onExporter()
+                },
+            )
+        }
+        // D-060 (3.7.0): after the export, the note as a document again — on paper, or a PDF.
+        if (onImprimer != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.note_editor_menu_print)) },
+                leadingIcon = { Icon(Icons.Outlined.Print, contentDescription = null) },
+                onClick = {
+                    ouvert = false
+                    onImprimer()
                 },
             )
         }

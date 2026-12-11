@@ -1,0 +1,1 @@
+New: tags and a tag filter; note templates and Duplicate; a formatting bar with Undo and Redo; print or save as PDF; the last 20 versions of a note; a color filter; export of the selected notes; a home-screen widget; titles shown in an open vault (a setting, off by default). Fixes from a full security audit. Still no Internet permission: the same four permissions.

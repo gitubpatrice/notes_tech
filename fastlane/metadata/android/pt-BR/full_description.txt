@@ -27,6 +27,7 @@ Notes Tech: aplicativo de anotações em Markdown 100% local, com dados criptogr
 • Envio rápido: escreva sem desbloquear o aplicativo, usando um bloco nas Configurações rápidas ou os atalhos do ícone do aplicativo
 • O teclado é instruído a não aprender o conteúdo digitado
 • Cada nota tem uma cor em tom pastel nas listas; nas notas armazenadas em um cofre, a cor só aparece enquanto ele estiver aberto
+• Tags e filtro por tag, modelos de notas, barra de formatação com Desfazer e Refazer, as últimas 20 versões de uma nota, impressão ou PDF, widget para a tela inicial
 • Links de retorno (backlinks) no formato <code>[[Title]]</code>, com preenchimento automático e painel “Notas que apontam para esta nota”
 • Pesquisa instantânea com FTS5, busca dentro da nota com resultados destacados e opções de ordenação configuráveis
 • Exportação em Markdown: uma nota por vez ou em um arquivo ZIP (com metadados YAML no cabeçalho, compatível com Obsidian e Logseq)

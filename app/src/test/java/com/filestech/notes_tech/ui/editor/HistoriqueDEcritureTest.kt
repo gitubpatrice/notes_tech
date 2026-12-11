@@ -80,6 +80,28 @@ class HistoriqueDEcritureTest {
         assertThat(corps.text).isEqualTo("Hello")
     }
 
+    /**
+     * D-058: the bold button's `****`, pressed right after a word, goes on from it within the second —
+     * joined, one Undo took the word with it. A step noted `isolee` joins nothing, and nothing joins it.
+     */
+    @Test
+    fun `a step noted alone is never joined, before or after`() {
+        frapper("mot")
+        instant += 100
+        val marques = TextFieldValue("mot**", TextRange(5))
+        historique.noter(Champ.CORPS, corps, marques, instant, isolee = true)
+        corps = marques
+        // Goes on from it, within the second, no space: would join an ordinary step.
+        frapper("x")
+
+        annuler()
+        assertThat(corps.text).isEqualTo("mot**")
+        annuler()
+        assertThat(corps.text).isEqualTo("mot")
+        annuler()
+        assertThat(corps.text).isEmpty()
+    }
+
     @Test
     fun `a run of Backspace is one step, and undoing it puts the word back`() {
         frapper("Hello")

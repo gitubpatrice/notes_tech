@@ -10,7 +10,7 @@ import com.filestech.notes_tech.R
 import com.filestech.notes_tech.domain.model.Folder
 import com.filestech.notes_tech.domain.model.VaultDescriptor
 import com.filestech.notes_tech.domain.model.VaultMode
-import com.filestech.notes_tech.ui.seuleLaPoigneeEstSansNom
+import com.filestech.notes_tech.ui.aucunActionnableDeLaFeuilleNEstSansNom
 import com.filestech.notes_tech.ui.theme.NotesTechTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -144,26 +144,24 @@ class FeuilleDeDeplacementTest {
     // ── Ce que l'écran dit de lui-même ────────────────────────────────────────────────────────────
 
     /**
-     * ⚠️ Aucun élément actionnable sans nom, **sauf la poignée de material3**.
+     * ⚠️ Aucun élément actionnable sans nom.
      *
      * L'icône de cadenas est décorative (`contentDescription = null`) : c'est le texte qui doit
      * porter l'information. Un balayage propre ici veut donc dire que chaque ligne est nommée par le
      * nom de son dossier — et non par une icône muette.
      *
-     * ⚠️⚠️ **L'exception n'affaiblit pas l'instrument.** `BottomSheetDefaults.DragHandle` pose deux
-     * nœuds jumeaux, dont un porte `OnLongClick` **seul** et n'est donc pas nommable depuis
-     * l'appelant ; le raisonnement complet est dans `AutocompletionTest`. Elle est ancrée sur la
-     * poignée **mesurée** — le seul nœud de cette feuille qui porte `Dismiss` — et l'assertion reste
-     * un `containsExactly` : tout autre actionnable muet la fait tomber.
+     * Jusqu'à material3 1.4, la poignée de la feuille laissait un nœud jumeau muet, seule exception
+     * admise ; avec material3 1.5.0, plus aucun nœud muet (2026-12-11,
+     * `aucunActionnableDeLaFeuilleNEstSansNom`).
      *
      * ✅ Effet de bord utile : ce cas **mesure** que la poignée est bien là. C'est ce que la ligne
      * `sheet_handle.dart` affirmait sans le vérifier autrement que par la lecture des sept appels.
      */
     @Test
-    fun aucun_element_actionnable_n_est_sans_nom_sauf_la_poignee_de_material3() {
+    fun aucun_element_actionnable_n_est_sans_nom() {
         poser(dossiers = listOf(COFFRE, COURSES), dossierActuel = null)
 
-        regle.seuleLaPoigneeEstSansNom()
+        regle.aucunActionnableDeLaFeuilleNEstSansNom()
     }
 
     private companion object {

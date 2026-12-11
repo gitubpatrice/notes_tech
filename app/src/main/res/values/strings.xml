@@ -155,6 +155,7 @@
     <string name="note_editor_tooltip_dictate">Voice dictation</string>
     <string name="note_editor_tooltip_done">Done</string>
     <string name="note_editor_menu_export">Export to Markdown</string>
+    <string name="note_editor_menu_print">Print or save as PDF</string>
     <string name="note_editor_menu_trash">Move to trash</string>
     <string name="note_editor_backlinks">Notes linking here</string>
     <string name="note_editor_backlink_dangling">Link to non-existing note: %1$s</string>
@@ -177,10 +178,24 @@
     <string name="note_versions_failed">The versions could not be read.</string>
     <string name="note_versions_restored">Version restored — the previous text is among the versions.</string>
     <string name="note_versions_restore_failed">Version not restored: %1$s</string>
+    <string name="note_editor_menu_duplicate">Duplicate</string>
+    <string name="note_duplicate_title">%1$s (copy)</string>
+    <string name="note_duplicate_failed">Note not duplicated: %1$s</string>
+    <string name="note_tags_title">Tags</string>
+    <string name="note_tags_none">No tags yet. They show in the list of notes, which can be filtered by tag.</string>
+    <string name="note_tags_add">Add tags, separated by commas</string>
+    <string name="note_tags_add_button">Add</string>
+    <string name="note_tags_in_use">Used in other notes</string>
+    <string name="note_tags_remove">Remove the tag %1$s</string>
+    <string name="note_tags_failed">Tags not saved: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Note moved to trash</string>
     <string name="common_undo">Undo</string>
     <string name="note_editor_redo">Redo</string>
+    <string name="note_editor_format_bold">Bold</string>
+    <string name="note_editor_format_italic">Italic</string>
+    <string name="note_editor_format_heading">Heading</string>
+    <string name="note_editor_format_bullets">Bulleted list</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archive</string>
     <string name="archive_title">Archive</string>
@@ -239,6 +254,7 @@
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
     <string name="note_editor_menu_color">Color</string>
+    <string name="note_editor_menu_tags">Tags</string>
     <string name="note_color_title">Note color</string>
     <string name="note_color_vault_hint">Shown in the list only while the vault is open.</string>
     <string name="note_color_none">No color</string>
@@ -255,6 +271,12 @@
     <string name="home_filter_active">Color: %1$s</string>
     <string name="home_filter_clear">Remove the color filter</string>
     <string name="home_filter_empty">No note of this color</string>
+    <string name="home_filter_tag">Filter by tag</string>
+    <string name="home_filter_tag_all">All tags</string>
+    <string name="home_filter_tag_none">No tags yet. To add one, open a note and choose Tags in its menu.</string>
+    <string name="home_filter_tag_active">Tag: %1$s</string>
+    <string name="home_filter_tag_clear">Remove the tag filter</string>
+    <string name="home_filter_tag_empty">No note with this tag</string>
     <string name="note_editor_move_failed">Move failed: %1$s</string>
     <string name="note_editor_exit_vault_title">Move note out of vault?</string>
     <string name="note_editor_exit_vault_body">The content will be decrypted and stored in cleartext in the database, without password protection. Irreversible — the current note will have transited outside encryption, even if you later move it back into a vault.</string>
@@ -447,6 +469,9 @@
     <string name="shortcut_new_note_long">New note</string>
     <string name="shortcut_dictation">Dictate</string>
     <string name="shortcut_dictation_long">Dictate a note</string>
+    <!-- D-062 (3.7.0): the home-screen widget, as the launcher's widget list names it. -->
+    <string name="widget_actions_label">Quick actions</string>
+    <string name="widget_actions_description">New note, dictate, quick drop: one tap from the home screen. Shows none of your notes.</string>
     <string name="depot_title">Quick drop</string>
     <string name="depot_explanation">Written to the Inbox without unlocking Notes Tech. Nothing the app holds can be read here.</string>
     <string name="depot_erased_when_away">Turn the screen off, or leave this screen for more than a minute, and what you typed is erased.</string>
@@ -492,6 +517,26 @@
     </plurals>
     <string name="note_share_sealed">Share sealed</string>
     <string name="home_open_sealed">Open a sealed note</string>
+    <string name="home_new_from_template">New note from a template</string>
+    <string name="template_todo">To-do</string>
+    <string name="template_shopping">Shopping list</string>
+    <string name="template_shopping_produce">Fruit and vegetables</string>
+    <string name="template_shopping_groceries">Groceries</string>
+    <string name="template_shopping_household">Household</string>
+    <string name="template_meeting">Meeting</string>
+    <string name="template_meeting_attendees">Attendees:</string>
+    <string name="template_meeting_agenda">Agenda</string>
+    <string name="template_meeting_notes">Notes</string>
+    <string name="template_meeting_actions">Actions</string>
+    <string name="template_journal">Journal</string>
+    <string name="template_journal_today">Today</string>
+    <string name="template_journal_grateful">Grateful for</string>
+    <string name="template_journal_tomorrow">Tomorrow</string>
+    <string name="template_recipe">Recipe</string>
+    <string name="template_recipe_servings">Servings:</string>
+    <string name="template_recipe_time">Time:</string>
+    <string name="template_recipe_ingredients">Ingredients</string>
+    <string name="template_recipe_steps">Steps</string>
     <string name="sealed_title">Sealed note</string>
     <string name="sealed_explanation">The note is encrypted into a file that only its code opens. Send the file by any app, and the code another way — aloud, by text message: whoever has both can read it.</string>
     <string name="sealed_read_once">Read once by the recipient</string>

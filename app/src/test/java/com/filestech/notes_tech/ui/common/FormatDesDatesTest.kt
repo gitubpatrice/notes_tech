@@ -65,6 +65,16 @@ class FormatDesDatesTest {
         assertThat(date(Locale.forLanguageTag("ja"))).isEqualTo(date(Locale.ENGLISH))
     }
 
+    /** D-059 (3.7.0): a template's title takes the day as the lists write it, without the time. */
+    @Test
+    @DisplayName("le jour seul est la date des listes sans son heure")
+    fun le_jour_seul() {
+        for (langue in listOf("en", "fr", "de", "es", "it", "pt-BR", "nl", "ja").map(Locale::forLanguageTag)) {
+            val jour = formateurDeDate(langue, jourSeul = true).withZone(ZoneOffset.UTC).format(INSTANT)
+            assertWithMessage(langue.toLanguageTag()).that(date(langue)).isEqualTo("$jour · 19:30")
+        }
+    }
+
     private fun date(locale: Locale): String = formateurDeDate(locale).withZone(ZoneOffset.UTC).format(INSTANT)
 
     private companion object {

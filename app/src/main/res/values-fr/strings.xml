@@ -140,6 +140,7 @@
     <string name="note_editor_tooltip_dictate">Dictée vocale</string>
     <string name="note_editor_tooltip_done">Terminé</string>
     <string name="note_editor_menu_export">Exporter en Markdown</string>
+    <string name="note_editor_menu_print">Imprimer ou enregistrer en PDF</string>
     <string name="note_editor_menu_trash">Mettre à la corbeille</string>
     <string name="note_editor_backlinks">Notes qui mentionnent celle-ci</string>
     <string name="note_editor_backlink_dangling">Lien vers une note inexistante : %1$s</string>
@@ -162,10 +163,24 @@
     <string name="note_versions_failed">Les versions n\'ont pas pu être lues.</string>
     <string name="note_versions_restored">Version restaurée — le texte précédent est parmi les versions.</string>
     <string name="note_versions_restore_failed">Version non restaurée : %1$s</string>
+    <string name="note_editor_menu_duplicate">Dupliquer</string>
+    <string name="note_duplicate_title">%1$s (copie)</string>
+    <string name="note_duplicate_failed">Note non dupliquée : %1$s</string>
+    <string name="note_tags_title">Étiquettes</string>
+    <string name="note_tags_none">Aucune étiquette pour l\'instant. Elles s\'affichent dans la liste des notes, qu\'on peut filtrer par étiquette.</string>
+    <string name="note_tags_add">Ajouter des étiquettes, séparées par des virgules</string>
+    <string name="note_tags_add_button">Ajouter</string>
+    <string name="note_tags_in_use">Utilisées dans d\'autres notes</string>
+    <string name="note_tags_remove">Retirer l\'étiquette %1$s</string>
+    <string name="note_tags_failed">Étiquettes non enregistrées : %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Note mise à la corbeille</string>
     <string name="common_undo">Annuler</string>
     <string name="note_editor_redo">Rétablir</string>
+    <string name="note_editor_format_bold">Gras</string>
+    <string name="note_editor_format_italic">Italique</string>
+    <string name="note_editor_format_heading">Titre de section</string>
+    <string name="note_editor_format_bullets">Liste à puces</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archives</string>
     <string name="archive_title">Archives</string>
@@ -234,6 +249,7 @@
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
     <string name="note_editor_menu_color">Couleur</string>
+    <string name="note_editor_menu_tags">Étiquettes</string>
     <string name="note_color_title">Couleur de la note</string>
     <string name="note_color_vault_hint">Visible dans la liste seulement quand le coffre est ouvert.</string>
     <string name="note_color_none">Aucune couleur</string>
@@ -250,6 +266,12 @@
     <string name="home_filter_active">Couleur : %1$s</string>
     <string name="home_filter_clear">Retirer le filtre de couleur</string>
     <string name="home_filter_empty">Aucune note de cette couleur</string>
+    <string name="home_filter_tag">Filtrer par étiquette</string>
+    <string name="home_filter_tag_all">Toutes les étiquettes</string>
+    <string name="home_filter_tag_none">Aucune étiquette pour l\'instant. Pour en ajouter, ouvrez une note et choisissez Étiquettes dans son menu.</string>
+    <string name="home_filter_tag_active">Étiquette : %1$s</string>
+    <string name="home_filter_tag_clear">Retirer le filtre d\'étiquette</string>
+    <string name="home_filter_tag_empty">Aucune note avec cette étiquette</string>
     <string name="note_editor_move_failed">Déplacement impossible : %1$s</string>
     <string name="note_editor_exit_vault_title">Sortir cette note du coffre ?</string>
     <string name="note_editor_exit_vault_body">Le contenu sera décrypté et écrit en clair dans la base, sans protection par mot de passe. Action irréversible — la note actuelle aura transité hors chiffrement, même si vous la remettez ensuite dans un coffre.</string>
@@ -394,6 +416,8 @@
     <string name="shortcut_new_note_long">Nouvelle note</string>
     <string name="shortcut_dictation">Dicter</string>
     <string name="shortcut_dictation_long">Dicter une note</string>
+    <string name="widget_actions_label">Actions rapides</string>
+    <string name="widget_actions_description">Nouvelle note, dicter, dépôt rapide : d\'un appui depuis l\'écran d\'accueil. N\'affiche aucune de vos notes.</string>
     <string name="depot_title">Dépôt rapide</string>
     <string name="depot_explanation">S\'écrit dans la Boîte de réception sans déverrouiller Notes Tech. Rien de ce que l\'appli contient ne se lit ici.</string>
     <string name="depot_erased_when_away">Si l\'écran s\'éteint, ou si vous quittez cet écran plus d\'une minute, ce que vous avez tapé est effacé.</string>
@@ -440,6 +464,26 @@
     </plurals>
     <string name="note_share_sealed">Partager scellée</string>
     <string name="home_open_sealed">Ouvrir une note scellée</string>
+    <string name="home_new_from_template">Nouvelle note depuis un modèle</string>
+    <string name="template_todo">À faire</string>
+    <string name="template_shopping">Liste de courses</string>
+    <string name="template_shopping_produce">Fruits et légumes</string>
+    <string name="template_shopping_groceries">Épicerie</string>
+    <string name="template_shopping_household">Maison</string>
+    <string name="template_meeting">Réunion</string>
+    <string name="template_meeting_attendees">Participants :</string>
+    <string name="template_meeting_agenda">Ordre du jour</string>
+    <string name="template_meeting_notes">Notes</string>
+    <string name="template_meeting_actions">Actions</string>
+    <string name="template_journal">Journal</string>
+    <string name="template_journal_today">Aujourd\'hui</string>
+    <string name="template_journal_grateful">Gratitude</string>
+    <string name="template_journal_tomorrow">Demain</string>
+    <string name="template_recipe">Recette</string>
+    <string name="template_recipe_servings">Portions :</string>
+    <string name="template_recipe_time">Durée :</string>
+    <string name="template_recipe_ingredients">Ingrédients</string>
+    <string name="template_recipe_steps">Étapes</string>
     <string name="sealed_title">Note scellée</string>
     <string name="sealed_explanation">La note est chiffrée dans un fichier que seul son code ouvre. Envoyez le fichier par n\'importe quelle appli, et le code par un autre moyen — de vive voix, par SMS : qui a les deux peut la lire.</string>
     <string name="sealed_read_once">Lecture unique chez le destinataire</string>

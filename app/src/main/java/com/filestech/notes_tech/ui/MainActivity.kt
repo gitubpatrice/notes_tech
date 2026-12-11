@@ -43,6 +43,7 @@ import com.filestech.notes_tech.ui.panic.RecouvrementDePanique
 import com.filestech.notes_tech.ui.panic.activityPanicViewModel
 import com.filestech.notes_tech.ui.raccourcis.RaccourcisRecus
 import com.filestech.notes_tech.ui.raccourcis.publierLesRaccourcis
+import com.filestech.notes_tech.ui.raccourcis.rafraichirLesWidgets
 import com.filestech.notes_tech.ui.scellee.NotesScelleesRecues
 import com.filestech.notes_tech.ui.secure.ClavierSansApprentissage
 import com.filestech.notes_tech.ui.secure.LocalSecureWindow
@@ -106,6 +107,8 @@ class MainActivity : FragmentActivity() {
         intent = sansNavigationImposee(intent)
         // 3.4.0 (D-041): with this activity's context, so in the language chosen in the app.
         publierLesRaccourcis()
+        // 3.7.0 (D-062): the home-screen widget's labels, in that language too.
+        rafraichirLesWidgets()
         // Before anything is composed, and synchronously: the first frame must already be the lock
         // screen when a lock is configured. Once per process — a recreated activity keeps the state.
         appLock.resolveAtLaunch()

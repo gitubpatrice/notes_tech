@@ -30,9 +30,11 @@ import androidx.compose.material.icons.outlined.FilterAlt
 import androidx.compose.material.icons.outlined.FilterAltOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.NoteAlt
+import androidx.compose.material.icons.outlined.PostAdd
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Sort
+import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.CircularProgressIndicator
@@ -58,6 +60,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -74,12 +77,16 @@ import com.filestech.notes_tech.ui.common.EmptyState
 import com.filestech.notes_tech.ui.common.displayName
 import com.filestech.notes_tech.ui.common.libelleDeTri
 import com.filestech.notes_tech.ui.common.nom
+import com.filestech.notes_tech.ui.common.rememberDayFormatter
 import com.filestech.notes_tech.ui.common.rememberFolderDisplayName
 import com.filestech.notes_tech.ui.editor.FeuilleDeCouleur
+import com.filestech.notes_tech.ui.etiquettes.FeuilleDuFiltreDEtiquette
+import com.filestech.notes_tech.ui.etiquettes.PuceDuFiltreDEtiquette
 import com.filestech.notes_tech.ui.secure.SecureWindowGuard
 import com.filestech.notes_tech.ui.theme.CouleursDeNote
 import com.filestech.notes_tech.ui.theme.Formes
 import com.filestech.notes_tech.ui.theme.SemanticColors
+import java.time.Instant
 import java.time.ZoneId
 
 /**
@@ -103,7 +110,8 @@ fun HomeScreen(
     /** Every note the selection may take is selected: "Select all" leaves the menu. */
     toutEstSelectionne: Boolean,
     actionsDeSelection: ActionsDeSelection,
-    onNewNote: () -> Unit,
+    /** "New note": `null` for an empty one — the button —, a template's note otherwise (3.7.0, D-059). */
+    onNewNote: (NoteDeModele?) -> Unit,
     onOpenDrawer: () -> Unit,
     /** Back in the archive: the list shown before it (3.5.0 — until then, Back left the app). */
     onQuitterLArchive: () -> Unit,
@@ -114,8 +122,8 @@ fun HomeScreen(
     onOpenSealedNote: () -> Unit,
     onDismissVaultLostBanner: () -> Unit,
     modifier: Modifier = Modifier,
-    /** The colour filter (3.7.0, D-053): a colour, or `null` for every note. */
-    onFiltreCouleur: (NoteColor?) -> Unit = {},
+    /** The colour and tag filters (3.7.0, D-053, D-061). */
+    filtres: FiltresDeLaListe = FiltresDeLaListe(),
 ) {
     // Lu une fois : le bouton flottant s'en sert DEUX fois — comme nom accessible et comme libellé
     // visible. Deux appels à `stringResource` diraient la même chose, mais laisseraient croire que
@@ -139,6 +147,8 @@ fun HomeScreen(
         state.notes.deLaCouleur(state.filtreCouleur, state.coffresOuverts)
     }
     var filtreOuvert by remember { mutableStateOf(false) }
+    var filtreDEtiquetteOuvert by remember { mutableStateOf(false) }
+    var modelesOuverts by remember { mutableStateOf(false) }
     val enMois = state.archive && state.query.isBlank()
     val lignesDeLArchive = remember(notes, state.sort, enMois) {
         if (enMois) lignesDeLArchive(notes, state.sort, ZoneId.systemDefault()) else emptyList()
@@ -189,6 +199,8 @@ fun HomeScreen(
                     onOpenAbout,
                     onOpenSealedNote,
                     onOuvrirLeFiltre = { filtreOuvert = true },
+                    onOuvrirLeFiltreDEtiquette = { filtreDEtiquetteOuvert = true },
+                    onOuvrirLesModeles = { modelesOuverts = true },
                 )
             }
         },
@@ -216,7 +228,7 @@ fun HomeScreen(
             // selecting, where the bar's gestures are the screen's (3.3.0).
             if (state.archive || state.enSelection) return@Scaffold
             ExtendedFloatingActionButton(
-                onClick = onNewNote,
+                onClick = { onNewNote(null) },
                 shape = Formes.bouton,
                 containerColor = SemanticColors.primaryButton,
                 contentColor = SemanticColors.onPrimaryButton,
@@ -253,7 +265,8 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 4.dp),
             )
-            state.filtreCouleur?.let { couleur -> PuceDuFiltre(couleur, onRetirer = { onFiltreCouleur(null) }) }
+            state.filtreCouleur?.let { couleur -> PuceDuFiltre(couleur, onRetirer = { filtres.couleur(null) }) }
+            state.filtreEtiquette?.let { etiquette -> PuceDuFiltreDEtiquette(etiquette) { filtres.etiquette(null) } }
 
             when {
                 state.loading -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
@@ -266,7 +279,7 @@ fun HomeScreen(
                     )
                 }
 
-                notes.isEmpty() -> ListeVide(state, onNewNote, onRetirerLeFiltre = { onFiltreCouleur(null) })
+                notes.isEmpty() -> ListeVide(state, { onNewNote(null) }, filtres)
 
                 else -> LazyColumn(
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
@@ -304,11 +317,35 @@ fun HomeScreen(
             dansUnCoffre = false,
             onChoisir = { couleur ->
                 filtreOuvert = false
-                onFiltreCouleur(couleur)
+                filtres.couleur(couleur)
             },
             onDismiss = { filtreOuvert = false },
             titre = R.string.home_filter_color,
             libelleNeutre = R.string.home_filter_color_all,
+        )
+    }
+
+    if (filtreDEtiquetteOuvert) {
+        FeuilleDuFiltreDEtiquette(
+            etiquettes = state.etiquettes,
+            actuelle = state.filtreEtiquette,
+            onChoisir = { etiquette ->
+                filtreDEtiquetteOuvert = false
+                filtres.etiquette(etiquette)
+            },
+            onDismiss = { filtreDEtiquetteOuvert = false },
+        )
+    }
+
+    if (modelesOuverts) {
+        val ressources = LocalResources.current
+        val jour = rememberDayFormatter()
+        FeuilleDesModeles(
+            onChoisir = { modele ->
+                modelesOuverts = false
+                onNewNote(modele.ecrire(ressources::getString, jour(Instant.now())))
+            },
+            onDismiss = { modelesOuverts = false },
         )
     }
 }
@@ -344,19 +381,40 @@ private fun PuceDuFiltre(couleur: NoteColor, onRetirer: () -> Unit) {
     )
 }
 
+/** A filter that keeps no note: what it is ([filtre]), and a button that removes it. */
 @Composable
-private fun ListeVide(state: HomeUiState, onNewNote: () -> Unit, onRetirerLeFiltre: () -> Unit) {
-    // A colour filter that keeps nothing says so, and offers to remove itself (D-053).
+private fun ListeVideDuFiltre(titre: String, filtre: String, retirer: String, onRetirer: () -> Unit) {
+    EmptyState(
+        icon = Icons.Outlined.FilterAltOff,
+        title = titre,
+        subtitle = filtre,
+        action = {
+            TextButton(onClick = onRetirer, shape = Formes.bouton) {
+                Text(retirer)
+            }
+        },
+    )
+}
+
+@Composable
+private fun ListeVide(state: HomeUiState, onNewNote: () -> Unit, filtres: FiltresDeLaListe) {
+    // A filter that keeps nothing says so, and offers to remove itself: the tag's (D-061), then the colour's
+    // (D-053) — both on, the list may stay empty once the tag's is removed, and then says the colour's.
+    if (state.filtreEtiquette != null) {
+        ListeVideDuFiltre(
+            titre = stringResource(R.string.home_filter_tag_empty),
+            filtre = stringResource(R.string.home_filter_tag_active, state.filtreEtiquette),
+            retirer = stringResource(R.string.home_filter_tag_clear),
+            onRetirer = { filtres.etiquette(null) },
+        )
+        return
+    }
     if (state.filtreCouleur != null) {
-        EmptyState(
-            icon = Icons.Outlined.FilterAltOff,
-            title = stringResource(R.string.home_filter_empty),
-            subtitle = stringResource(R.string.home_filter_active, stringResource(state.filtreCouleur.nom())),
-            action = {
-                TextButton(onClick = onRetirerLeFiltre, shape = Formes.bouton) {
-                    Text(stringResource(R.string.home_filter_clear))
-                }
-            },
+        ListeVideDuFiltre(
+            titre = stringResource(R.string.home_filter_empty),
+            filtre = stringResource(R.string.home_filter_active, stringResource(state.filtreCouleur.nom())),
+            retirer = stringResource(R.string.home_filter_clear),
+            onRetirer = { filtres.couleur(null) },
         )
         return
     }
@@ -488,6 +546,8 @@ private fun BarreDeLaListe(
     onOpenAbout: () -> Unit,
     onOpenSealedNote: () -> Unit,
     onOuvrirLeFiltre: () -> Unit,
+    onOuvrirLeFiltreDEtiquette: () -> Unit,
+    onOuvrirLesModeles: () -> Unit,
 ) {
     var menuOuvert by remember { mutableStateOf(false) }
     var triOuvert by remember { mutableStateOf(false) }
@@ -578,6 +638,18 @@ private fun BarreDeLaListe(
                 )
             }
             DropdownMenu(expanded = menuOuvert, onDismissRequest = { menuOuvert = false }) {
+                // 3.7.0 (D-059): first, the other way to write a note — not in the archive, as the button,
+                // where a note created would not show.
+                if (!state.archive) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.home_new_from_template)) },
+                        leadingIcon = { Icon(Icons.Outlined.PostAdd, contentDescription = null) },
+                        onClick = {
+                            menuOuvert = false
+                            onOuvrirLesModeles()
+                        },
+                    )
+                }
                 // 3.7.0 (D-053): in the menu, not as an icon — the bar's icons already crush the title (Q1).
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.home_filter_color)) },
@@ -585,6 +657,16 @@ private fun BarreDeLaListe(
                     onClick = {
                         menuOuvert = false
                         onOuvrirLeFiltre()
+                    },
+                )
+                // 3.7.0 (D-061): beside the colour's. Offered with no tag yet too: its sheet says where tags
+                // are added.
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.home_filter_tag)) },
+                    leadingIcon = { Icon(Icons.Outlined.Tag, contentDescription = null) },
+                    onClick = {
+                        menuOuvert = false
+                        onOuvrirLeFiltreDEtiquette()
                     },
                 )
                 DropdownMenuItem(

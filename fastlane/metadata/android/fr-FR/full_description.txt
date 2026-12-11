@@ -27,6 +27,7 @@ Notes Tech : prise de notes Markdown 100 % locale, chiffrée au repos. Écrite e
 • Dépôt rapide : écrire une note sans déverrouiller l'appli, depuis une tuile des réglages rapides ou les raccourcis de l'icône
 • Le clavier est prié de ne rien apprendre de ce que vous tapez
 • Une couleur pastel par note dans les listes (celle d'une note de coffre, seulement coffre ouvert)
+• Étiquettes et filtre par étiquette, modèles de notes, barre de mise en forme avec Annuler et Rétablir, les 20 dernières versions d'une note, impression ou PDF, widget d'écran d'accueil
 • Rétroliens <code>[[Titre]]</code> avec autocomplétion + panneau « notes qui mentionnent celle-ci »
 • Recherche FTS5 instantanée, recherche dans la note avec occurrences surlignées, tri réglable
 • Export Markdown, d'une note ou en ZIP (en-tête YAML compatible Obsidian/Logseq)

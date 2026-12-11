@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  3.7.0 (D-062) — the home-screen widget: the three quick actions, with the launcher shortcuts' icons. No
+  note is ever shown here (see `WidgetDesActions`). The labels are set by the code, in the language chosen
+  in the app; those written here serve the widget picker's preview.
+
+  `@android:id/background`: from Android 12, the launcher rounds the widget's corners along this view.
+  An icon above its label, not a compound drawable: the icon's size is held here, whatever the launcher.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_fond"
+    android:orientation="horizontal"
+    android:padding="4dp">
+
+    <LinearLayout
+        android:id="@+id/widget_nouvelle_note"
+        style="@style/NotesTech.Widget.Bouton"
+        tools:ignore="UseCompoundDrawables">
+
+        <ImageView
+            style="@style/NotesTech.Widget.Icone"
+            android:src="@drawable/ic_raccourci_note" />
+
+        <TextView
+            android:id="@+id/widget_nouvelle_note_libelle"
+            style="@style/NotesTech.Widget.Libelle"
+            android:text="@string/shortcut_new_note" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_dictee"
+        style="@style/NotesTech.Widget.Bouton"
+        tools:ignore="UseCompoundDrawables">
+
+        <ImageView
+            style="@style/NotesTech.Widget.Icone"
+            android:src="@drawable/ic_raccourci_dictee" />
+
+        <TextView
+            android:id="@+id/widget_dictee_libelle"
+            style="@style/NotesTech.Widget.Libelle"
+            android:text="@string/shortcut_dictation" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_depot"
+        style="@style/NotesTech.Widget.Bouton"
+        tools:ignore="UseCompoundDrawables">
+
+        <ImageView
+            style="@style/NotesTech.Widget.Icone"
+            android:src="@drawable/ic_raccourci_depot" />
+
+        <TextView
+            android:id="@+id/widget_depot_libelle"
+            style="@style/NotesTech.Widget.Libelle"
+            android:text="@string/depot_title" />
+    </LinearLayout>
+</LinearLayout>

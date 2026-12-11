@@ -71,7 +71,10 @@ android {
     namespace = "com.filestech.notes_tech"
     // compileSdk 37 as in Agenda Tech and App Manager Tech: the AndroidX releases built for AGP 9
     // require it. targetSdk stays 36 (below), so the app's behaviour on the device does not change.
+    // 2026-12-11 (3.7.0) — 37.1: Compose 1.13 (compose-bom 2026.12.00, Dependabot #94) requires it
+    // (checkDebugAarMetadata), as in SMS Tech since 2026-12-06. Only the API compiled against changes.
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         // ⚠️ PAS `com.filestech.notes_tech` par défaut — voir le bloc « prise de place » ci-dessus.

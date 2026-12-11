@@ -73,15 +73,6 @@ interface NoteDao {
     @Query("SELECT * FROM notes WHERE trashed_at IS NOT NULL ORDER BY trashed_at DESC")
     fun observeTrash(): Flow<List<NoteEntity>>
 
-    @Query(
-        """
-        SELECT * FROM notes
-        WHERE favorite = 1 AND archived = 0 AND trashed_at IS NULL
-        ORDER BY updated_at DESC
-        """,
-    )
-    fun observeFavorites(): Flow<List<NoteEntity>>
-
     /**
      * Liste d'un dossier, dans l'ordre demandé.
      *
@@ -175,6 +166,13 @@ interface NoteDao {
         """,
     )
     suspend fun titlesForLinking(): List<NoteTitleRef>
+
+    /**
+     * D-061 (3.7.0): the tags of the notes whose card shows them — neither trashed nor sealed (a sealed
+     * note's card hides its tags) —, comma-joined as stored. One column: no blob is read.
+     */
+    @Query("SELECT tags FROM notes WHERE trashed_at IS NULL AND encrypted_content IS NULL AND tags != ''")
+    suspend fun visibleTags(): List<String>
 
     /**
      * Notes d'un dossier dont le contenu est **en clair**, donc lisible au repos si ce dossier est

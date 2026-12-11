@@ -38,8 +38,8 @@ import com.filestech.notes_tech.security.vault.VaultParams
 import com.filestech.notes_tech.security.vault.VaultPinWipedException
 import com.filestech.notes_tech.ui.CHAMP_DE_SAISIE
 import com.filestech.notes_tech.ui.actionsPerduesALaFusion
+import com.filestech.notes_tech.ui.aucunActionnableDeLaFeuilleNEstSansNom
 import com.filestech.notes_tech.ui.champsDeSaisieSansNom
-import com.filestech.notes_tech.ui.seuleLaPoigneeEstSansNom
 import com.filestech.notes_tech.ui.theme.NotesTechTheme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -145,8 +145,8 @@ class FeuillesDeCoffreTest {
         regle.onNodeWithContentDescription(texte(R.string.vault_pin_key_label, chiffre))
 
     /**
-     * The top of the sheet: its handle, the node carrying `Dismiss`. Its mute twin, the one unnamed
-     * actionable a sheet is allowed, is dealt with by [seuleLaPoigneeEstSansNom].
+     * The top of the sheet: its handle, the node carrying `Dismiss`. Its mute twin, which material3
+     * left unnamed up to 1.4, is gone since 1.5.0: see [aucunActionnableDeLaFeuilleNEstSansNom].
      */
     private fun poignee(): Rect =
         regle.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Dismiss)).fetchSemanticsNode().boundsInRoot
@@ -303,15 +303,15 @@ class FeuillesDeCoffreTest {
     @Test
     fun aucun_actionnable_de_la_feuille_de_code_n_est_sans_nom() {
         poserLeCode(creation = true)
-        regle.seuleLaPoigneeEstSansNom()
+        regle.aucunActionnableDeLaFeuilleNEstSansNom()
 
         repeat(4) { touche("1").performClick() }
         regle.onNodeWithText(texte(R.string.common_validate)).performClick()
         regle.waitForIdle()
-        regle.seuleLaPoigneeEstSansNom()
+        regle.aucunActionnableDeLaFeuilleNEstSansNom()
 
         poserLeCode(etat = VaultSheetState(attempt = VaultAttempt.Created(encrypted = 3, failed = 2)))
-        regle.seuleLaPoigneeEstSansNom()
+        regle.aucunActionnableDeLaFeuilleNEstSansNom()
     }
 
     @Test
@@ -320,7 +320,7 @@ class FeuillesDeCoffreTest {
         regle.onAllNodes(CHAMP_DE_SAISIE)[0].performTextInput(SECRET)
         regle.waitForIdle()
 
-        regle.seuleLaPoigneeEstSansNom()
+        regle.aucunActionnableDeLaFeuilleNEstSansNom()
     }
 
     /** Le filet de régression de §74, sur les deux feuilles. */

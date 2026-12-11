@@ -12,7 +12,7 @@ ksp = "2.3.14"
 # The BOM stays on 2026.09.00, as in Agenda Tech and SMS Tech: 2026.11 (Compose 1.13, Material3 1.5)
 # requires compileSdk 37.1 (checkDebugAarMetadata fails on 37.0, PR #74, 2026-11-23). F-Droid builds Notes
 # itself: raise it only with an F-Droid build proven on a 37.1 platform.
-compose-bom = "2026.09.00"
+compose-bom = "2026.12.00"
 core-ktx = "1.19.1"
 activity-compose = "1.13.0"
 lifecycle = "2.11.0"
@@ -22,7 +22,7 @@ splashscreen = "1.2.0"
 # The app lock's fingerprint / face unlock (D-023). Same version as Agenda Tech and SMS Tech: 1.1.0 is
 # the last stable release, and the two portfolio apps that ship it have measured its pitfalls
 # (`authenticate` after `onSaveInstanceState` gives up in silence; see `BiometricPrompts`).
-biometric = "1.1.0"
+biometric = "1.4.0"
 
 # Hilt — 2.58+ requires AGP 9. Same versions as Agenda Tech and App Manager Tech.
 hilt = "2.60.1"

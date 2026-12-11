@@ -129,14 +129,20 @@ class FermetureDeFeuilleTest {
     /**
      * 🔴🔴 **Le cas qui départage les deux relectures, et la raison de garder les DEUX gardes.**
      *
-     * Mesuré sur le S9 le 2026-08-16 : avec le veto, un appui sur Retour **laisse la feuille à
-     * l'écran** — mais `onDismissRequest` **est appelé quand même**. Le Retour ne passe donc pas par
-     * la machine d'état : il s'adresse directement à l'appelant.
+     * Mesuré sur le S9 le 2026-08-16 (material3 1.4) : avec le veto, un appui sur Retour **laissait
+     * la feuille à l'écran** — mais `onDismissRequest` **était appelé quand même**. Le Retour ne
+     * passait donc pas par la machine d'état : il s'adressait directement à l'appelant.
      *
      * ⚠️ Une relecture affirmait l'inverse — « le bouton Retour est ignoré, `onDismissRequest` ne
-     * sera jamais appelé ». C'était faux, et le croire aurait conduit à **retirer** la garde de
-     * `onDismissRequest` comme devenue redondante. Elle ne l'est pas : c'est elle, et elle seule,
-     * qui empêche l'annulation du travail sur ce chemin-là.
+     * sera jamais appelé ». C'était faux à l'époque, et le croire aurait conduit à **retirer** la
+     * garde de `onDismissRequest` comme devenue redondante. Elle ne l'était pas : c'était elle, et
+     * elle seule, qui empêchait l'annulation du travail sur ce chemin-là.
+     *
+     * 🔁 **material3 1.5.0 (Compose BOM 2026.12.00) a changé ce chemin**, mesuré en CI le
+     * 2026-12-11 : le Retour passe désormais par l'état, le veto le refuse, et `onDismissRequest`
+     * n'est **plus** appelé. La feuille reste à l'écran — c'est ce qui compte, et ce que ce cas
+     * garde. La garde de `onDismissRequest` reste en place dans `VaultSheets.kt` : elle ne coûte
+     * rien et couvre tout chemin qui appellerait encore l'appelant directement.
      *
      * ## Ce qui rend la paire exhaustive
      *
@@ -146,14 +152,15 @@ class FermetureDeFeuilleTest {
      * deux qu'il emprunte.
      */
     @Test
-    fun avec_veto_le_retour_laisse_la_feuille_mais_appelle_quand_meme_le_rappel() {
+    fun avec_veto_le_retour_laisse_la_feuille() {
         poserLaFeuille(veto = true)
 
         Espresso.pressBack()
         regle.waitForIdle()
 
         regle.onNodeWithTag(CONTENU).assertIsDisplayed()
-        assertThat(fermeturesDemandees).hasSize(1)
+        // material3 1.5.0 : le veto arrête le Retour avant l'appelant (1.4 : un appel, que la garde ignorait).
+        assertThat(fermeturesDemandees).isEmpty()
     }
 
     /**

@@ -156,101 +156,31 @@ internal object DebutsDeLigne {
  * - The cursor's line is blank → `- [ ] `, the cursor after it. Blank lines of a selection are left as
  *   they are.
  *
- * Indentation and quote markers are kept. The cursor and the selection follow the text they were in.
- * Pure, like [InsertionDeTexte], and tested the same way: an offset wrong by one shows nowhere but here.
+ * Indentation and quote markers are kept. The cursor and the selection follow the text they were in —
+ * through [ParLignes], which D-058's formatting bar shares.
  */
 internal object ListeACocher {
 
-    /** A line of the text: `[debut, fin)`, [fin] at its `\n` or at the end of the text. */
-    private data class Ligne(val debut: Int, val fin: Int)
-
-    /** Replaces `[debut, debut + ancienne)` of the old text with [nouveau]. */
-    private data class Modification(val debut: Int, val ancienne: Int, val nouveau: String)
-
-    fun basculer(valeur: TextFieldValue): TextFieldValue {
-        val texte = valeur.text
-        val debutSel = valeur.selection.min.coerceIn(0, texte.length)
-        val finSel = valeur.selection.max.coerceIn(debutSel, texte.length)
-        val lignes = lignesTouchees(texte, debutSel, finSel)
-        val visees = if (lignes.size == 1) lignes else lignes.filter { texte.substring(it.debut, it.fin).isNotBlank() }
-        val retirer = visees.isNotEmpty() &&
-            visees.all { DebutsDeLigne.lire(texte.substring(it.debut, it.fin)).estUneTache }
-
-        val modifications = visees.mapNotNull { ligne ->
-            val dansLaLigne = modification(texte.substring(ligne.debut, ligne.fin), retirer)
-            dansLaLigne?.copy(debut = ligne.debut + dansLaLigne.debut)
-        }
-        if (modifications.isEmpty()) return valeur
-        // From the last line up, so that the offsets of the lines above stay valid.
-        val resultat = StringBuilder(texte)
-        modifications.asReversed().forEach { resultat.replace(it.debut, it.debut + it.ancienne, it.nouveau) }
-        val fin = suivre(finSel, modifications, avantUnAjout = false)
-        val selection = if (debutSel == finSel) {
-            TextRange(fin)
-        } else {
-            TextRange(suivre(debutSel, modifications, avantUnAjout = true), fin)
-        }
-        return TextFieldValue(text = resultat.toString(), selection = selection)
-    }
-
-    /**
-     * Where [position] of the old text lands in the new one, [modifications] being in text order. An offset
-     * before an edit stays; one after it moves by what the edit added or took; one inside the replaced
-     * part goes to the end of what replaced it.
-     *
-     * @param avantUnAjout an offset right where something is ADDED stays before it: the start of a
-     *   selection, which then takes in the new box. A cursor goes after it, to write the item.
-     */
-    private fun suivre(position: Int, modifications: List<Modification>, avantUnAjout: Boolean): Int {
-        var decalage = 0
-        for (m in modifications) {
-            when {
-                position < m.debut -> return position + decalage
-                avantUnAjout && position == m.debut && m.ancienne == 0 -> return position + decalage
-                position >= m.debut + m.ancienne -> decalage += m.nouveau.length - m.ancienne
-                else -> return m.debut + decalage + m.nouveau.length
-            }
-        }
-        return position + decalage
+    fun basculer(valeur: TextFieldValue): TextFieldValue = ParLignes.modifier(valeur) { lignes ->
+        val retirer = lignes.isNotEmpty() && lignes.all { DebutsDeLigne.lire(it).estUneTache }
+        lignes.map { modification(it, retirer) }
     }
 
     /** The edit of one line, relative to its start, or `null` when the line stays as it is. */
-    private fun modification(ligne: String, retirer: Boolean): Modification? {
+    private fun modification(ligne: String, retirer: Boolean): Remplacement? {
         val debut = DebutsDeLigne.lire(ligne)
         val ici = debut.conteneur.length
         val marqueur = debut.marqueur
         val case = debut.case
         return when {
             retirer && marqueur != null && case != null -> if (debut.estNumerote) {
-                Modification(ici + marqueur.length, case.length, "")
+                Remplacement(ici + marqueur.length, case.length, "")
             } else {
-                Modification(ici, marqueur.length + case.length, "")
+                Remplacement(ici, marqueur.length + case.length, "")
             }
             retirer || debut.estUneTache -> null
-            marqueur != null -> Modification(ici + marqueur.length, 0, DebutsDeLigne.CASE_VIDE)
-            else -> Modification(ici, 0, NOUVEL_ELEMENT)
-        }
-    }
-
-    /**
-     * The lines [debut]..[fin] touches. A selection that ends right at the start of a line does not take
-     * that line: it was selected up to the line break before it.
-     */
-    private fun lignesTouchees(texte: String, debut: Int, fin: Int): List<Ligne> {
-        // Ending right after a line end: the selection stops at the line above — at the START of that line
-        // end, a `\r\n` being one.
-        val derniere = when {
-            fin <= debut || !DebutsDeLigne.estUneFinDeLigne(texte[fin - 1]) -> fin
-            texte[fin - 1] == '\n' && fin - 2 >= debut && texte[fin - 2] == '\r' -> fin - 2
-            else -> fin - 1
-        }
-        val lignes = mutableListOf<Ligne>()
-        var depart = DebutsDeLigne.debutDeLaLigne(texte, debut)
-        while (true) {
-            val bout = DebutsDeLigne.finDeLaLigne(texte, depart)
-            lignes += Ligne(depart, bout)
-            if (bout >= derniere || bout == texte.length) return lignes
-            depart = DebutsDeLigne.ligneSuivante(texte, bout)
+            marqueur != null -> Remplacement(ici + marqueur.length, 0, DebutsDeLigne.CASE_VIDE)
+            else -> Remplacement(ici, 0, NOUVEL_ELEMENT)
         }
     }
 

@@ -19,6 +19,8 @@ import com.filestech.notes_tech.domain.model.estProtegee
 import com.filestech.notes_tech.domain.repository.VaultLockedException
 import com.filestech.notes_tech.security.vault.FolderVaultService
 import com.filestech.notes_tech.ui.common.userMessageFor
+import com.filestech.notes_tech.ui.etiquettes.Etiquettes
+import com.filestech.notes_tech.ui.etiquettes.delEtiquette
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -69,6 +71,13 @@ data class HomeUiState(
      * list says it is on, so that no note looks gone.
      */
     val filtreCouleur: NoteColor? = null,
+    /**
+     * The tag the list is filtered by (3.7.0, D-061), or `null`: [notes] holds only the notes whose card shows
+     * it, whatever its case (`delEtiquette`). Kept until removed, as [filtreCouleur], and said by a chip too.
+     */
+    val filtreEtiquette: String? = null,
+    /** The tags of the list as the colour filter leaves it, for the tag filter's sheet (`Etiquettes.enUsage`). */
+    val etiquettes: List<String> = emptyList(),
     /**
      * The titles of the open vaults' notes (3.7.0, D-055), when the setting shows them. Set by `HomeRoute`
      * from [HomeViewModel.titresDeCoffre], never cached with the rest of this state — as [coffresOuverts].
@@ -182,6 +191,9 @@ class HomeViewModel @Inject constructor(
     /** The colour filter (3.7.0, D-053), saved like the folder: a process death does not drop it silently. */
     private val filtreCouleur = MutableStateFlow(NoteColor.fromId(savedState.get<Int>(CLE_FILTRE_COULEUR)))
 
+    /** The tag filter (3.7.0, D-061), saved like the colour's. */
+    private val filtreEtiquette = MutableStateFlow(savedState.get<String>(CLE_FILTRE_ETIQUETTE))
+
     private val events = MutableSharedFlow<HomeEvent>(extraBufferCapacity = 4)
     val eventFlow = events.asSharedFlow()
 
@@ -220,6 +232,15 @@ class HomeViewModel @Inject constructor(
         // vault closing takes its notes out of a colour's list at once (`deLaCouleur`).
         .combine(filtreCouleur.combine(vaults.unlockedFolderIds, ::Pair)) { etat, (filtre, coffres) ->
             etat.copy(notes = etat.notes.deLaCouleur(filtre, coffres), filtreCouleur = filtre)
+        }
+        // The tag filter (D-061) next, for the same reason. Its sheet offers the tags of the list as the colour
+        // leaves it — read before this filter, or it would offer the chosen tag alone.
+        .combine(filtreEtiquette) { etat, filtre ->
+            etat.copy(
+                etiquettes = Etiquettes.enUsage(etat.notes),
+                notes = etat.notes.delEtiquette(filtre),
+                filtreEtiquette = filtre,
+            )
         }
         .combine(selection) { etat, choisies ->
             // Cut down to what the list holds: a selected note gone from it — trashed elsewhere, moved
@@ -304,10 +325,17 @@ class HomeViewModel @Inject constructor(
 
     fun onSortSelected(mode: NoteSortMode) = settings.setSort(mode)
 
-    /** Filters the list by [couleur], or shows every note for `null` (3.7.0, D-053). The selection is left. */
+    /** Filters the list by [couleur], or shows every note for `null` (3.7.0, D-053). The selection is emptied. */
     fun onFiltreCouleur(couleur: NoteColor?) {
         filtreCouleur.value = couleur
         savedState[CLE_FILTRE_COULEUR] = couleur?.id
+        viderLaSelection()
+    }
+
+    /** Filters the list by [etiquette], or shows every note for `null` (3.7.0, D-061). The selection is emptied. */
+    fun onFiltreEtiquette(etiquette: String?) {
+        filtreEtiquette.value = etiquette
+        savedState[CLE_FILTRE_ETIQUETTE] = etiquette
         viderLaSelection()
     }
 
@@ -338,7 +366,8 @@ class HomeViewModel @Inject constructor(
     }
 
     /**
-     * Crée une note dans le dossier affiché, ou dans la boîte de réception en vue « toutes ».
+     * Crée une note dans le dossier affiché, ou dans la boîte de réception en vue « toutes » — vide, ou
+     * depuis 3.7.0 avec le titre et le corps d'un [modele] (D-059).
      *
      * ## 🔴 Le coffre verrouillé est refusé AVANT toute écriture
      *
@@ -362,7 +391,7 @@ class HomeViewModel @Inject constructor(
      * drop theirs. ⚠️ No test reaches this second case: on the emulator the creation is over before
      * any second tap. It is kept for slow phones, where the database write takes longer.
      */
-    fun createNote() {
+    fun createNote(modele: NoteDeModele? = null) {
         if (creation?.isActive == true) return
         creation = viewModelScope.launch {
             val cible = folderId.value ?: Folder.INBOX_ID
@@ -372,7 +401,12 @@ class HomeViewModel @Inject constructor(
                 return@launch
             }
             try {
-                val creee = notes.create(folderId = cible)
+                // D-059 (3.7.0): a template's note is written in the same INSERT — sealed in it, in a vault.
+                val creee = notes.create(
+                    folderId = cible,
+                    title = modele?.titre.orEmpty(),
+                    content = modele?.corps.orEmpty(),
+                )
                 events.emit(HomeEvent.NoteCreated(creee, inInbox = folderId.value == null))
             } catch (e: CancellationException) {
                 throw e
@@ -630,6 +664,7 @@ class HomeViewModel @Inject constructor(
         /** Internal for the tests that restore a saved home screen. */
         internal const val CLE_DOSSIER = "home.folderId"
         private const val CLE_FILTRE_COULEUR = "home.colourFilter"
+        private const val CLE_FILTRE_ETIQUETTE = "home.tagFilter"
         private const val CLE_ARCHIVE = "home.archive"
         private const val CLE_AVANT_ARCHIVE = "home.beforeArchive"
         private const val CLE_RECHERCHE = "home.query"

@@ -130,6 +130,7 @@
     <string name="note_editor_tooltip_dictate">Dicteren</string>
     <string name="note_editor_tooltip_done">Klaar</string>
     <string name="note_editor_menu_export">Exporteren naar Markdown</string>
+    <string name="note_editor_menu_print">Afdrukken of opslaan als pdf</string>
     <string name="note_editor_menu_trash">Naar prullenbak verplaatsen</string>
     <string name="note_editor_backlinks">Notities die hiernaar linken</string>
     <string name="note_editor_backlink_dangling">Link naar niet-bestaande notitie: %1$s</string>
@@ -152,10 +153,24 @@
     <string name="note_versions_failed">De versies konden niet worden gelezen.</string>
     <string name="note_versions_restored">Versie hersteld — de vorige tekst staat bij de versies.</string>
     <string name="note_versions_restore_failed">Versie niet hersteld: %1$s</string>
+    <string name="note_editor_menu_duplicate">Dupliceren</string>
+    <string name="note_duplicate_title">%1$s (kopie)</string>
+    <string name="note_duplicate_failed">Notitie niet gedupliceerd: %1$s</string>
+    <string name="note_tags_title">Tags</string>
+    <string name="note_tags_none">Nog geen tags. Ze staan in de notitielijst, die je op tag kunt filteren.</string>
+    <string name="note_tags_add">Tags toevoegen, gescheiden door komma\'s</string>
+    <string name="note_tags_add_button">Toevoegen</string>
+    <string name="note_tags_in_use">Gebruikt in andere notities</string>
+    <string name="note_tags_remove">Tag %1$s verwijderen</string>
+    <string name="note_tags_failed">Tags niet opgeslagen: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Notitie naar prullenbak verplaatst</string>
     <string name="common_undo">Ongedaan maken</string>
     <string name="note_editor_redo">Opnieuw uitvoeren</string>
+    <string name="note_editor_format_bold">Vet</string>
+    <string name="note_editor_format_italic">Cursief</string>
+    <string name="note_editor_format_heading">Kop</string>
+    <string name="note_editor_format_bullets">Opsommingslijst</string>
     <!-- 3.3.0: the archive, and the selection of the lists. -->
     <string name="drawer_archive">Archief</string>
     <string name="archive_title">Archief</string>
@@ -214,6 +229,7 @@
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
     <string name="note_editor_menu_color">Kleur</string>
+    <string name="note_editor_menu_tags">Tags</string>
     <string name="note_color_title">Kleur van de notitie</string>
     <string name="note_color_vault_hint">Alleen zichtbaar in de lijst zolang de kluis open is.</string>
     <string name="note_color_none">Geen kleur</string>
@@ -230,6 +246,12 @@
     <string name="home_filter_active">Kleur: %1$s</string>
     <string name="home_filter_clear">Kleurfilter verwijderen</string>
     <string name="home_filter_empty">Geen notitie in deze kleur</string>
+    <string name="home_filter_tag">Filteren op tag</string>
+    <string name="home_filter_tag_all">Alle tags</string>
+    <string name="home_filter_tag_none">Nog geen tags. Open een notitie en kies Tags in het menu om er een toe te voegen.</string>
+    <string name="home_filter_tag_active">Tag: %1$s</string>
+    <string name="home_filter_tag_clear">Tagfilter verwijderen</string>
+    <string name="home_filter_tag_empty">Geen notitie met deze tag</string>
     <string name="note_editor_move_failed">Verplaatsen mislukt: %1$s</string>
     <string name="note_editor_exit_vault_title">Notitie uit de kluis halen?</string>
     <string name="note_editor_exit_vault_body">De inhoud wordt ontsleuteld en onversleuteld in de database opgeslagen, zonder wachtwoordbescherming. Onomkeerbaar — deze notitie is dan buiten de versleuteling geweest, ook als je deze later terugzet in een kluis.</string>
@@ -383,6 +405,8 @@
     <string name="shortcut_new_note_long">Nieuwe notitie</string>
     <string name="shortcut_dictation">Dicteren</string>
     <string name="shortcut_dictation_long">Een notitie dicteren</string>
+    <string name="widget_actions_label">Snelle acties</string>
+    <string name="widget_actions_description">Nieuwe notitie, dicteren, snel deponeren: met één tik vanaf het startscherm. Toont geen van je notities.</string>
     <string name="depot_title">Snel deponeren</string>
     <string name="depot_explanation">Wordt in de Inbox gezet zonder Notes Tech te ontgrendelen. Niets van wat de app bevat, is hier te lezen.</string>
     <string name="depot_erased_when_away">Gaat het scherm uit, of verlaat je dit scherm langer dan een minuut, dan wordt je tekst gewist.</string>
@@ -428,6 +452,26 @@
     </plurals>
     <string name="note_share_sealed">Verzegeld delen</string>
     <string name="home_open_sealed">Een verzegelde notitie openen</string>
+    <string name="home_new_from_template">Nieuwe notitie uit sjabloon</string>
+    <string name="template_todo">Taken</string>
+    <string name="template_shopping">Boodschappenlijst</string>
+    <string name="template_shopping_produce">Groente en fruit</string>
+    <string name="template_shopping_groceries">Levensmiddelen</string>
+    <string name="template_shopping_household">Huishouden</string>
+    <string name="template_meeting">Vergadering</string>
+    <string name="template_meeting_attendees">Aanwezigen:</string>
+    <string name="template_meeting_agenda">Agenda</string>
+    <string name="template_meeting_notes">Aantekeningen</string>
+    <string name="template_meeting_actions">Actiepunten</string>
+    <string name="template_journal">Dagboek</string>
+    <string name="template_journal_today">Vandaag</string>
+    <string name="template_journal_grateful">Dankbaar voor</string>
+    <string name="template_journal_tomorrow">Morgen</string>
+    <string name="template_recipe">Recept</string>
+    <string name="template_recipe_servings">Porties:</string>
+    <string name="template_recipe_time">Tijd:</string>
+    <string name="template_recipe_ingredients">Ingrediënten</string>
+    <string name="template_recipe_steps">Bereiding</string>
     <string name="sealed_title">Verzegelde notitie</string>
     <string name="sealed_explanation">De notitie wordt versleuteld in een bestand dat alleen met de bijbehorende code opengaat. Verstuur het bestand via een willekeurige app, en de code op een andere manier — mondeling, per sms: wie beide heeft, kan de notitie lezen.</string>
     <string name="sealed_read_once">Eenmalig te lezen door de ontvanger</string>
