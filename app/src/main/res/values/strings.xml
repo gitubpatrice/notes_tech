@@ -155,6 +155,7 @@
     <string name="note_editor_tooltip_dictate">Voice dictation</string>
     <string name="note_editor_tooltip_done">Done</string>
     <string name="note_editor_menu_export">Export to Markdown</string>
+    <string name="note_editor_menu_print">Print or save as PDF</string>
     <string name="note_editor_menu_trash">Move to trash</string>
     <string name="note_editor_backlinks">Notes linking here</string>
     <string name="note_editor_backlink_dangling">Link to non-existing note: %1$s</string>

@@ -99,6 +99,7 @@ class RechercheDansLaNoteEcranTest {
                         partageScelle = {},
                         versions = {},
                         dupliquer = {},
+                        imprimer = null,
                     ),
                     onExporter = {},
                     onCopier = {},

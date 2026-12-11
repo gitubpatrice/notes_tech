@@ -135,6 +135,7 @@
     <string name="note_editor_tooltip_dictate">Dettatura vocale</string>
     <string name="note_editor_tooltip_done">Fine</string>
     <string name="note_editor_menu_export">Esporta in Markdown</string>
+    <string name="note_editor_menu_print">Stampa o salva in PDF</string>
     <string name="note_editor_menu_trash">Sposta nel cestino</string>
     <string name="note_editor_backlinks">Note che rimandano qui</string>
     <string name="note_editor_backlink_dangling">Link a una nota inesistente: %1$s</string>

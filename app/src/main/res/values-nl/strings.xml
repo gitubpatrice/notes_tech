@@ -130,6 +130,7 @@
     <string name="note_editor_tooltip_dictate">Dicteren</string>
     <string name="note_editor_tooltip_done">Klaar</string>
     <string name="note_editor_menu_export">Exporteren naar Markdown</string>
+    <string name="note_editor_menu_print">Afdrukken of opslaan als pdf</string>
     <string name="note_editor_menu_trash">Naar prullenbak verplaatsen</string>
     <string name="note_editor_backlinks">Notities die hiernaar linken</string>
     <string name="note_editor_backlink_dangling">Link naar niet-bestaande notitie: %1$s</string>

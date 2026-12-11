@@ -25,7 +25,7 @@
 | Audits de fin (3 axes, i18n, plongée data-room sur D-057) et leurs correctifs | « fais tout ce qu'il faut », 2026-12-06 | ci-dessous, § Audits de fin |
 | **D-058** Barre de mise en forme | Patrice 2026-12-11 | codé, tests JVM |
 | **D-059** Modèles de notes intégrés, « Dupliquer » | Patrice 2026-12-11 | codé, tests JVM |
-| **D-060** Imprimer / enregistrer en PDF | Patrice 2026-12-11 | prévu |
+| **D-060** Imprimer / enregistrer en PDF | Patrice 2026-12-11 | codé, tests JVM |
 | **D-061** Étiquettes | Patrice 2026-12-11 | prévu |
 | **D-062** Widget d'écran d'accueil | Patrice 2026-12-11 | prévu |
 
@@ -198,6 +198,42 @@ KSP par `audits/verifier-schema-room-vs-flutter.py`.
   `VersionsDeLEditeur`, passe par `tenterUneAction` — une action à la fois, un échec dit
   (`note_duplicate_failed`, origine `DUPLICATION`).
 
+## D-060 — Imprimer ou enregistrer en PDF
+
+- **Où** : « Imprimer ou enregistrer en PDF », dans le ⋮ de l'éditeur, après l'export. Il ouvre l'écran
+  d'impression d'Android : une imprimante, ou « Enregistrer au format PDF », l'imprimante du système, qui
+  demande où enregistrer. Aucune permission : ni le `PrintManager` ni le PDF du système n'en demandent.
+- **Le texte à l'écran**, enregistré ou pas encore, comme « Dupliquer » (`NoteAImprimer.de`) : le titre de
+  la note en tête, puis son texte **tel que la lecture le montre** — le même lecteur
+  (`MarkdownPreviewReader`), aplati par `ElementsImprimes` : titres, gras, italique, barré, code sur fond
+  gris, citations et leur barre, listes et leurs puces ou numéros, cases dessinées (cochées ou non, grisé
+  d'une tâche faite comme D-047), tableaux en grille, filets. Une image reste son texte, jamais chargée ;
+  un lien est souligné, sans son adresse.
+- **Sans WebView** : `StaticLayout` sur les pages de `PrintedPdfDocument`. Pas de HTML à échapper, pas de
+  moteur à empêcher de charger quoi que ce soit, et un seul lecteur pour l'écran et le papier. Noir sur
+  blanc, quels que soient la couleur de la note et le thème ; marges d'au moins 3/4 de pouce (plus si
+  l'imprimante le demande), numéro de page « 2 / 5 » en bas.
+- **Pages** (`Pagination`, pur) : coupe entre deux lignes, jamais dans une ; une rangée de tableau n'est
+  jamais coupée ; l'espace avant un bloc tombe en haut de page ; un titre n'est jamais seul en bas de page
+  ; une ligne plus haute qu'une page occupe la sienne, coupée par le bas — la coupe finit toujours.
+- **Hors du fil principal** : lecture et mesure (`onLayout`), puis dessin (`onWrite`), dans des
+  coroutines qu'annule l'écran d'impression (`CancellationSignal`) ; l'adaptateur ne garde que le contexte
+  de l'application.
+- **Mêmes refus que l'export** : jamais une note à durée de vie ou lue une fois (D-043 ; une feuille de
+  papier survit à toute durée) — l'entrée est cachée, et `NoteAImprimer.de` refuse encore. Pas d'entrée
+  sur un appareil sans service d'impression (`FEATURE_PRINTING`).
+- **Le nom du travail** est montré par le système — file d'impression, notification, écran verrouillé
+  compris — et devient le nom du PDF : celui de l'export (`NoteMarkdown.safeFileName`) ; pour une note de
+  coffre, celui d'une note sans titre (« note-1a2b3c4d ») : son titre reste dans l'appli, comme dans les
+  listes (D-055).
+- ⚠️ **Ce qui sort de l'appli** : le texte part vers le système d'impression d'Android, puis vers le
+  service et l'imprimante que l'utilisateur choisit (une imprimante réseau le reçoit du service
+  d'impression, pas de Notes Tech, qui n'a toujours aucune permission réseau), ou dans un PDF en clair là
+  où il l'enregistre. L'aperçu d'impression est un écran du système, qui n'est pas protégé des captures
+  comme l'éditeur. L'adaptateur garde le texte jusqu'à la fin du travail, un coffre fermé entre-temps
+  compris : il a été demandé à l'écran. **À dire dans la politique de confidentialité** (sept langues),
+  avec D-061 et D-062.
+
 ## Audits de fin (2026-12-06)
 
 Trois audits sur le delta `v3.6.0..feat/3.7.0` : `android-3-axes-auditor`, `android-i18n-strings-cleaner`
@@ -259,6 +295,15 @@ Non retenus ou laissés : B5 (un checkpoint à chaque élagage — choix assumé
   modèle ; aucun modèle dans les Archives ; le bouton + demande une note vierge), `CasesDeLaNoteTest`
   (copie du texte à l'écran, même dossier, ouverte ; copie d'une note de coffre scellée et relue ; note à
   durée de vie jamais copiée), `EditeurTest` (entrée du menu remontée ; absente pour une durée de vie).
+- D-060 — JVM : `ElementsImprimesTest` (titre de la note, niveaux de titre, styles, listes imbriquées et
+  leurs marques, numéros au-delà d'un `Int`, cases après leur numéro, grisé d'une tâche faite, élément
+  vide qui garde sa case, citation dans une liste, code et texte non lu, tableau et filet, liste première
+  dans un élément), `PaginationTest` (note vide = une page, coupe entre lignes, espace tombé en haut de
+  page, titre jamais seul, rangée déplacée entière, ligne plus haute qu'une page), `NoteAImprimerTest`
+  (texte à l'écran, nom de l'export, nom neutre d'une note de coffre, refus durée de vie / lecture
+  unique, rien tant que la note n'est pas affichée). Instrumentés : `PagesImprimeesTest` (PDF relu par
+  `PdfRenderer` : en-tête `%PDF-`, autant de pages qu'annoncé, de l'encre ; tous les blocs ; paysage et
+  papier minuscule), `EditeurTest` (entrée du menu remontée ; absente pour une durée de vie).
 
 ## Textes et surfaces publiques
 
@@ -266,5 +311,6 @@ Dix-sept chaînes × sept langues (`home_filter_*`, `selection_export*`, `settin
 `note_editor_redo` ; Annuler reprend `common_undo` ; `depot_erased_when_away`, correctif P-1 ;
 `note_versions*`, D-057) ; quatre de plus pour D-058 (`note_editor_format_*` ; la case reprend
 `note_editor_menu_checklist`) ; vingt-trois pour D-059 (`home_new_from_template`, dix-neuf `template_*`,
-`note_editor_menu_duplicate`, `note_duplicate_title`, `note_duplicate_failed`). À écrire au
+`note_editor_menu_duplicate`, `note_duplicate_title`, `note_duplicate_failed`) ; une pour D-060
+(`note_editor_menu_print`). À écrire au
 moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).

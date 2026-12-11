@@ -140,6 +140,7 @@
     <string name="note_editor_tooltip_dictate">Dictée vocale</string>
     <string name="note_editor_tooltip_done">Terminé</string>
     <string name="note_editor_menu_export">Exporter en Markdown</string>
+    <string name="note_editor_menu_print">Imprimer ou enregistrer en PDF</string>
     <string name="note_editor_menu_trash">Mettre à la corbeille</string>
     <string name="note_editor_backlinks">Notes qui mentionnent celle-ci</string>
     <string name="note_editor_backlink_dangling">Lien vers une note inexistante : %1$s</string>

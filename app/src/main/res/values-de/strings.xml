@@ -127,6 +127,7 @@
     <string name="note_editor_tooltip_dictate">Sprachdiktat</string>
     <string name="note_editor_tooltip_done">Fertig</string>
     <string name="note_editor_menu_export">Als Markdown exportieren</string>
+    <string name="note_editor_menu_print">Drucken oder als PDF speichern</string>
     <string name="note_editor_menu_trash">In den Papierkorb</string>
     <string name="note_editor_backlinks">Notizen, die hierher verlinken</string>
     <string name="note_editor_backlink_dangling">Link zu einer nicht vorhandenen Notiz: %1$s</string>

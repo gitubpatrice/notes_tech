@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Resources
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
@@ -51,6 +52,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.StarBorder
@@ -121,6 +123,9 @@ import com.filestech.notes_tech.ui.common.displayName
 import com.filestech.notes_tech.ui.common.ouvrirUnLienExterne
 import com.filestech.notes_tech.ui.common.partagerUnFichier
 import com.filestech.notes_tech.ui.common.rememberNoteDateFormatter
+import com.filestech.notes_tech.ui.impression.NoteAImprimer
+import com.filestech.notes_tech.ui.impression.impressionPossible
+import com.filestech.notes_tech.ui.impression.imprimer
 import com.filestech.notes_tech.ui.secure.SaisieDeCoffre
 import com.filestech.notes_tech.ui.secure.SecureWindowGuard
 import com.filestech.notes_tech.ui.theme.CouleursDeNote
@@ -129,7 +134,22 @@ import com.filestech.notes_tech.ui.vault.UnlockVaultSheet
 import com.filestech.notes_tech.ui.voice.SurcoucheDeDictee
 import com.filestech.notes_tech.ui.voice.rememberControleurDeDictee
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+
+/**
+ * D-060 (3.7.0): "Print / PDF" on the note [etat] holds when tapped — `null` on a device that prints nothing.
+ * [NoteAImprimer.de] refuses a note not shown, or with a lifetime.
+ */
+@Composable
+private fun rememberImpression(etat: StateFlow<EditorUiState>): (() -> Unit)? {
+    val activite = LocalActivity.current
+    return remember(activite, etat) {
+        activite?.takeIf(::impressionPossible)?.let { ecran ->
+            { NoteAImprimer.de(etat.value)?.let { imprimer(ecran, it) } }
+        }
+    }
+}
 
 /**
  * L'éditeur d'une note.
@@ -485,6 +505,7 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
                         ressources.getString(R.string.note_duplicate_title, titre)
                     }
                 },
+                imprimer = rememberImpression(viewModel.state),
             ),
             onExporter = { viewModel.exporterLaNote(libelleBoiteDeReception, mentionDeCoffre) },
             onCopier = {
@@ -856,6 +877,8 @@ fun NoteEditorScreen(
                             // its plain copy would outlive the erasing. The archive and the backup leave it
                             // out already; the view model refuses too.
                             onExporter = onExporter.takeIf { note.expiresAt == null && !note.readOnce },
+                            // D-060: nor printed — a sheet of paper outlives any lifetime.
+                            onImprimer = feuilles.imprimer?.takeIf { note.expiresAt == null && !note.readOnce },
                             onCopier = onCopier,
                             onCorbeille = onCorbeille,
                             onSupprimerDefinitivement = onSupprimerDefinitivement,
@@ -1526,6 +1549,8 @@ private fun MenuDeDebordement(
     onDupliquer: (() -> Unit)?,
     /** `null` for a note with a lifetime: never exported (D-043; audit 2026-12-06, P-2). */
     onExporter: (() -> Unit)?,
+    /** D-060 (3.7.0): `null` for a note with a lifetime, and on a device that prints nothing. */
+    onImprimer: (() -> Unit)?,
     onCopier: () -> Unit,
     onCorbeille: () -> Unit,
     onSupprimerDefinitivement: () -> Unit,
@@ -1681,6 +1706,17 @@ private fun MenuDeDebordement(
                 onClick = {
                     ouvert = false
                     onExporter()
+                },
+            )
+        }
+        // D-060 (3.7.0): after the export, the note as a document again — on paper, or a PDF.
+        if (onImprimer != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.note_editor_menu_print)) },
+                leadingIcon = { Icon(Icons.Outlined.Print, contentDescription = null) },
+                onClick = {
+                    ouvert = false
+                    onImprimer()
                 },
             )
         }

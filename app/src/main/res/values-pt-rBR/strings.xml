@@ -160,6 +160,7 @@
     <string name="note_editor_tooltip_dictate">Ditado por voz</string>
     <string name="note_editor_tooltip_done">Concluído</string>
     <string name="note_editor_menu_export">Exportar para Markdown</string>
+    <string name="note_editor_menu_print">Imprimir ou salvar como PDF</string>
     <string name="note_editor_menu_trash">Mover para a lixeira</string>
     <string name="note_editor_backlinks">Notas com links para esta</string>
     <string name="note_editor_backlink_dangling">Link para nota inexistente: %1$s</string>

@@ -118,6 +118,7 @@ class EditeurTest {
     private val exports = mutableListOf<Unit>()
     private val versionsOuvertes = mutableListOf<Unit>()
     private val duplications = mutableListOf<Unit>()
+    private val impressions = mutableListOf<Unit>()
     private val copies = mutableListOf<Unit>()
     private val corbeilles = mutableListOf<Unit>()
     private val suppressions = mutableListOf<Unit>()
@@ -199,6 +200,7 @@ class EditeurTest {
                             partageScelle = {},
                             versions = { versionsOuvertes += Unit },
                             dupliquer = { duplications += Unit },
+                            imprimer = { impressions += Unit },
                         ),
                         onExporter = { exports += Unit },
                         onCopier = { copies += Unit },
@@ -675,6 +677,7 @@ class EditeurTest {
             R.string.note_editor_menu_duplicate,
             R.string.note_editor_menu_move,
             R.string.note_editor_menu_export,
+            R.string.note_editor_menu_print,
             R.string.note_editor_menu_copy_markdown,
             R.string.note_editor_menu_trash,
             R.string.trash_delete_forever,
@@ -689,6 +692,7 @@ class EditeurTest {
         assertThat(duplications).hasSize(1)
         assertThat(deplacements).hasSize(1)
         assertThat(exports).hasSize(1)
+        assertThat(impressions).hasSize(1)
         assertThat(copies).hasSize(1)
         assertThat(corbeilles).hasSize(1)
         assertThat(suppressions).hasSize(1)
@@ -710,6 +714,8 @@ class EditeurTest {
         regle.onNodeWithText(texte(R.string.note_versions)).assertDoesNotExist()
         // D-059: nor a copy — it would outlive what was asked of the note.
         regle.onNodeWithText(texte(R.string.note_editor_menu_duplicate)).assertDoesNotExist()
+        // D-060: nor printed — a sheet of paper outlives any lifetime.
+        regle.onNodeWithText(texte(R.string.note_editor_menu_print)).assertDoesNotExist()
     }
 
     // ------------------------------------------------------------------ le panneau de liens
