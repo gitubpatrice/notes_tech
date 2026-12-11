@@ -405,6 +405,8 @@
     <string name="shortcut_new_note_long">Nieuwe notitie</string>
     <string name="shortcut_dictation">Dicteren</string>
     <string name="shortcut_dictation_long">Een notitie dicteren</string>
+    <string name="widget_actions_label">Snelle acties</string>
+    <string name="widget_actions_description">Nieuwe notitie, dicteren, snel deponeren: met één tik vanaf het startscherm. Toont geen van je notities.</string>
     <string name="depot_title">Snel deponeren</string>
     <string name="depot_explanation">Wordt in de Inbox gezet zonder Notes Tech te ontgrendelen. Niets van wat de app bevat, is hier te lezen.</string>
     <string name="depot_erased_when_away">Gaat het scherm uit, of verlaat je dit scherm langer dan een minuut, dan wordt je tekst gewist.</string>

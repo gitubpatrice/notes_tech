@@ -416,6 +416,8 @@
     <string name="shortcut_new_note_long">Nouvelle note</string>
     <string name="shortcut_dictation">Dicter</string>
     <string name="shortcut_dictation_long">Dicter une note</string>
+    <string name="widget_actions_label">Actions rapides</string>
+    <string name="widget_actions_description">Nouvelle note, dicter, dépôt rapide : d\'un appui depuis l\'écran d\'accueil. N\'affiche aucune de vos notes.</string>
     <string name="depot_title">Dépôt rapide</string>
     <string name="depot_explanation">S\'écrit dans la Boîte de réception sans déverrouiller Notes Tech. Rien de ce que l\'appli contient ne se lit ici.</string>
     <string name="depot_erased_when_away">Si l\'écran s\'éteint, ou si vous quittez cet écran plus d\'une minute, ce que vous avez tapé est effacé.</string>

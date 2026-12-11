@@ -411,6 +411,8 @@
     <string name="shortcut_new_note_long">Nueva nota</string>
     <string name="shortcut_dictation">Dictar</string>
     <string name="shortcut_dictation_long">Dictar una nota</string>
+    <string name="widget_actions_label">Acciones rápidas</string>
+    <string name="widget_actions_description">Nueva nota, dictar, depósito rápido: con un toque desde la pantalla de inicio. No muestra ninguna de sus notas.</string>
     <string name="depot_title">Depósito rápido</string>
     <string name="depot_explanation">Se escribe en la Bandeja de entrada sin desbloquear Notes Tech. Aquí no se puede leer nada de lo que contiene la app.</string>
     <string name="depot_erased_when_away">Si la pantalla se apaga, o sale de esta pantalla más de un minuto, su texto se borra.</string>

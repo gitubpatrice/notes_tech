@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      3.7.0 (D-062) — the home-screen widget's buttons (`layout/widget_actions.xml`). `parent=""`: a dotted
+      name would otherwise ask for a style "NotesTech.Widget" that does not exist.
+      Its colours, `widget_fond` and `widget_texte`, follow the phone's dark theme (`values-night`).
+    -->
+    <style name="NotesTech.Widget.Bouton" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">4dp</item>
+    </style>
+
+    <!-- Decorative: the label beside it says the action, and TalkBack reads it. -->
+    <style name="NotesTech.Widget.Icone" parent="">
+        <item name="android:layout_width">28dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="NotesTech.Widget.Libelle" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/widget_texte</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

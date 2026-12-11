@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  3.7.0 (D-062) — the home-screen widget, as the launcher reads it. See `WidgetDesActions`.
+
+  - `widgetCategory` home_screen ONLY: never the lock screen, where the quick drop would open on a phone
+    not unlocked — its tile asks for the unlock first.
+  - `updatePeriodMillis` 0: nothing to refresh on a timer, nothing in it comes from the notes.
+  - Three cells by one, wider or taller at will. `previewLayout`, `description` and the target cells are
+    read from Android 12 on; earlier launchers show the app's icon in their list.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_actions_description"
+    android:initialLayout="@layout/widget_actions"
+    android:minWidth="180dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:previewLayout="@layout/widget_actions"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="3"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

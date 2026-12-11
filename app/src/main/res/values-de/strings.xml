@@ -392,6 +392,8 @@
     <string name="shortcut_new_note_long">Neue Notiz</string>
     <string name="shortcut_dictation">Diktieren</string>
     <string name="shortcut_dictation_long">Notiz diktieren</string>
+    <string name="widget_actions_label">Schnellaktionen</string>
+    <string name="widget_actions_description">Neue Notiz, Diktieren, Schnellablage: mit einem Tippen vom Startbildschirm. Zeigt keine Ihrer Notizen.</string>
     <string name="depot_title">Schnellablage</string>
     <string name="depot_explanation">Wird im Eingang gespeichert, ohne Notes Tech zu entsperren. Nichts, was die App enthält, ist hier lesbar.</string>
     <string name="depot_erased_when_away">Geht der Bildschirm aus oder verlassen Sie diese Ansicht länger als eine Minute, wird Ihr Text gelöscht.</string>

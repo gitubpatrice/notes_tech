@@ -119,6 +119,24 @@
         </service>
 
         <!--
+          3.7.0 (D-062) — the home-screen widget: three buttons, the launcher shortcuts' actions, and no
+          note. NOT exported: its updates come from the widget service, which is the system, and its
+          buttons are pending intents made by this app. No permission asked, none required of a caller.
+          See `WidgetDesActions`.
+        -->
+        <receiver
+            android:name=".ui.raccourcis.WidgetDesActions"
+            android:exported="false"
+            android:label="@string/widget_actions_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_actions_info" />
+        </receiver>
+
+        <!--
           3.4.0 (D-044) — "Open with → Notes Tech" on a sealed note (.ntnote). Exported, as "Open with"
           requires; no screen: it reads the file (content:// of another app only, bounded in size and in
           time, magic checked), deposits it in memory and opens the app, which asks for the code once

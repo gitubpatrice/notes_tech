@@ -25,4 +25,8 @@
       qu'on ouvre la nuit, n'est pas une identité de marque à reproduire.
     -->
     <color name="splash_background">#FFFFFF</color>
+
+    <!-- 3.7.0 (D-062): the home-screen widget — the app's light surface and text (`Theme.kt`). -->
+    <color name="widget_fond">#F6F8FA</color>
+    <color name="widget_texte">#1F2328</color>
 </resources>

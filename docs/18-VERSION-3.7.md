@@ -27,7 +27,7 @@
 | **D-059** Modèles de notes intégrés, « Dupliquer » | Patrice 2026-12-11 | codé, tests JVM |
 | **D-060** Imprimer / enregistrer en PDF | Patrice 2026-12-11 | codé, tests JVM |
 | **D-061** Étiquettes | Patrice 2026-12-11 | codé, tests JVM |
-| **D-062** Widget d'écran d'accueil | Patrice 2026-12-11 | prévu |
+| **D-062** Widget d'écran d'accueil | Patrice 2026-12-11 | codé, tests JVM et instrumentés |
 
 ## D-053 — Filtre par couleur
 
@@ -268,6 +268,42 @@ KSP par `audits/verifier-schema-room-vs-flutter.py`.
   detekt (`TooManyFunctions`, 20 par interface, 45 par classe — non relevé), `observeFavorites`, morte
   depuis le portage (aucun écran Favoris), est retirée de `NoteDao` et de `NotesRepository`.
 
+## D-062 — Widget d'écran d'accueil
+
+- **Trois boutons, aucune note** : « Nouvelle note », « Dicter », « Dépôt rapide » — les trois raccourcis
+  de l'icône (D-041, D-042), mêmes icônes, mêmes libellés, mêmes cibles. 🔴 Un widget est dessiné par
+  l'écran d'accueil, hors de l'appli : ce qu'il montrerait échapperait au verrou, au code panique et à la
+  fenêtre protégée. Il ne montre donc rien qui vienne des notes, et n'a rien à suivre quand elles
+  changent. **Une note épinglée en clair sur l'écran d'accueil n'est pas faite : décision de Patrice**
+  (elle demanderait au moins de se cacher appli verrouillée et après une panique).
+- **Une seule liste pour les raccourcis et le widget** : `ActionRapide` (identifiant, libellés, icône,
+  cible) ; `publierLesRaccourcis` la lit au lieu de ses trois appels écrits à la main. Les identifiants des
+  raccourcis ne changent pas — un raccourci épinglé se retrouve par le sien (`RaccourcisTest` les garde).
+- **Les boutons** : des `PendingIntent` explicites et IMMUABLES vers les activités NON exportées des
+  raccourcis (`RaccourciActivity`, `DepotActivity`) — un `PendingIntent` part au nom de l'appli qui l'a
+  fait ; le lanceur peut l'envoyer, pas le changer. Lancées comme un raccourci : `NEW_TASK | CLEAR_TASK`.
+- **Récepteur NON exporté** : ses mises à jour viennent du service des widgets, qui est le système ; le
+  lanceur le trouve quand même (`WidgetDesActionsTest` le vérifie par `getInstalledProvidersForPackage`).
+  Aucune permission demandée ni exigée — les quatre permissions du manifeste fusionné ne bougent pas.
+- **Écran d'accueil seulement** (`widgetCategory`), jamais l'écran verrouillé : la tuile du dépôt demande
+  de déverrouiller le téléphone d'abord ; sur l'écran d'accueil, il l'est déjà.
+- **Aucune mise à jour périodique** (`updatePeriodMillis` 0). Seule la langue des libellés peut changer :
+  `MainActivity` les redessine au démarrage (`rafraichirLesWidgets`), là où une langue choisie dans
+  l'appli prend effet. Les couleurs suivent le thème sombre du téléphone (`values-night`), pas le réglage
+  de l'appli : c'est le lanceur qui dessine.
+- 3 × 1 cases, redimensionnable ; aperçu et description dans la liste des widgets à partir d'Android 12.
+  Deux chaînes × sept langues (`widget_actions_label`, `widget_actions_description`).
+
+## Politique de confidentialité (sept langues, 2026-12-11)
+
+Date « 11 décembre 2026 ». Trois puces : **Impression et PDF** (D-060 : le texte part vers le système
+d'impression d'Android, une imprimante réseau le reçoit du service d'impression et non de Notes Tech, un
+PDF est en clair, l'aperçu n'est pas protégé des captures, nom du travail neutre pour une note de coffre,
+pas de note à durée de vie) ; **Widget de l'écran d'accueil** (D-062 : trois boutons, rien des notes) ;
+**Étiquettes d'une note de coffre** reprise (D-061 : l'appli n'en ajoute pas ; celles d'avant l'entrée au
+coffre restent hors de son chiffrement). Le dépôt rapide cite le widget parmi ses entrées. Les versions
+précédentes (D-057) y étaient déjà, sans changement de date : la nouvelle date les couvre.
+
 ## Audits de fin (2026-12-06)
 
 Trois audits sur le delta `v3.6.0..feat/3.7.0` : `android-3-axes-auditor`, `android-i18n-strings-cleaner`
@@ -346,6 +382,11 @@ Non retenus ou laissés : B5 (un checkpoint à chaque élagage — choix assumé
   scellée), `EditeurTest` (entrée remontée ; absente sur une note de coffre, témoin compris), `AccueilTest`
   (la feuille du filtre offre les étiquettes et remonte celle choisie ; sans étiquette, elle dit où en
   ajouter ; filtre qui ne garde rien, retiré par sa puce ou par le bouton).
+- D-062 — JVM : `RaccourcisTest` (identifiants des raccourcis inchangés, dans leur ordre). Instrumentés :
+  `WidgetDesActionsTest` (trouvé par le service des widgets malgré un récepteur non exporté, écran
+  d'accueil seulement, aucune minuterie ; chaque bouton : libellé dans la langue de l'appli, son
+  `PendingIntent`, son activité non exportée ; Nouvelle note et Dicter demandent ce que demandent les
+  raccourcis) — 3 / 3 sur l'émulateur API 29 le 2026-12-11.
 
 ## Textes et surfaces publiques
 
@@ -355,5 +396,5 @@ Dix-sept chaînes × sept langues (`home_filter_*`, `selection_export*`, `settin
 `note_editor_menu_checklist`) ; vingt-trois pour D-059 (`home_new_from_template`, dix-neuf `template_*`,
 `note_editor_menu_duplicate`, `note_duplicate_title`, `note_duplicate_failed`) ; une pour D-060
 (`note_editor_menu_print`) ; quatorze pour D-061 (`note_editor_menu_tags`, `note_tags_*`,
-`home_filter_tag*`). À écrire au
+`home_filter_tag*`) ; deux pour D-062 (`widget_actions_label`, `widget_actions_description`). À écrire au
 moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).

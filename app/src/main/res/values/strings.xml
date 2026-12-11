@@ -469,6 +469,9 @@
     <string name="shortcut_new_note_long">New note</string>
     <string name="shortcut_dictation">Dictate</string>
     <string name="shortcut_dictation_long">Dictate a note</string>
+    <!-- D-062 (3.7.0): the home-screen widget, as the launcher's widget list names it. -->
+    <string name="widget_actions_label">Quick actions</string>
+    <string name="widget_actions_description">New note, dictate, quick drop: one tap from the home screen. Shows none of your notes.</string>
     <string name="depot_title">Quick drop</string>
     <string name="depot_explanation">Written to the Inbox without unlocking Notes Tech. Nothing the app holds can be read here.</string>
     <string name="depot_erased_when_away">Turn the screen off, or leave this screen for more than a minute, and what you typed is erased.</string>
