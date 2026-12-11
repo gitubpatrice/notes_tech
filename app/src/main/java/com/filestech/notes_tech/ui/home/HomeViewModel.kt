@@ -325,14 +325,14 @@ class HomeViewModel @Inject constructor(
 
     fun onSortSelected(mode: NoteSortMode) = settings.setSort(mode)
 
-    /** Filters the list by [couleur], or shows every note for `null` (3.7.0, D-053). The selection is left. */
+    /** Filters the list by [couleur], or shows every note for `null` (3.7.0, D-053). The selection is emptied. */
     fun onFiltreCouleur(couleur: NoteColor?) {
         filtreCouleur.value = couleur
         savedState[CLE_FILTRE_COULEUR] = couleur?.id
         viderLaSelection()
     }
 
-    /** Filters the list by [etiquette], or shows every note for `null` (3.7.0, D-061). The selection is left. */
+    /** Filters the list by [etiquette], or shows every note for `null` (3.7.0, D-061). The selection is emptied. */
     fun onFiltreEtiquette(etiquette: String?) {
         filtreEtiquette.value = etiquette
         savedState[CLE_FILTRE_ETIQUETTE] = etiquette

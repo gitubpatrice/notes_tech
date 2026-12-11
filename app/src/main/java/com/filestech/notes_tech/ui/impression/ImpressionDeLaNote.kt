@@ -43,14 +43,20 @@ internal fun imprimer(activite: Activity, note: NoteAImprimer) {
  * measure — and stop when the print screen cancels.
  *
  * ⚠️ It holds the note's text until the print screen is done with it ([onFinish]) — a vault closed in
- * between included: the user asked for this text to be printed while it was on screen.
+ * between included: the user asked for this text to be printed while it was on screen. Then it lets go of
+ * it: the print framework may keep the adapter well after the job.
+ *
+ * Every call comes on the main thread, the coroutines' too ([MainScope]): [fini] needs no lock.
  */
-private class ImpressionDeLaNote(private val context: Context, private val note: NoteAImprimer) :
-    PrintDocumentAdapter() {
+private class ImpressionDeLaNote(private val context: Context, note: NoteAImprimer) : PrintDocumentAdapter() {
 
     private val portee = MainScope()
+    private var note: NoteAImprimer? = note
     private var travail: Job? = null
     private var pages: PagesImprimees? = null
+
+    /** The job is over ([onFinish]): its work is cancelled, and no callback is owed to anyone. */
+    private var fini = false
 
     override fun onLayout(
         anciens: PrintAttributes?,
@@ -61,7 +67,8 @@ private class ImpressionDeLaNote(private val context: Context, private val note:
     ) {
         travail?.cancel()
         pages = null
-        if (annulation.isCanceled) {
+        val aImprimer = note
+        if (annulation.isCanceled || aImprimer == null) {
             rappel.onLayoutCancelled()
             return
         }
@@ -69,17 +76,17 @@ private class ImpressionDeLaNote(private val context: Context, private val note:
             try {
                 val mesurees = withContext(Dispatchers.Default) {
                     val verifier = { ensureActive() }
-                    val blocs = MarkdownPreviewReader.read(note.contenu, verifier)
-                    PagesImprimees(context, nouveaux, ElementsImprimes.de(note.titre, blocs), verifier)
+                    val blocs = MarkdownPreviewReader.read(aImprimer.contenu, verifier)
+                    PagesImprimees(context, nouveaux, ElementsImprimes.de(aImprimer.titre, blocs), verifier)
                 }
                 pages = mesurees
-                val info = PrintDocumentInfo.Builder("${note.nom}.pdf")
+                val info = PrintDocumentInfo.Builder("${aImprimer.nom}.pdf")
                     .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
                     .setPageCount(mesurees.nombre)
                     .build()
                 rappel.onLayoutFinished(info, true)
             } catch (e: CancellationException) {
-                rappel.onLayoutCancelled()
+                if (!fini) rappel.onLayoutCancelled()
                 throw e
             } catch (e: Exception) {
                 Timber.w(e, "impression : mise en page")
@@ -113,7 +120,7 @@ private class ImpressionDeLaNote(private val context: Context, private val note:
                 }
                 rappel.onWriteFinished(arrayOf(PageRange.ALL_PAGES))
             } catch (e: CancellationException) {
-                rappel.onWriteCancelled()
+                if (!fini) rappel.onWriteCancelled()
                 throw e
             } catch (e: Exception) {
                 Timber.w(e, "impression : ecriture")
@@ -125,7 +132,9 @@ private class ImpressionDeLaNote(private val context: Context, private val note:
     }
 
     override fun onFinish() {
+        fini = true
         portee.cancel()
         pages = null
+        note = null
     }
 }

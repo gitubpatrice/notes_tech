@@ -57,7 +57,7 @@ O menu **Configurações → Modo de emergência** apaga de uma só vez:
 - o modelo Whisper instalado na área isolada do aplicativo,
 - as preferências (exceto `db_encrypted_v1` e `secure_window_enabled`, mantidas para a coerência na reinicialização).
 
-O modo de emergência não alcança um backup criptografado salvo fora do aplicativo, onde quer que você o tenha colocado: exclua-o você mesmo.
+O modo de emergência não alcança um backup criptografado salvo fora do aplicativo, onde quer que você o tenha colocado: exclua-o você mesmo. Também não alcança um PDF que você salvou, nem um trabalho de impressão já entregue ao Android.
 
 O apagamento **não é atômico**, e a ordem das etapas foi pensada em função disso: a chave de criptografia é destruída **antes** dos apagamentos longos, depois vêm os arquivos sem criptografia e, por fim, o resto. Um desligamento repentino a qualquer instante deixa, portanto, o estado mais seguro que se podia alcançar naquele instante — na pior das hipóteses, um banco de dados reduzido a ruído. A tela final informa o que falhou e **se algo legível pode ter ficado**.
 

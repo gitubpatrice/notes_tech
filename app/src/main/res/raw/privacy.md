@@ -57,7 +57,7 @@ The **Settings → Panic mode** menu wipes in bulk:
 - the Whisper model installed in the sandbox,
 - the preferences (except `db_encrypted_v1` and `secure_window_enabled` kept for restart consistency).
 
-Panic mode does not reach an encrypted backup saved outside the app, wherever you put it: delete it yourself.
+Panic mode does not reach an encrypted backup saved outside the app, wherever you put it: delete it yourself. Nor does it reach a PDF you saved, or a print job already handed to Android.
 
 The wipe is **not atomic**, and the step order is designed around that: the encryption key is destroyed **before** the long erasures, then the cleartext files, then the rest. An abrupt shutdown at any instant therefore leaves the safest state reachable at that instant — at worst a database reduced to noise. The final screen states what failed, and **whether anything readable may remain**.
 

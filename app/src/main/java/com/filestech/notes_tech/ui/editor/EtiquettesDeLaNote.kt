@@ -56,6 +56,8 @@ internal class EtiquettesDeLaNote(
         if (nouvelles == note.tags) return
         tenter(ActionDEditeur.OrigineDErreur.ETIQUETTES) {
             ecriture.withLock {
+                // Read again under the lock: the note may have entered a vault, or another note be on screen.
+                if (!permises(etat.value) || etat.value.note?.id != note.id) return@withLock
                 // `false`: the note is gone — deleted elsewhere meanwhile, a nominal case of the repository.
                 if (!notes.updateTags(note.id, nouvelles)) return@withLock
                 val relue = notes.find(note.id) ?: return@withLock

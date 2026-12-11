@@ -45,7 +45,8 @@ internal class CopieDeLaNote(
                 folderId = note.folderId,
                 title = titre,
                 content = contenu,
-                tags = note.tags,
+                // D-061: no tags given to a vault note — those of an older note stay with it alone.
+                tags = if (etat.isVaultNote) emptyList() else note.tags,
                 color = note.color,
             )
             ouvrir(copie.id)

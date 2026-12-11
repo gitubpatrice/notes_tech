@@ -57,7 +57,7 @@ Das Menü **Einstellungen → Panikmodus** löscht in einem Durchgang:
 - das in der Sandbox installierte Whisper-Modell,
 - die Einstellungen (außer `db_encrypted_v1` und `secure_window_enabled`, die für einen konsistenten Neustart erhalten bleiben).
 
-Der Panikmodus erreicht keine verschlüsselte Sicherung, die außerhalb der App gespeichert ist, wo auch immer Sie sie abgelegt haben: Löschen Sie sie selbst.
+Der Panikmodus erreicht keine verschlüsselte Sicherung, die außerhalb der App gespeichert ist, wo auch immer Sie sie abgelegt haben: Löschen Sie sie selbst. Ebenso wenig erreicht er ein gespeichertes PDF oder einen Druckauftrag, der bereits an Android übergeben wurde.
 
 Das Löschen ist **nicht atomar**, und die Reihenfolge der Schritte ist darauf ausgelegt: Der Verschlüsselungsschlüssel wird **vor** den langen Löschvorgängen zerstört, dann die unverschlüsselten Dateien, dann der Rest. Ein abruptes Beenden zu jedem beliebigen Zeitpunkt hinterlässt daher den sichersten Zustand, der zu diesem Zeitpunkt erreichbar ist — schlimmstenfalls eine auf Rauschen reduzierte Datenbank. Der letzte Bildschirm nennt, was fehlgeschlagen ist, und **ob etwas Lesbares übrig bleiben kann**.
 

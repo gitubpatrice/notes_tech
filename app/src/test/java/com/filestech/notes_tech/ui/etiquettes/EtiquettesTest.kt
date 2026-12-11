@@ -47,6 +47,9 @@ class EtiquettesTest {
     fun `the import's bounds — characters per tag, tags per note`() {
         val longue = Etiquettes.ajouter(emptyList(), "x".repeat(LecteurMarkdown.ETIQUETTE_MAX + 50)).single()
         assertThat(longue).hasLength(LecteurMarkdown.ETIQUETTE_MAX)
+        // Cut in the middle of an emoji, the tag loses the half: never a lone surrogate in the database.
+        val emoji = Etiquettes.nettoyer("x".repeat(LecteurMarkdown.ETIQUETTE_MAX - 1) + "\uD83D\uDE00")
+        assertThat(emoji).isEqualTo("x".repeat(LecteurMarkdown.ETIQUETTE_MAX - 1))
 
         val presque = (1 until LecteurMarkdown.ETIQUETTES_MAX).map { "t$it" }
         val pleines = Etiquettes.ajouter(presque, "a, b, c")

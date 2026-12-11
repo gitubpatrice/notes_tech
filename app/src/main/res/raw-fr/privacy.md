@@ -57,7 +57,7 @@ Le menu **Réglages → Mode panique** efface en bloc :
 - le modèle Whisper installé dans le sandbox,
 - les préférences (sauf `db_encrypted_v1` et `secure_window_enabled` conservées pour cohérence du redémarrage).
 
-Le mode panique n'atteint pas une sauvegarde chiffrée enregistrée hors de l'application, où que vous l'ayez mise : supprimez-la vous-même.
+Le mode panique n'atteint pas une sauvegarde chiffrée enregistrée hors de l'application, où que vous l'ayez mise : supprimez-la vous-même. Il n'atteint pas non plus un PDF que vous avez enregistré, ni un travail d'impression déjà confié à Android.
 
 L'effacement **n'est pas atomique**, et l'ordre des étapes est conçu pour cela : la clé de chiffrement est détruite **avant** les effacements longs, puis viennent les fichiers en clair, puis le reste. Un arrêt brutal à n'importe quel instant laisse donc l'état le plus sûr atteignable à cet instant — au pire une base réduite à du bruit. L'écran de fin indique ce qui a échoué, et **s'il peut subsister quelque chose de lisible**.
 

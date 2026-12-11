@@ -21,7 +21,8 @@ internal data class NoteAImprimer(val nom: String, val titre: String, val conten
         fun de(etat: EditorUiState): NoteAImprimer? {
             val note = etat.note?.takeIf { etat.texteAffiche } ?: return null
             if (note.expiresAt != null || note.readOnce) return null
-            val nom = NoteMarkdown.safeFileName(if (etat.isVaultNote) "" else etat.title, note.id).removeSuffix(".md")
+            val titreDuNom = if (etat.isVaultNote || note.isLocked) "" else etat.title
+            val nom = NoteMarkdown.safeFileName(titreDuNom, note.id).removeSuffix(".md")
             return NoteAImprimer(nom, etat.title, etat.content.text)
         }
     }

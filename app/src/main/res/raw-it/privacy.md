@@ -57,7 +57,7 @@ Il menu **Impostazioni → Modalità panico** cancella in blocco:
 - il modello Whisper installato nella sandbox,
 - le preferenze (tranne `db_encrypted_v1` e `secure_window_enabled`, conservate per un riavvio coerente).
 
-La modalità panico non raggiunge un backup cifrato salvato fuori dall'app, ovunque lo abbia messo: lo elimini lei stesso.
+La modalità panico non raggiunge un backup cifrato salvato fuori dall'app, ovunque lo abbia messo: lo elimini lei stesso. Non raggiunge neppure un PDF salvato, né un lavoro di stampa già affidato ad Android.
 
 La cancellazione **non è atomica**, e l'ordine dei passaggi è pensato di conseguenza: la chiave di cifratura viene distrutta **prima** delle cancellazioni lunghe, poi i file in chiaro, poi il resto. Una chiusura improvvisa in qualsiasi istante lascia quindi lo stato più sicuro raggiungibile in quell'istante: nel peggiore dei casi, un database ridotto a rumore. La schermata finale indica che cosa non è riuscito e **se può restare qualcosa di leggibile**.
 

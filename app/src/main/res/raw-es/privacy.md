@@ -57,7 +57,7 @@ El menú **Ajustes → Modo pánico** borra de una vez:
 - el modelo Whisper instalado en el espacio aislado,
 - las preferencias (excepto `db_encrypted_v1` y `secure_window_enabled`, que se conservan para que el reinicio sea coherente).
 
-El modo pánico no alcanza una copia de seguridad cifrada guardada fuera de la aplicación, dondequiera que la haya puesto: bórrela usted mismo.
+El modo pánico no alcanza una copia de seguridad cifrada guardada fuera de la aplicación, dondequiera que la haya puesto: bórrela usted mismo. Tampoco alcanza un PDF que haya guardado, ni un trabajo de impresión ya entregado a Android.
 
 El borrado **no es atómico**, y el orden de los pasos está pensado en función de ello: la clave de cifrado se destruye **antes** de los borrados largos, después los archivos sin cifrar y después el resto. Un cierre brusco en cualquier instante deja por tanto el estado más seguro alcanzable en ese instante: en el peor de los casos, una base de datos reducida a ruido. La pantalla final indica qué ha fallado y **si puede quedar algo legible**.
 

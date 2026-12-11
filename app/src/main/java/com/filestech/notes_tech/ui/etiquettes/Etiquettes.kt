@@ -44,6 +44,7 @@ internal object Etiquettes {
         .trimStart('#')
         .trim()
         .take(LecteurMarkdown.ETIQUETTE_MAX)
+        .let { if (it.lastOrNull()?.isHighSurrogate() == true) it.dropLast(1) else it }
         .trim()
         .takeIf { it.isNotEmpty() }
 

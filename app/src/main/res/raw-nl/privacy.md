@@ -57,7 +57,7 @@ Het menu **Instellingen → Paniekmodus** wist in één keer:
 - het Whisper-model dat in de sandbox is geïnstalleerd,
 - de voorkeuren (behalve `db_encrypted_v1` en `secure_window_enabled`, die behouden blijven voor een consistente herstart).
 
-De paniekmodus bereikt geen versleutelde back-up die buiten de app is opgeslagen, waar je die ook hebt neergezet: verwijder die zelf.
+De paniekmodus bereikt geen versleutelde back-up die buiten de app is opgeslagen, waar je die ook hebt neergezet: verwijder die zelf. Ook een opgeslagen pdf, of een afdruktaak die al aan Android is gegeven, bereikt hij niet.
 
 Het wissen is **niet atomair**, en de volgorde van de stappen is daarop afgestemd: de versleutelingssleutel wordt vernietigd **vóór** het langdurige wissen, daarna de onversleutelde bestanden, daarna de rest. Een abrupte afsluiting op welk moment ook laat dus de veiligste toestand achter die op dat moment bereikbaar is — in het slechtste geval een database die tot ruis is teruggebracht. Het laatste scherm vermeldt wat er is mislukt, en **of er nog iets leesbaars kan zijn achtergebleven**.
 
