@@ -152,6 +152,9 @@
     <string name="note_versions_failed">De versies konden niet worden gelezen.</string>
     <string name="note_versions_restored">Versie hersteld — de vorige tekst staat bij de versies.</string>
     <string name="note_versions_restore_failed">Versie niet hersteld: %1$s</string>
+    <string name="note_editor_menu_duplicate">Dupliceren</string>
+    <string name="note_duplicate_title">%1$s (kopie)</string>
+    <string name="note_duplicate_failed">Notitie niet gedupliceerd: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Notitie naar prullenbak verplaatst</string>
     <string name="common_undo">Ongedaan maken</string>
@@ -432,6 +435,26 @@
     </plurals>
     <string name="note_share_sealed">Verzegeld delen</string>
     <string name="home_open_sealed">Een verzegelde notitie openen</string>
+    <string name="home_new_from_template">Nieuwe notitie uit sjabloon</string>
+    <string name="template_todo">Taken</string>
+    <string name="template_shopping">Boodschappenlijst</string>
+    <string name="template_shopping_produce">Groente en fruit</string>
+    <string name="template_shopping_groceries">Levensmiddelen</string>
+    <string name="template_shopping_household">Huishouden</string>
+    <string name="template_meeting">Vergadering</string>
+    <string name="template_meeting_attendees">Aanwezigen:</string>
+    <string name="template_meeting_agenda">Agenda</string>
+    <string name="template_meeting_notes">Aantekeningen</string>
+    <string name="template_meeting_actions">Actiepunten</string>
+    <string name="template_journal">Dagboek</string>
+    <string name="template_journal_today">Vandaag</string>
+    <string name="template_journal_grateful">Dankbaar voor</string>
+    <string name="template_journal_tomorrow">Morgen</string>
+    <string name="template_recipe">Recept</string>
+    <string name="template_recipe_servings">Porties:</string>
+    <string name="template_recipe_time">Tijd:</string>
+    <string name="template_recipe_ingredients">Ingrediënten</string>
+    <string name="template_recipe_steps">Bereiding</string>
     <string name="sealed_title">Verzegelde notitie</string>
     <string name="sealed_explanation">De notitie wordt versleuteld in een bestand dat alleen met de bijbehorende code opengaat. Verstuur het bestand via een willekeurige app, en de code op een andere manier — mondeling, per sms: wie beide heeft, kan de notitie lezen.</string>
     <string name="sealed_read_once">Eenmalig te lezen door de ontvanger</string>

@@ -204,6 +204,9 @@ data class ActionDEditeur(
         ARCHIVAGE,
         DUREE_DE_VIE,
         VERSIONS,
+
+        /** D-059 (3.7.0): "Duplicate" wrote nothing. */
+        DUPLICATION,
     }
 }
 
@@ -295,6 +298,14 @@ class NoteEditorViewModel @Inject constructor(
     internal val versionsDeLaNote = VersionsDeLEditeur(versions, viewModelScope) {
         _state.value.takeIf { it.texteAffiche }?.note
     }
+
+    /** D-059 (3.7.0): "Duplicate", through [tenterUneAction] like the other entries of the ⋮ menu. */
+    internal val copieDeLaNote = CopieDeLaNote(
+        notes = notes,
+        tenter = ::tenterUneAction,
+        etatAffiche = { _state.value.takeIf { it.texteAffiche } },
+        ouvrir = { copie -> _action.value = ActionDEditeur(aOuvrir = copie) },
+    )
 
     /** A lifetime chosen in this session: no erasing at this closing — "after reading" counts from the next. */
     private var dureeDeVieChoisieIci = false

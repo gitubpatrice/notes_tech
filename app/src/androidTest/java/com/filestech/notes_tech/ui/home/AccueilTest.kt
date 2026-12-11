@@ -80,7 +80,7 @@ class AccueilTest {
     @After
     fun tearDown() = isole.delete(PLUGIN_FILE)
 
-    private val nouvellesNotesDemandees = mutableListOf<Unit>()
+    private val nouvellesNotesDemandees = mutableListOf<NoteDeModele?>()
     private val banniereFermee = mutableListOf<Unit>()
     private val notesOuvertes = mutableListOf<Note>()
     private val notesEnActions = mutableListOf<Note>()
@@ -141,7 +141,7 @@ class AccueilTest {
                             onExporter = { gestesDeSelection += "exporter" },
                             onSupprimerDefinitivement = { gestesDeSelection += "supprimer" },
                         ),
-                        onNewNote = { nouvellesNotesDemandees += Unit },
+                        onNewNote = { nouvellesNotesDemandees += it },
                         onOpenDrawer = { tiroirsOuverts += Unit },
                         onQuitterLArchive = { sortiesDeLArchive += Unit },
                         onOpenSearch = { recherchesOuvertes += Unit },
@@ -190,7 +190,8 @@ class AccueilTest {
         assertThat(noeud.config.getOrNull(SemanticsProperties.Text).orEmpty()).isEmpty()
 
         bouton.performClick()
-        assertThat(nouvellesNotesDemandees).hasSize(1)
+        // A blank note: no template (D-059).
+        assertThat(nouvellesNotesDemandees).containsExactly(null)
     }
 
     /**
@@ -499,6 +500,41 @@ class AccueilTest {
         )
         regle.onNodeWithContentDescription(texte(R.string.note_unarchive)).performClick()
         assertThat(gestesDeSelection).containsExactly("archiver")
+    }
+
+    /**
+     * D-059 (3.7.0): ⋮ → "New note from a template" shows the five templates; a tap asks for ONE note, written
+     * from the template chosen — the journal with the day in its title — and the sheet closes.
+     */
+    @Test
+    fun a_template_from_the_menu_asks_for_a_note_written_from_it() {
+        poser(HomeUiState(notes = emptyList(), loading = false))
+
+        regle.onNodeWithContentDescription(texte(R.string.common_more_options)).performClick()
+        regle.waitForIdle()
+        regle.onNodeWithText(texte(R.string.home_new_from_template)).performClick()
+        regle.waitForIdle()
+        ModeleDeNote.entries.forEach { regle.onNodeWithText(texte(it.nom)).assertExists() }
+        regle.onNodeWithText(texte(R.string.template_journal)).performClick()
+        regle.waitForIdle()
+
+        val demandee = nouvellesNotesDemandees.single()
+        assertThat(demandee).isNotNull()
+        assertThat(demandee!!.titre).startsWith(texte(R.string.template_journal) + " — ")
+        assertThat(demandee.titre.length).isGreaterThan((texte(R.string.template_journal) + " — ").length)
+        assertThat(demandee.corps).startsWith("## " + texte(R.string.template_journal_today))
+        regle.onNodeWithText(texte(R.string.template_recipe)).assertDoesNotExist()
+    }
+
+    /** Not in the archive, as the "New note" button: a note created there would not show. */
+    @Test
+    fun the_archive_s_menu_offers_no_template() {
+        poser(HomeUiState(notes = listOf(note("a", "Vieille")), loading = false, archive = true))
+
+        regle.onNodeWithContentDescription(texte(R.string.common_more_options)).performClick()
+        regle.waitForIdle()
+        regle.onNodeWithText(texte(R.string.settings_title)).assertExists()
+        regle.onNodeWithText(texte(R.string.home_new_from_template)).assertDoesNotExist()
     }
 
     /**

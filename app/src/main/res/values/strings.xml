@@ -177,6 +177,9 @@
     <string name="note_versions_failed">The versions could not be read.</string>
     <string name="note_versions_restored">Version restored — the previous text is among the versions.</string>
     <string name="note_versions_restore_failed">Version not restored: %1$s</string>
+    <string name="note_editor_menu_duplicate">Duplicate</string>
+    <string name="note_duplicate_title">%1$s (copy)</string>
+    <string name="note_duplicate_failed">Note not duplicated: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Note moved to trash</string>
     <string name="common_undo">Undo</string>
@@ -496,6 +499,26 @@
     </plurals>
     <string name="note_share_sealed">Share sealed</string>
     <string name="home_open_sealed">Open a sealed note</string>
+    <string name="home_new_from_template">New note from a template</string>
+    <string name="template_todo">To-do</string>
+    <string name="template_shopping">Shopping list</string>
+    <string name="template_shopping_produce">Fruit and vegetables</string>
+    <string name="template_shopping_groceries">Groceries</string>
+    <string name="template_shopping_household">Household</string>
+    <string name="template_meeting">Meeting</string>
+    <string name="template_meeting_attendees">Attendees:</string>
+    <string name="template_meeting_agenda">Agenda</string>
+    <string name="template_meeting_notes">Notes</string>
+    <string name="template_meeting_actions">Actions</string>
+    <string name="template_journal">Journal</string>
+    <string name="template_journal_today">Today</string>
+    <string name="template_journal_grateful">Grateful for</string>
+    <string name="template_journal_tomorrow">Tomorrow</string>
+    <string name="template_recipe">Recipe</string>
+    <string name="template_recipe_servings">Servings:</string>
+    <string name="template_recipe_time">Time:</string>
+    <string name="template_recipe_ingredients">Ingredients</string>
+    <string name="template_recipe_steps">Steps</string>
     <string name="sealed_title">Sealed note</string>
     <string name="sealed_explanation">The note is encrypted into a file that only its code opens. Send the file by any app, and the code another way — aloud, by text message: whoever has both can read it.</string>
     <string name="sealed_read_once">Read once by the recipient</string>

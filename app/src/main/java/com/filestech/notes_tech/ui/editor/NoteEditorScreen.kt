@@ -44,6 +44,7 @@ import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.EnhancedEncryption
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.FileCopy
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
@@ -479,6 +480,11 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
                 dureeDeVie = { dureeDeVieOuverte = true },
                 partageScelle = { partageScelleOuvert = true },
                 versions = viewModel.versionsDeLaNote::ouvrir,
+                dupliquer = {
+                    viewModel.copieDeLaNote.dupliquer { titre ->
+                        ressources.getString(R.string.note_duplicate_title, titre)
+                    }
+                },
             ),
             onExporter = { viewModel.exporterLaNote(libelleBoiteDeReception, mentionDeCoffre) },
             onCopier = {
@@ -844,6 +850,8 @@ fun NoteEditorScreen(
                             onPartagerScellee = feuilles.partageScelle,
                             // D-057: a note with a lifetime keeps no versions — nothing to show.
                             onVersions = feuilles.versions.takeIf { note.expiresAt == null && !note.readOnce },
+                            // D-059: nor copied — the copy would outlive what was asked of the note.
+                            onDupliquer = feuilles.dupliquer.takeIf { note.expiresAt == null && !note.readOnce },
                             // Audit 2026-12-06, P-2: a note with a lifetime is never exported (D-043) —
                             // its plain copy would outlive the erasing. The archive and the backup leave it
                             // out already; the view model refuses too.
@@ -1364,6 +1372,9 @@ internal fun IssueDUneAction(
                     // D-057: the note's text is as it was — say the restore did not happen.
                     ActionDEditeur.OrigineDErreur.VERSIONS ->
                         ressources.getString(R.string.note_versions_restore_failed, phrase)
+                    // D-059: no copy was written — the note on screen is the original.
+                    ActionDEditeur.OrigineDErreur.DUPLICATION ->
+                        ressources.getString(R.string.note_duplicate_failed, phrase)
                     ActionDEditeur.OrigineDErreur.CORBEILLE,
                     ActionDEditeur.OrigineDErreur.SUPPRESSION,
                     ActionDEditeur.OrigineDErreur.COPIE,
@@ -1511,6 +1522,8 @@ private fun MenuDeDebordement(
     onPartagerScellee: () -> Unit,
     /** D-057 (3.7.0): `null` for a note with a lifetime, which keeps no versions. */
     onVersions: (() -> Unit)?,
+    /** D-059 (3.7.0): `null` for a note with a lifetime, never copied. */
+    onDupliquer: (() -> Unit)?,
     /** `null` for a note with a lifetime: never exported (D-043; audit 2026-12-06, P-2). */
     onExporter: (() -> Unit)?,
     onCopier: () -> Unit,
@@ -1619,6 +1632,17 @@ private fun MenuDeDebordement(
                 onClick = {
                     ouvert = false
                     onVersions()
+                },
+            )
+        }
+        // D-059 (3.7.0): a copy to fill in, in the same folder — the note kept as one's own template.
+        if (onDupliquer != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.note_editor_menu_duplicate)) },
+                leadingIcon = { Icon(Icons.Outlined.FileCopy, contentDescription = null) },
+                onClick = {
+                    ouvert = false
+                    onDupliquer()
                 },
             )
         }

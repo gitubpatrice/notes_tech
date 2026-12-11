@@ -23,13 +23,20 @@ import java.util.Locale
  * lourd à chaque recomposition, sur le chemin le plus chaud de l'application.
  */
 @Composable
-fun rememberNoteDateFormatter(): (Instant) -> String {
+fun rememberNoteDateFormatter(): (Instant) -> String = rememberFormateur(jourSeul = false)
+
+/** The day alone, as the lists write it without its time: a template's title (3.7.0, D-059). */
+@Composable
+fun rememberDayFormatter(): (Instant) -> String = rememberFormateur(jourSeul = true)
+
+@Composable
+private fun rememberFormateur(jourSeul: Boolean): (Instant) -> String {
     val configuration = LocalConfiguration.current
     val locale = ConfigurationCompat.firstLocale(configuration)
-    return remember(locale) {
+    return remember(locale, jourSeul) {
         // `format(Instant)` exige un fuseau : sans `withZone`, la mise en forme lève au premier
         // appel parce qu'un instant ne porte aucune notion de date locale.
-        val formateur = formateurDeDate(locale).withZone(ZoneId.systemDefault())
+        val formateur = formateurDeDate(locale, jourSeul).withZone(ZoneId.systemDefault())
         ({ instant: Instant -> formateur.format(instant) })
     }
 }
@@ -41,12 +48,17 @@ fun rememberNoteDateFormatter(): (Instant) -> String {
  * ⚠️ It used to choose "English, or else French": a German screen got French-shaped dates, and a
  * Portuguese phone — English screens, the app speaking no Portuguese — French-shaped dates with
  * Portuguese months (found while adding German, Spanish and Italian, 2026-09-25).
+ *
+ * @param jourSeul the pattern's day, without ` · ` and the time after it.
  */
-internal fun formateurDeDate(locale: Locale): DateTimeFormatter {
+internal fun formateurDeDate(locale: Locale, jourSeul: Boolean = false): DateTimeFormatter {
     val cle = cleDeLangue(locale, MOTIFS_DE_DATE)
     val parlee = if (cle != null) locale else Locale.ENGLISH
-    return DateTimeFormatter.ofPattern(MOTIFS_DE_DATE.getValue(cle ?: "en"), parlee)
+    val motif = MOTIFS_DE_DATE.getValue(cle ?: "en")
+    return DateTimeFormatter.ofPattern(if (jourSeul) motif.substringBefore(SEPARATEUR_DE_L_HEURE) else motif, parlee)
 }
+
+private const val SEPARATEUR_DE_L_HEURE = " · "
 
 /**
  * The key of [motifs] that [locale] speaks, or null: its full tag, then its language alone, then any key

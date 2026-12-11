@@ -157,6 +157,9 @@
     <string name="note_versions_failed">No se pudieron leer las versiones.</string>
     <string name="note_versions_restored">Versión restaurada: el texto anterior está entre las versiones.</string>
     <string name="note_versions_restore_failed">Versión no restaurada: %1$s</string>
+    <string name="note_editor_menu_duplicate">Duplicar</string>
+    <string name="note_duplicate_title">%1$s (copia)</string>
+    <string name="note_duplicate_failed">Nota no duplicada: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota movida a la papelera</string>
     <string name="common_undo">Deshacer</string>
@@ -439,6 +442,26 @@
     </plurals>
     <string name="note_share_sealed">Compartir sellada</string>
     <string name="home_open_sealed">Abrir una nota sellada</string>
+    <string name="home_new_from_template">Nueva nota desde una plantilla</string>
+    <string name="template_todo">Tareas</string>
+    <string name="template_shopping">Lista de la compra</string>
+    <string name="template_shopping_produce">Frutas y verduras</string>
+    <string name="template_shopping_groceries">Despensa</string>
+    <string name="template_shopping_household">Hogar</string>
+    <string name="template_meeting">Reunión</string>
+    <string name="template_meeting_attendees">Asistentes:</string>
+    <string name="template_meeting_agenda">Orden del día</string>
+    <string name="template_meeting_notes">Notas</string>
+    <string name="template_meeting_actions">Acciones</string>
+    <string name="template_journal">Diario</string>
+    <string name="template_journal_today">Hoy</string>
+    <string name="template_journal_grateful">Agradecimientos</string>
+    <string name="template_journal_tomorrow">Mañana</string>
+    <string name="template_recipe">Receta</string>
+    <string name="template_recipe_servings">Raciones:</string>
+    <string name="template_recipe_time">Tiempo:</string>
+    <string name="template_recipe_ingredients">Ingredientes</string>
+    <string name="template_recipe_steps">Preparación</string>
     <string name="sealed_title">Nota sellada</string>
     <string name="sealed_explanation">La nota se cifra en un archivo que solo su código abre. Envíe el archivo con cualquier app y el código por otra vía — de viva voz, por SMS: quien tenga ambos puede leerla.</string>
     <string name="sealed_read_once">Lectura única para el destinatario</string>

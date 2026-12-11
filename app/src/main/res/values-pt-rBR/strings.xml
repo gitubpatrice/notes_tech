@@ -182,6 +182,9 @@
     <string name="note_versions_failed">Não foi possível ler as versões.</string>
     <string name="note_versions_restored">Versão restaurada — o texto anterior está entre as versões.</string>
     <string name="note_versions_restore_failed">Versão não restaurada: %1$s</string>
+    <string name="note_editor_menu_duplicate">Duplicar</string>
+    <string name="note_duplicate_title">%1$s (cópia)</string>
+    <string name="note_duplicate_failed">Nota não duplicada: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota movida para a lixeira</string>
     <string name="common_undo">Desfazer</string>
@@ -515,6 +518,26 @@
     </plurals>
     <string name="note_share_sealed">Compartilhar nota lacrada</string>
     <string name="home_open_sealed">Abrir nota lacrada</string>
+    <string name="home_new_from_template">Nova nota a partir de um modelo</string>
+    <string name="template_todo">Tarefas</string>
+    <string name="template_shopping">Lista de compras</string>
+    <string name="template_shopping_produce">Frutas e verduras</string>
+    <string name="template_shopping_groceries">Mercearia</string>
+    <string name="template_shopping_household">Casa</string>
+    <string name="template_meeting">Reunião</string>
+    <string name="template_meeting_attendees">Participantes:</string>
+    <string name="template_meeting_agenda">Pauta</string>
+    <string name="template_meeting_notes">Anotações</string>
+    <string name="template_meeting_actions">Ações</string>
+    <string name="template_journal">Diário</string>
+    <string name="template_journal_today">Hoje</string>
+    <string name="template_journal_grateful">Gratidão</string>
+    <string name="template_journal_tomorrow">Amanhã</string>
+    <string name="template_recipe">Receita</string>
+    <string name="template_recipe_servings">Porções:</string>
+    <string name="template_recipe_time">Tempo:</string>
+    <string name="template_recipe_ingredients">Ingredientes</string>
+    <string name="template_recipe_steps">Modo de preparo</string>
     <string name="sealed_title">Nota lacrada</string>
     <string name="sealed_explanation">A nota é criptografada em um arquivo que só pode ser aberto com seu código. Envie o arquivo por qualquer app e compartilhe o código por outro meio — verbalmente ou por mensagem. Quem tiver os dois poderá ler a nota.</string>
     <string name="sealed_read_once">Leitura única pelo destinatário</string>

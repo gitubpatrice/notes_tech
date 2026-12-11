@@ -24,7 +24,7 @@
 | Correctifs P-1 à P-5 de cet audit | Patrice 2026-12-06, « fais ce qu'il y a de mieux » | codés, tests JVM verts ; détail au §8 du rapport |
 | Audits de fin (3 axes, i18n, plongée data-room sur D-057) et leurs correctifs | « fais tout ce qu'il faut », 2026-12-06 | ci-dessous, § Audits de fin |
 | **D-058** Barre de mise en forme | Patrice 2026-12-11 | codé, tests JVM |
-| **D-059** Modèles de notes intégrés, « Dupliquer » | Patrice 2026-12-11 | prévu |
+| **D-059** Modèles de notes intégrés, « Dupliquer » | Patrice 2026-12-11 | codé, tests JVM |
 | **D-060** Imprimer / enregistrer en PDF | Patrice 2026-12-11 | prévu |
 | **D-061** Étiquettes | Patrice 2026-12-11 | prévu |
 | **D-062** Widget d'écran d'accueil | Patrice 2026-12-11 | prévu |
@@ -164,6 +164,40 @@ KSP par `audits/verifier-schema-room-vs-flutter.py`.
 - Pas de Ctrl+B / Ctrl+I dans cette version : la barre est le geste d'un téléphone ; un raccourci se
   brancherait plus tard à côté de `gesteDHistorique`.
 
+## D-059 — Modèles de notes, « Dupliquer »
+
+- **Cinq modèles intégrés**, par l'entrée « Nouvelle note depuis un modèle », première du ⋮ de la liste
+  (absente des Archives, comme le bouton +) : Tâches, Courses (trois rayons), Réunion (participants,
+  ordre du jour numéroté, notes, actions à cocher), Journal (aujourd'hui, gratitude, demain à cocher),
+  Recette (portions, temps, ingrédients, étapes numérotées). Un appui crée la note là où le ferait le
+  bouton + — dossier affiché, scellée dans l'INSERT si c'est un coffre — et l'ouvre ; même garde « écran
+  au premier plan » que le bouton (`nouvelleNoteAuPremierPlan`, qui remplace `dropUnlessResumed` pour
+  passer le modèle).
+- **Le Markdown est écrit dans le code, les mots viennent des chaînes** (`ModeleDeNote.ecrire`) : Android
+  rogne les espaces au bout d'une chaîne de ressource, et `- ` ou `1. ` sans son espace n'est plus un
+  élément de liste (D-045). Un corps gardé dans `strings.xml` perdait le marqueur de son dernier élément.
+  Une ligne vide sous chaque titre : 🔴 `## Ingrédients⏎- ` se lisait comme UN titre, « ## Ingrédients »
+  (le lecteur JetBrains prend le `-` seul pour un soulignement setext, même sous un titre `##`) — trouvé
+  par `ModelesDeNotesTest`. Le même défaut du lecteur touche une note écrite à la main tant que la puce
+  vide n'a pas de texte ; il n'est pas corrigé dans cette version (transitoire, antérieur à la 3.7.0).
+- **Le jour dans le titre** du journal et de la réunion seulement, au format des dates de la liste sans
+  l'heure (`rememberDayFormatter` : le motif de la liste coupé à son ` · `, donc même langue, même
+  ordre). Les autres portent leur nom : leur contenu les distingue, et le titre se change.
+- Pas de modèles personnels dans cette version : « Dupliquer » en tient lieu — une note gardée comme
+  modèle, copiée pour être remplie.
+- **« Dupliquer »** (⋮ de l'éditeur, après Versions) copie le texte **à l'écran**, enregistré ou pas
+  encore, dans le même dossier, avec sa couleur et ses étiquettes ; jamais épinglée, favorite ni
+  archivée, sans ses versions (D-057). Titre « X (copie) » dans la langue de l'appli ; un titre vide reste
+  vide, un titre que le suffixe porterait au-delà de 200 caractères reste tel quel. Dans un coffre, la
+  copie est scellée dans l'INSERT, sous la clé du coffre ouvert. Elle s'ouvre aussitôt
+  (`ActionDEditeur.aOuvrir`, comme un lien `[[Titre]]` créé) ; l'original s'enregistre en sortant, comme
+  toujours.
+- **Jamais pour une note à durée de vie ou lue une fois** (D-043) : sa copie survivrait à ce qu'on lui a
+  demandé. L'entrée est cachée, et `CopieDeLaNote` refuse encore (durée posée menu ouvert).
+- Hors du modèle de vue (plafond detekt de 45 fonctions) : `CopieDeLaNote`, collaborateur comme
+  `VersionsDeLEditeur`, passe par `tenterUneAction` — une action à la fois, un échec dit
+  (`note_duplicate_failed`, origine `DUPLICATION`).
+
 ## Audits de fin (2026-12-06)
 
 Trois audits sur le delta `v3.6.0..feat/3.7.0` : `android-3-axes-auditor`, `android-i18n-strings-cleaner`
@@ -217,12 +251,20 @@ Non retenus ou laissés : B5 (un checkpoint à chaque élagage — choix assumé
   isolée ne se joint à rien), `ListesDeMarkdownTest` inchangé (la liste à cocher passe par `ParLignes`).
   Instrumentés : `EditeurTest` (les cinq boutons remontent leur geste, grisés quand le titre a le focus,
   absents en lecture ; l'entrée du menu remonte la case), `CasesDeLaNoteTest` (l'entrée passe par
-  `mettreEnForme`).
+  `mettreEnForme` ; un gras écrit, enregistré, et repris seul par un Annuler).
+- D-059 — JVM : `ModelesDeNotesTest` (chaque modèle lu par le lecteur de l'aperçu : cases, titres de
+  section, étapes numérotées ; le dernier marqueur garde son espace ; le jour dans deux titres
+  seulement), `FormatDesDatesTest` (le jour seul est la date sans « · heure », huit langues).
+  Instrumentés : `AccueilTest` (le menu ouvre les cinq modèles, un appui demande une note écrite du
+  modèle ; aucun modèle dans les Archives ; le bouton + demande une note vierge), `CasesDeLaNoteTest`
+  (copie du texte à l'écran, même dossier, ouverte ; copie d'une note de coffre scellée et relue ; note à
+  durée de vie jamais copiée), `EditeurTest` (entrée du menu remontée ; absente pour une durée de vie).
 
 ## Textes et surfaces publiques
 
 Dix-sept chaînes × sept langues (`home_filter_*`, `selection_export*`, `settings_vault_titles*`,
 `note_editor_redo` ; Annuler reprend `common_undo` ; `depot_erased_when_away`, correctif P-1 ;
 `note_versions*`, D-057) ; quatre de plus pour D-058 (`note_editor_format_*` ; la case reprend
-`note_editor_menu_checklist`). À écrire au
+`note_editor_menu_checklist`) ; vingt-trois pour D-059 (`home_new_from_template`, dix-neuf `template_*`,
+`note_editor_menu_duplicate`, `note_duplicate_title`, `note_duplicate_failed`). À écrire au
 moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).

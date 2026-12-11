@@ -117,6 +117,7 @@ class EditeurTest {
     private val couleurs = mutableListOf<Unit>()
     private val exports = mutableListOf<Unit>()
     private val versionsOuvertes = mutableListOf<Unit>()
+    private val duplications = mutableListOf<Unit>()
     private val copies = mutableListOf<Unit>()
     private val corbeilles = mutableListOf<Unit>()
     private val suppressions = mutableListOf<Unit>()
@@ -197,6 +198,7 @@ class EditeurTest {
                             dureeDeVie = {},
                             partageScelle = {},
                             versions = { versionsOuvertes += Unit },
+                            dupliquer = { duplications += Unit },
                         ),
                         onExporter = { exports += Unit },
                         onCopier = { copies += Unit },
@@ -670,6 +672,7 @@ class EditeurTest {
 
         listOf(
             R.string.note_versions,
+            R.string.note_editor_menu_duplicate,
             R.string.note_editor_menu_move,
             R.string.note_editor_menu_export,
             R.string.note_editor_menu_copy_markdown,
@@ -683,6 +686,7 @@ class EditeurTest {
         }
 
         assertThat(versionsOuvertes).hasSize(1)
+        assertThat(duplications).hasSize(1)
         assertThat(deplacements).hasSize(1)
         assertThat(exports).hasSize(1)
         assertThat(copies).hasSize(1)
@@ -704,6 +708,8 @@ class EditeurTest {
         regle.onNodeWithText(texte(R.string.note_editor_menu_export)).assertDoesNotExist()
         // D-057: nor any versions — it keeps none.
         regle.onNodeWithText(texte(R.string.note_versions)).assertDoesNotExist()
+        // D-059: nor a copy — it would outlive what was asked of the note.
+        regle.onNodeWithText(texte(R.string.note_editor_menu_duplicate)).assertDoesNotExist()
     }
 
     // ------------------------------------------------------------------ le panneau de liens

@@ -338,7 +338,8 @@ class HomeViewModel @Inject constructor(
     }
 
     /**
-     * Crée une note dans le dossier affiché, ou dans la boîte de réception en vue « toutes ».
+     * Crée une note dans le dossier affiché, ou dans la boîte de réception en vue « toutes » — vide, ou
+     * depuis 3.7.0 avec le titre et le corps d'un [modele] (D-059).
      *
      * ## 🔴 Le coffre verrouillé est refusé AVANT toute écriture
      *
@@ -362,7 +363,7 @@ class HomeViewModel @Inject constructor(
      * drop theirs. ⚠️ No test reaches this second case: on the emulator the creation is over before
      * any second tap. It is kept for slow phones, where the database write takes longer.
      */
-    fun createNote() {
+    fun createNote(modele: NoteDeModele? = null) {
         if (creation?.isActive == true) return
         creation = viewModelScope.launch {
             val cible = folderId.value ?: Folder.INBOX_ID
@@ -372,7 +373,12 @@ class HomeViewModel @Inject constructor(
                 return@launch
             }
             try {
-                val creee = notes.create(folderId = cible)
+                // D-059 (3.7.0): a template's note is written in the same INSERT — sealed in it, in a vault.
+                val creee = notes.create(
+                    folderId = cible,
+                    title = modele?.titre.orEmpty(),
+                    content = modele?.corps.orEmpty(),
+                )
                 events.emit(HomeEvent.NoteCreated(creee, inInbox = folderId.value == null))
             } catch (e: CancellationException) {
                 throw e

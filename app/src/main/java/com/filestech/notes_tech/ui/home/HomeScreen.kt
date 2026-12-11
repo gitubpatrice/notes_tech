@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.FilterAlt
 import androidx.compose.material.icons.outlined.FilterAltOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.NoteAlt
+import androidx.compose.material.icons.outlined.PostAdd
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Sort
@@ -58,6 +59,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -74,12 +76,14 @@ import com.filestech.notes_tech.ui.common.EmptyState
 import com.filestech.notes_tech.ui.common.displayName
 import com.filestech.notes_tech.ui.common.libelleDeTri
 import com.filestech.notes_tech.ui.common.nom
+import com.filestech.notes_tech.ui.common.rememberDayFormatter
 import com.filestech.notes_tech.ui.common.rememberFolderDisplayName
 import com.filestech.notes_tech.ui.editor.FeuilleDeCouleur
 import com.filestech.notes_tech.ui.secure.SecureWindowGuard
 import com.filestech.notes_tech.ui.theme.CouleursDeNote
 import com.filestech.notes_tech.ui.theme.Formes
 import com.filestech.notes_tech.ui.theme.SemanticColors
+import java.time.Instant
 import java.time.ZoneId
 
 /**
@@ -103,7 +107,8 @@ fun HomeScreen(
     /** Every note the selection may take is selected: "Select all" leaves the menu. */
     toutEstSelectionne: Boolean,
     actionsDeSelection: ActionsDeSelection,
-    onNewNote: () -> Unit,
+    /** "New note": `null` for an empty one — the button —, a template's note otherwise (3.7.0, D-059). */
+    onNewNote: (NoteDeModele?) -> Unit,
     onOpenDrawer: () -> Unit,
     /** Back in the archive: the list shown before it (3.5.0 — until then, Back left the app). */
     onQuitterLArchive: () -> Unit,
@@ -139,6 +144,7 @@ fun HomeScreen(
         state.notes.deLaCouleur(state.filtreCouleur, state.coffresOuverts)
     }
     var filtreOuvert by remember { mutableStateOf(false) }
+    var modelesOuverts by remember { mutableStateOf(false) }
     val enMois = state.archive && state.query.isBlank()
     val lignesDeLArchive = remember(notes, state.sort, enMois) {
         if (enMois) lignesDeLArchive(notes, state.sort, ZoneId.systemDefault()) else emptyList()
@@ -189,6 +195,7 @@ fun HomeScreen(
                     onOpenAbout,
                     onOpenSealedNote,
                     onOuvrirLeFiltre = { filtreOuvert = true },
+                    onOuvrirLesModeles = { modelesOuverts = true },
                 )
             }
         },
@@ -216,7 +223,7 @@ fun HomeScreen(
             // selecting, where the bar's gestures are the screen's (3.3.0).
             if (state.archive || state.enSelection) return@Scaffold
             ExtendedFloatingActionButton(
-                onClick = onNewNote,
+                onClick = { onNewNote(null) },
                 shape = Formes.bouton,
                 containerColor = SemanticColors.primaryButton,
                 contentColor = SemanticColors.onPrimaryButton,
@@ -266,7 +273,7 @@ fun HomeScreen(
                     )
                 }
 
-                notes.isEmpty() -> ListeVide(state, onNewNote, onRetirerLeFiltre = { onFiltreCouleur(null) })
+                notes.isEmpty() -> ListeVide(state, { onNewNote(null) }, onRetirerLeFiltre = { onFiltreCouleur(null) })
 
                 else -> LazyColumn(
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
@@ -309,6 +316,18 @@ fun HomeScreen(
             onDismiss = { filtreOuvert = false },
             titre = R.string.home_filter_color,
             libelleNeutre = R.string.home_filter_color_all,
+        )
+    }
+
+    if (modelesOuverts) {
+        val ressources = LocalResources.current
+        val jour = rememberDayFormatter()
+        FeuilleDesModeles(
+            onChoisir = { modele ->
+                modelesOuverts = false
+                onNewNote(modele.ecrire(ressources::getString, jour(Instant.now())))
+            },
+            onDismiss = { modelesOuverts = false },
         )
     }
 }
@@ -488,6 +507,7 @@ private fun BarreDeLaListe(
     onOpenAbout: () -> Unit,
     onOpenSealedNote: () -> Unit,
     onOuvrirLeFiltre: () -> Unit,
+    onOuvrirLesModeles: () -> Unit,
 ) {
     var menuOuvert by remember { mutableStateOf(false) }
     var triOuvert by remember { mutableStateOf(false) }
@@ -578,6 +598,18 @@ private fun BarreDeLaListe(
                 )
             }
             DropdownMenu(expanded = menuOuvert, onDismissRequest = { menuOuvert = false }) {
+                // 3.7.0 (D-059): first, the other way to write a note — not in the archive, as the button,
+                // where a note created would not show.
+                if (!state.archive) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.home_new_from_template)) },
+                        leadingIcon = { Icon(Icons.Outlined.PostAdd, contentDescription = null) },
+                        onClick = {
+                            menuOuvert = false
+                            onOuvrirLesModeles()
+                        },
+                    )
+                }
                 // 3.7.0 (D-053): in the menu, not as an icon — the bar's icons already crush the title (Q1).
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.home_filter_color)) },
