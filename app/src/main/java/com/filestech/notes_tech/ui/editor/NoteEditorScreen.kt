@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -897,7 +898,10 @@ fun NoteEditorScreen(
             )
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
+        // `consumeWindowInsets`: the Scaffold's padding already holds the navigation bar, and the
+        // keyboard's inset holds it too. Unconsumed, `imePadding` below added it a second time, and
+        // the writing bar floated that high above the keyboard (Patrice, S24, 2026-12-11).
+        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
             val chargementEnCours = stringResource(R.string.common_loading)
 
             // Recopie locale : `state` est un délégué, le lissage de type ne s'y applique pas.
