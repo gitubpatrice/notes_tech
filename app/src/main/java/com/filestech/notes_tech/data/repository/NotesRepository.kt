@@ -108,8 +108,6 @@ class NotesRepository @Inject constructor(
 
     fun observeTrash(): Flow<List<Note>> = observing { it.noteDao().observeTrash() }.map { it.toDomain() }
 
-    fun observeFavorites(): Flow<List<Note>> = observing { it.noteDao().observeFavorites() }.map { it.toDomain() }
-
     fun observeById(id: String): Flow<Note?> = observing { it.noteDao().observeById(id) }.map { it?.toDomain() }
 
     suspend fun find(id: String): Note? = databases.get().noteDao().findById(id)?.toDomain()
@@ -519,6 +517,12 @@ class NotesRepository @Inject constructor(
      */
     suspend fun updateTags(id: String, tags: List<String>): Boolean =
         databases.get().noteWriteDao().updateTags(id, TagCodec.encode(tags), clock.millis()) > 0
+
+    /**
+     * D-061 (3.7.0): every tag a list shows — of the notes neither trashed nor sealed —, as stored, repeats
+     * included: the editor's suggestions sort them out (`Etiquettes.distinctes`).
+     */
+    suspend fun visibleTags(): List<String> = databases.get().noteDao().visibleTags().flatMap(TagCodec::decode)
 
     /**
      * Épingle ou désépingle.

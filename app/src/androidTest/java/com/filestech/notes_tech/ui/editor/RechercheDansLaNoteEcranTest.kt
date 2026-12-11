@@ -95,6 +95,7 @@ class RechercheDansLaNoteEcranTest {
                     onArchiver = {},
                     feuilles = FeuillesDeLaFiche(
                         couleur = {},
+                        etiquettes = {},
                         dureeDeVie = {},
                         partageScelle = {},
                         versions = {},

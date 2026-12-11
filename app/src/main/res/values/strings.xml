@@ -181,6 +181,13 @@
     <string name="note_editor_menu_duplicate">Duplicate</string>
     <string name="note_duplicate_title">%1$s (copy)</string>
     <string name="note_duplicate_failed">Note not duplicated: %1$s</string>
+    <string name="note_tags_title">Tags</string>
+    <string name="note_tags_none">No tags yet. They show in the list of notes, which can be filtered by tag.</string>
+    <string name="note_tags_add">Add tags, separated by commas</string>
+    <string name="note_tags_add_button">Add</string>
+    <string name="note_tags_in_use">Used in other notes</string>
+    <string name="note_tags_remove">Remove the tag %1$s</string>
+    <string name="note_tags_failed">Tags not saved: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Note moved to trash</string>
     <string name="common_undo">Undo</string>
@@ -247,6 +254,7 @@
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
     <string name="note_editor_menu_color">Color</string>
+    <string name="note_editor_menu_tags">Tags</string>
     <string name="note_color_title">Note color</string>
     <string name="note_color_vault_hint">Shown in the list only while the vault is open.</string>
     <string name="note_color_none">No color</string>
@@ -263,6 +271,12 @@
     <string name="home_filter_active">Color: %1$s</string>
     <string name="home_filter_clear">Remove the color filter</string>
     <string name="home_filter_empty">No note of this color</string>
+    <string name="home_filter_tag">Filter by tag</string>
+    <string name="home_filter_tag_all">All tags</string>
+    <string name="home_filter_tag_none">No tags yet. To add one, open a note and choose Tags in its menu.</string>
+    <string name="home_filter_tag_active">Tag: %1$s</string>
+    <string name="home_filter_tag_clear">Remove the tag filter</string>
+    <string name="home_filter_tag_empty">No note with this tag</string>
     <string name="note_editor_move_failed">Move failed: %1$s</string>
     <string name="note_editor_exit_vault_title">Move note out of vault?</string>
     <string name="note_editor_exit_vault_body">The content will be decrypted and stored in cleartext in the database, without password protection. Irreversible — the current note will have transited outside encryption, even if you later move it back into a vault.</string>

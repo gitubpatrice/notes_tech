@@ -91,6 +91,7 @@ class AccueilTest {
     private val sortiesDeLArchive = mutableListOf<Unit>()
     private val recherchesOuvertes = mutableListOf<Unit>()
     private val reglagesOuverts = mutableListOf<Unit>()
+    private val filtresDEtiquette = mutableListOf<String?>()
 
     private fun texte(id: Int): String = regle.activity.getString(id)
 
@@ -149,6 +150,7 @@ class AccueilTest {
                         onOpenAbout = {},
                         onOpenSealedNote = {},
                         onDismissVaultLostBanner = { banniereFermee += Unit },
+                        filtres = FiltresDeLaListe(etiquette = { filtresDEtiquette += it }),
                     )
                 }
             }
@@ -524,6 +526,59 @@ class AccueilTest {
         assertThat(demandee.titre.length).isGreaterThan((texte(R.string.template_journal) + " — ").length)
         assertThat(demandee.corps).startsWith("## " + texte(R.string.template_journal_today))
         regle.onNodeWithText(texte(R.string.template_recipe)).assertDoesNotExist()
+    }
+
+    /**
+     * D-061 (3.7.0): ⋮ → "Filter by tag" offers "All tags" and the list's tags; a tap asks for that tag's
+     * filter, once, and the sheet closes.
+     */
+    @Test
+    fun the_tag_filter_offers_the_list_s_tags_and_asks_for_the_one_chosen() {
+        poser(HomeUiState(notes = listOf(note("a", "Une note")), loading = false, etiquettes = listOf("home", "work")))
+
+        regle.onNodeWithContentDescription(texte(R.string.common_more_options)).performClick()
+        regle.waitForIdle()
+        regle.onNodeWithText(texte(R.string.home_filter_tag)).performClick()
+        regle.waitForIdle()
+        regle.onNodeWithText(texte(R.string.home_filter_tag_all)).assertExists()
+        regle.onNodeWithText("home").assertExists()
+        regle.onNodeWithText("work").performClick()
+        regle.waitForIdle()
+
+        assertThat(filtresDEtiquette).containsExactly("work")
+        regle.onNodeWithText(texte(R.string.home_filter_tag_all)).assertDoesNotExist()
+    }
+
+    /** With no tag yet, the sheet says where tags are added rather than show an empty list. */
+    @Test
+    fun the_tag_filter_with_no_tag_says_where_tags_are_added() {
+        poser(HomeUiState(notes = listOf(note("a", "Une note")), loading = false))
+
+        regle.onNodeWithContentDescription(texte(R.string.common_more_options)).performClick()
+        regle.waitForIdle()
+        regle.onNodeWithText(texte(R.string.home_filter_tag)).performClick()
+        regle.waitForIdle()
+
+        regle.onNodeWithText(texte(R.string.home_filter_tag_none)).assertExists()
+        regle.onNodeWithText(texte(R.string.home_filter_tag_all)).assertDoesNotExist()
+    }
+
+    /**
+     * A tag filter that keeps nothing says so — not "no notes yet" — and both its chip and the empty list's
+     * button remove it.
+     */
+    @Test
+    fun a_tag_filter_that_keeps_nothing_says_so_and_is_removed_from_its_chip_or_the_button() {
+        poser(HomeUiState(notes = emptyList(), loading = false, filtreEtiquette = "work"))
+
+        regle.onNodeWithText(texte(R.string.home_filter_tag_empty)).assertExists()
+        regle.onNodeWithText(texte(R.string.home_no_notes)).assertDoesNotExist()
+        regle.onNodeWithText(texte(R.string.home_filter_tag_clear)).performClick()
+        // The chip — the empty list's subtitle says the same words, and is no button.
+        val filtre = regle.activity.getString(R.string.home_filter_tag_active, "work")
+        regle.onNode(hasText(filtre) and hasClickAction()).performClick()
+
+        assertThat(filtresDEtiquette).containsExactly(null, null)
     }
 
     /** Not in the archive, as the "New note" button: a note created there would not show. */

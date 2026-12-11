@@ -207,6 +207,9 @@ data class ActionDEditeur(
 
         /** D-059 (3.7.0): "Duplicate" wrote nothing. */
         DUPLICATION,
+
+        /** D-061 (3.7.0): the tags were not written. */
+        ETIQUETTES,
     }
 }
 
@@ -324,6 +327,9 @@ class NoteEditorViewModel @Inject constructor(
      * garantissait que la finale s'execute, pas qu'elle s'execute EN DERNIER.
      */
     private val ecriture = Mutex()
+
+    /** D-061 (3.7.0): the note's tags, written under [ecriture] — after it, which it needs. */
+    internal val etiquettesDeLaNote = EtiquettesDeLaNote(notes, ecriture, ::tenterUneAction, _state)
 
     /**
      * Les liens de la note, relus par la base à chaque changement.
@@ -1334,7 +1340,10 @@ class NoteEditorViewModel @Inject constructor(
                 id = noteId,
                 title = courant.title,
                 content = courant.content.text,
-                tags = note.tags,
+                // ⚠️ D-061 (3.7.0): the tags of the state NOW, inside the lock — not of `courant`. The tags
+                // are written apart (`EtiquettesDeLaNote`, under this lock too): the closing save's snapshot,
+                // taken before a change it queued behind, would write the old tags back over it.
+                tags = _state.value.note?.tags ?: note.tags,
             )
             _state.value = _state.value.copy(
                 // 🔴🔴 **La note de l'état doit suivre ce qui vient d'être écrit, et le rater a

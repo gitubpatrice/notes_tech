@@ -156,6 +156,13 @@
     <string name="note_editor_menu_duplicate">Dupliceren</string>
     <string name="note_duplicate_title">%1$s (kopie)</string>
     <string name="note_duplicate_failed">Notitie niet gedupliceerd: %1$s</string>
+    <string name="note_tags_title">Tags</string>
+    <string name="note_tags_none">Nog geen tags. Ze staan in de notitielijst, die je op tag kunt filteren.</string>
+    <string name="note_tags_add">Tags toevoegen, gescheiden door komma\'s</string>
+    <string name="note_tags_add_button">Toevoegen</string>
+    <string name="note_tags_in_use">Gebruikt in andere notities</string>
+    <string name="note_tags_remove">Tag %1$s verwijderen</string>
+    <string name="note_tags_failed">Tags niet opgeslagen: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Notitie naar prullenbak verplaatst</string>
     <string name="common_undo">Ongedaan maken</string>
@@ -222,6 +229,7 @@
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
     <string name="note_editor_menu_color">Kleur</string>
+    <string name="note_editor_menu_tags">Tags</string>
     <string name="note_color_title">Kleur van de notitie</string>
     <string name="note_color_vault_hint">Alleen zichtbaar in de lijst zolang de kluis open is.</string>
     <string name="note_color_none">Geen kleur</string>
@@ -238,6 +246,12 @@
     <string name="home_filter_active">Kleur: %1$s</string>
     <string name="home_filter_clear">Kleurfilter verwijderen</string>
     <string name="home_filter_empty">Geen notitie in deze kleur</string>
+    <string name="home_filter_tag">Filteren op tag</string>
+    <string name="home_filter_tag_all">Alle tags</string>
+    <string name="home_filter_tag_none">Nog geen tags. Open een notitie en kies Tags in het menu om er een toe te voegen.</string>
+    <string name="home_filter_tag_active">Tag: %1$s</string>
+    <string name="home_filter_tag_clear">Tagfilter verwijderen</string>
+    <string name="home_filter_tag_empty">Geen notitie met deze tag</string>
     <string name="note_editor_move_failed">Verplaatsen mislukt: %1$s</string>
     <string name="note_editor_exit_vault_title">Notitie uit de kluis halen?</string>
     <string name="note_editor_exit_vault_body">De inhoud wordt ontsleuteld en onversleuteld in de database opgeslagen, zonder wachtwoordbescherming. Onomkeerbaar — deze notitie is dan buiten de versleuteling geweest, ook als je deze later terugzet in een kluis.</string>

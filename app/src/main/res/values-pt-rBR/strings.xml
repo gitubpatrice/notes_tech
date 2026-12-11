@@ -186,6 +186,13 @@
     <string name="note_editor_menu_duplicate">Duplicar</string>
     <string name="note_duplicate_title">%1$s (cópia)</string>
     <string name="note_duplicate_failed">Nota não duplicada: %1$s</string>
+    <string name="note_tags_title">Tags</string>
+    <string name="note_tags_none">Ainda não há tags. Elas aparecem na lista de notas, que pode ser filtrada por tag.</string>
+    <string name="note_tags_add">Adicionar tags, separadas por vírgulas</string>
+    <string name="note_tags_add_button">Adicionar</string>
+    <string name="note_tags_in_use">Usadas em outras notas</string>
+    <string name="note_tags_remove">Remover a tag %1$s</string>
+    <string name="note_tags_failed">Tags não salvas: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota movida para a lixeira</string>
     <string name="common_undo">Desfazer</string>
@@ -262,6 +269,7 @@
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
     <string name="note_editor_menu_color">Cor</string>
+    <string name="note_editor_menu_tags">Tags</string>
     <string name="note_color_title">Cor da nota</string>
     <string name="note_color_vault_hint">Exibida na lista somente enquanto o cofre estiver desbloqueado.</string>
     <string name="note_color_none">Sem cor</string>
@@ -278,6 +286,12 @@
     <string name="home_filter_active">Cor: %1$s</string>
     <string name="home_filter_clear">Remover o filtro de cor</string>
     <string name="home_filter_empty">Nenhuma nota desta cor</string>
+    <string name="home_filter_tag">Filtrar por tag</string>
+    <string name="home_filter_tag_all">Todas as tags</string>
+    <string name="home_filter_tag_none">Ainda não há tags. Para adicionar uma, abra uma nota e escolha Tags no menu dela.</string>
+    <string name="home_filter_tag_active">Tag: %1$s</string>
+    <string name="home_filter_tag_clear">Remover o filtro de tag</string>
+    <string name="home_filter_tag_empty">Nenhuma nota com esta tag</string>
     <string name="note_editor_move_failed">Falha ao mover: %1$s</string>
     <string name="note_editor_exit_vault_title">Mover nota para fora do cofre?</string>
     <string name="note_editor_exit_vault_body">O conteúdo será descriptografado e armazenado sem criptografia no banco de dados, sem proteção por senha. Irreversível: esta nota ficará fora da criptografia, mesmo que você a mova novamente para um cofre depois.</string>

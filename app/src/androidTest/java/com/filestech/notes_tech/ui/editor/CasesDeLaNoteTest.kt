@@ -247,6 +247,57 @@ class CasesDeLaNoteTest {
         assertThat(notes.listAllAlive().count { it.folderId == dossier }).isEqualTo(avant)
     }
 
+    /**
+     * D-061 (3.7.0): tags changed, then the editor closed at once — its closing save, whose snapshot was taken
+     * before the tags were written, queued behind them on the lock. 🔴 It writes the text, and must not write
+     * the old tags back: `enregistrer` reads them from the state inside the lock. With `courant`'s, this fails.
+     */
+    @Test
+    fun tags_changed_just_before_closing_are_kept_by_the_closing_save(): Unit = runBlocking {
+        val note = noteOrdinaire("Lait")
+        val editeur = ouvrir(note)
+
+        withContext(Dispatchers.Main) {
+            editeur.onContentChange(TextFieldValue("Lait\nPain", TextRange(9)))
+            editeur.etiquettesDeLaNote.changer(listOf("courses-$suffixe"))
+            editeur.saveNow()
+        }
+        attendreLeContenu(note, "Lait\nPain")
+
+        assertThat(notes.find(note)!!.tags).containsExactly("courses-$suffixe")
+        assertThat(editeur.state.value.note?.tags).containsExactly("courses-$suffixe")
+    }
+
+    /** A vault note's tags are never written: they would stay in clear, outside the vault's envelope. */
+    @Test
+    fun a_vault_note_gets_no_tags(): Unit = runBlocking {
+        val note = noteDeCoffre(LISTE)
+        val editeur = ouvrir(note)
+
+        withContext(Dispatchers.Main) { editeur.etiquettesDeLaNote.changer(listOf("medical")) }
+
+        // Refused before anything is launched: nothing to wait for.
+        assertThat(editeur.action.value.enCours).isFalse()
+        assertThat(notes.find(note)!!.tags).isEmpty()
+    }
+
+    /** The suggestions: the tags other notes show — never those a sealed note carries, which its card hides. */
+    @Test
+    fun the_suggestions_hold_the_tags_lists_show_and_not_a_sealed_note_s(): Unit = runBlocking {
+        val dossier = folders.create("Plain $suffixe").id.also { dossiers += it }
+        notes.create(folderId = dossier, title = "A", content = "a", tags = listOf("visible-$suffixe"))
+        val coffre = folders.create("Vault $suffixe").id.also { dossiers += it }
+        vaults.createPassphraseVault(coffre, PHRASE)
+        val scellee = notes.create(folderId = coffre, title = "B", content = "b", tags = listOf("hidden-$suffixe"))
+        assertThat(notes.find(scellee.id)!!.isLocked).isTrue()
+        val editeur = ouvrir(noteOrdinaire("Lait"))
+
+        val enUsage = editeur.etiquettesDeLaNote.enUsage()
+
+        assertThat(enUsage).contains("visible-$suffixe")
+        assertThat(enUsage).doesNotContain("hidden-$suffixe")
+    }
+
     private suspend fun noteOrdinaire(contenu: String): String {
         val dossier = folders.create("Plain $suffixe").id.also { dossiers += it }
         return notes.create(folderId = dossier, title = "Courses $suffixe", content = contenu).id

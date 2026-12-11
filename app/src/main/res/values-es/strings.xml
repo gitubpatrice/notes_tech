@@ -161,6 +161,13 @@
     <string name="note_editor_menu_duplicate">Duplicar</string>
     <string name="note_duplicate_title">%1$s (copia)</string>
     <string name="note_duplicate_failed">Nota no duplicada: %1$s</string>
+    <string name="note_tags_title">Etiquetas</string>
+    <string name="note_tags_none">Aún no hay etiquetas. Aparecen en la lista de notas, que se puede filtrar por etiqueta.</string>
+    <string name="note_tags_add">Añadir etiquetas, separadas por comas</string>
+    <string name="note_tags_add_button">Añadir</string>
+    <string name="note_tags_in_use">Usadas en otras notas</string>
+    <string name="note_tags_remove">Quitar la etiqueta %1$s</string>
+    <string name="note_tags_failed">Etiquetas no guardadas: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota movida a la papelera</string>
     <string name="common_undo">Deshacer</string>
@@ -237,6 +244,7 @@
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
     <string name="note_editor_menu_color">Color</string>
+    <string name="note_editor_menu_tags">Etiquetas</string>
     <string name="note_color_title">Color de la nota</string>
     <string name="note_color_vault_hint">Visible en la lista solo mientras la caja fuerte está desbloqueada.</string>
     <string name="note_color_none">Sin color</string>
@@ -253,6 +261,12 @@
     <string name="home_filter_active">Color: %1$s</string>
     <string name="home_filter_clear">Quitar el filtro de color</string>
     <string name="home_filter_empty">Ninguna nota de este color</string>
+    <string name="home_filter_tag">Filtrar por etiqueta</string>
+    <string name="home_filter_tag_all">Todas las etiquetas</string>
+    <string name="home_filter_tag_none">Aún no hay etiquetas. Para añadir una, abra una nota y elija Etiquetas en su menú.</string>
+    <string name="home_filter_tag_active">Etiqueta: %1$s</string>
+    <string name="home_filter_tag_clear">Quitar el filtro de etiqueta</string>
+    <string name="home_filter_tag_empty">Ninguna nota con esta etiqueta</string>
     <string name="note_editor_move_failed">No se pudo mover: %1$s</string>
     <string name="note_editor_exit_vault_title">¿Sacar la nota de la caja fuerte?</string>
     <string name="note_editor_exit_vault_body">El contenido se descifrará y se guardará sin cifrar en la base de datos, sin protección por contraseña. Irreversible: la nota habrá existido fuera del cifrado, aunque más adelante la vuelva a mover a una caja fuerte.</string>

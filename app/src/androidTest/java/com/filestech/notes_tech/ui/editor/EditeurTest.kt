@@ -53,6 +53,8 @@ import com.filestech.notes_tech.data.repository.NotesRepository
 import com.filestech.notes_tech.domain.markdown.LinkTarget
 import com.filestech.notes_tech.domain.model.Folder
 import com.filestech.notes_tech.domain.model.Note
+import com.filestech.notes_tech.domain.model.VaultDescriptor
+import com.filestech.notes_tech.domain.model.VaultMode
 import com.filestech.notes_tech.ui.CHAMP_DE_SAISIE
 import com.filestech.notes_tech.ui.actionnablesSansNom
 import com.filestech.notes_tech.ui.actionsPerduesALaFusion
@@ -115,6 +117,7 @@ class EditeurTest {
     private val deplacements = mutableListOf<Unit>()
     private val archivages = mutableListOf<Boolean>()
     private val couleurs = mutableListOf<Unit>()
+    private val etiquettes = mutableListOf<Unit>()
     private val exports = mutableListOf<Unit>()
     private val versionsOuvertes = mutableListOf<Unit>()
     private val duplications = mutableListOf<Unit>()
@@ -196,6 +199,7 @@ class EditeurTest {
                         onArchiver = { archivages += it },
                         feuilles = FeuillesDeLaFiche(
                             couleur = { couleurs += Unit },
+                            etiquettes = { etiquettes += Unit },
                             dureeDeVie = {},
                             partageScelle = {},
                             versions = { versionsOuvertes += Unit },
@@ -673,6 +677,7 @@ class EditeurTest {
         poser(noteChargee())
 
         listOf(
+            R.string.note_editor_menu_tags,
             R.string.note_versions,
             R.string.note_editor_menu_duplicate,
             R.string.note_editor_menu_move,
@@ -688,6 +693,7 @@ class EditeurTest {
             regle.waitForIdle()
         }
 
+        assertThat(etiquettes).hasSize(1)
         assertThat(versionsOuvertes).hasSize(1)
         assertThat(duplications).hasSize(1)
         assertThat(deplacements).hasSize(1)
@@ -716,6 +722,25 @@ class EditeurTest {
         regle.onNodeWithText(texte(R.string.note_editor_menu_duplicate)).assertDoesNotExist()
         // D-060: nor printed — a sheet of paper outlives any lifetime.
         regle.onNodeWithText(texte(R.string.note_editor_menu_print)).assertDoesNotExist()
+    }
+
+    /**
+     * D-061: a vault note offers no Tags — they would stay in clear, outside the vault's envelope. The
+     * witness first: the same note in an ordinary folder offers them.
+     */
+    @Test
+    fun a_vault_note_offers_no_tags() {
+        poser(noteChargee())
+        regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_tags)).assertExists()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_color)).performClick()
+        regle.waitForIdle()
+
+        val etat = noteChargee()
+        poser(etat.copy(folder = dossier().copy(vault = VaultDescriptor(VaultMode.PIN, failedAttempts = 0))))
+        regle.onNodeWithContentDescription(texte(R.string.note_editor_tooltip_more)).performClick()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_color)).assertExists()
+        regle.onNodeWithText(texte(R.string.note_editor_menu_tags)).assertDoesNotExist()
     }
 
     // ------------------------------------------------------------------ le panneau de liens

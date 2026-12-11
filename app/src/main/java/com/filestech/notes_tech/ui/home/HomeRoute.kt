@@ -316,7 +316,7 @@ fun HomeRoute(
                 onOpenAbout = onOpenAbout,
                 onOpenSealedNote = ouvrirUneNoteScellee,
                 onDismissVaultLostBanner = homeViewModel::dismissVaultLostBanner,
-                onFiltreCouleur = homeViewModel::onFiltreCouleur,
+                filtres = FiltresDeLaListe(homeViewModel::onFiltreCouleur, homeViewModel::onFiltreEtiquette),
             )
         }
 

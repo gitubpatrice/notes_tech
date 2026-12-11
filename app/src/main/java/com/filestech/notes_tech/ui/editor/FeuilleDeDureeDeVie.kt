@@ -112,8 +112,8 @@ private fun Choix(@StringRes libelle: Int, choisi: Boolean, @StringRes detail: I
 
 /**
  * What opens the sheets about the note's card from the ⋮ menu — its colour (3.1.0), its lifetime (3.4.0),
- * its earlier versions (3.7.0, D-057) —, and since 3.7.0 its copy ("Duplicate", D-059) and its printing
- * (D-060), the other gestures on the note as a whole. One parameter of `NoteEditorScreen` for all: it holds
+ * its earlier versions and its tags (3.7.0, D-057, D-061) —, and since 3.7.0 its copy ("Duplicate", D-059)
+ * and its printing (D-060), the other gestures on the note as a whole. One parameter of `NoteEditorScreen` for all: it holds
  * as many as detekt allows. No default, for the screen's reason: a menu entry wired to nothing would be a
  * dead button that compiles.
  *
@@ -121,6 +121,7 @@ private fun Choix(@StringRes libelle: Int, choisi: Boolean, @StringRes detail: I
  */
 data class FeuillesDeLaFiche(
     val couleur: () -> Unit,
+    val etiquettes: () -> Unit,
     val dureeDeVie: () -> Unit,
     val partageScelle: () -> Unit,
     val versions: () -> Unit,

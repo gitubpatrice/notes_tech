@@ -56,6 +56,7 @@ import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Unarchive
 import androidx.compose.material3.CircularProgressIndicator
@@ -213,6 +214,7 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
 
     var deplacementOuvert by rememberSaveable { mutableStateOf(false) }
     var couleurOuverte by rememberSaveable { mutableStateOf(false) }
+    var etiquettesOuvertes by rememberSaveable { mutableStateOf(false) }
     var dureeDeVieOuverte by rememberSaveable { mutableStateOf(false) }
     var partageScelleOuvert by rememberSaveable { mutableStateOf(false) }
     var suppressionDemandee by rememberSaveable { mutableStateOf(false) }
@@ -288,6 +290,7 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
     LaunchedEffect(noteLisible) {
         if (!noteLisible) {
             couleurOuverte = false
+            etiquettesOuvertes = false
             dureeDeVieOuverte = false
             partageScelleOuvert = false
             suppressionDemandee = false
@@ -328,6 +331,9 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
             },
             onDismiss = { couleurOuverte = false },
         )
+    }
+    EtiquettesDeLEditeur(etiquettesOuvertes, state, action, viewModel.etiquettesDeLaNote) {
+        etiquettesOuvertes = false
     }
 
     // The trash's own question, word for word, as from the list's long press.
@@ -497,6 +503,7 @@ fun NoteEditorRoute(onBack: () -> Unit, onOpenNote: (String) -> Unit, onInstalle
             onArchiver = viewModel::setArchived,
             feuilles = FeuillesDeLaFiche(
                 couleur = { couleurOuverte = true },
+                etiquettes = { etiquettesOuvertes = true },
                 dureeDeVie = { dureeDeVieOuverte = true },
                 partageScelle = { partageScelleOuvert = true },
                 versions = viewModel.versionsDeLaNote::ouvrir,
@@ -867,6 +874,8 @@ fun NoteEditorScreen(
                             archivee = note.archived,
                             onArchiver = { onArchiver(!note.archived) },
                             onCouleur = feuilles.couleur,
+                            // D-061: never on a vault note — its tags would stay in clear, outside the vault.
+                            onEtiquettes = feuilles.etiquettes.takeIf { EtiquettesDeLaNote.permises(state) },
                             onDureeDeVie = feuilles.dureeDeVie,
                             onPartagerScellee = feuilles.partageScelle,
                             // D-057: a note with a lifetime keeps no versions — nothing to show.
@@ -1398,6 +1407,9 @@ internal fun IssueDUneAction(
                     // D-059: no copy was written — the note on screen is the original.
                     ActionDEditeur.OrigineDErreur.DUPLICATION ->
                         ressources.getString(R.string.note_duplicate_failed, phrase)
+                    // D-061: the sheet closed to show it — the note keeps the tags it had.
+                    ActionDEditeur.OrigineDErreur.ETIQUETTES ->
+                        ressources.getString(R.string.note_tags_failed, phrase)
                     ActionDEditeur.OrigineDErreur.CORBEILLE,
                     ActionDEditeur.OrigineDErreur.SUPPRESSION,
                     ActionDEditeur.OrigineDErreur.COPIE,
@@ -1541,6 +1553,8 @@ private fun MenuDeDebordement(
     archivee: Boolean,
     onArchiver: () -> Unit,
     onCouleur: () -> Unit,
+    /** D-061 (3.7.0): `null` for a vault note, which has no tags. */
+    onEtiquettes: (() -> Unit)?,
     onDureeDeVie: () -> Unit,
     onPartagerScellee: () -> Unit,
     /** D-057 (3.7.0): `null` for a note with a lifetime, which keeps no versions. */
@@ -1639,6 +1653,17 @@ private fun MenuDeDebordement(
                 onCouleur()
             },
         )
+        // D-061 (3.7.0): next to the colour — both are about the note's card, and both filter the list.
+        if (onEtiquettes != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.note_editor_menu_tags)) },
+                leadingIcon = { Icon(Icons.Outlined.Tag, contentDescription = null) },
+                onClick = {
+                    ouvert = false
+                    onEtiquettes()
+                },
+            )
+        }
         // The info panel sits with pin and favourite: all three are about the note's record card,
         // not about its text — reading the dates or the word count is not an editing gesture.
         DropdownMenuItem(

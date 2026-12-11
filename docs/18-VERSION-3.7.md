@@ -26,7 +26,7 @@
 | **D-058** Barre de mise en forme | Patrice 2026-12-11 | codé, tests JVM |
 | **D-059** Modèles de notes intégrés, « Dupliquer » | Patrice 2026-12-11 | codé, tests JVM |
 | **D-060** Imprimer / enregistrer en PDF | Patrice 2026-12-11 | codé, tests JVM |
-| **D-061** Étiquettes | Patrice 2026-12-11 | prévu |
+| **D-061** Étiquettes | Patrice 2026-12-11 | codé, tests JVM |
 | **D-062** Widget d'écran d'accueil | Patrice 2026-12-11 | prévu |
 
 ## D-053 — Filtre par couleur
@@ -234,6 +234,40 @@ KSP par `audits/verifier-schema-room-vs-flutter.py`.
   compris : il a été demandé à l'écran. **À dire dans la politique de confidentialité** (sept langues),
   avec D-061 et D-062.
 
+## D-061 — Étiquettes
+
+- **La colonne existait, dormante** : `tags` est dans la base depuis la version Flutter, lue par la carte,
+  l'export, l'import, la sauvegarde, la recherche plein texte et le partage scellé, mais aucun écran n'en
+  écrivait (`05-PARITE.md`, « Une étiquette contenant une virgule »). D-061 ajoute la saisie, et le filtre.
+- **Où** : « Étiquettes », dans le ⋮ de l'éditeur, après « Couleur ». Une feuille : les étiquettes de la
+  note (un appui en retire une), un champ pour en ajouter une ou plusieurs (« travail, maison »), et les
+  étiquettes des autres notes (un appui en ajoute une). Chaque changement est écrit aussitôt : rien à
+  valider, rien de perdu en quittant.
+- **Règles** (`Etiquettes`, pur) : la virgule SÉPARE — le stockage est `TagCodec`, joint par des virgules
+  sans échappement, le format de la version publiée, que l'import découpe déjà ainsi ; un `#` de tête
+  tombe ; espaces, tabulations et sauts de ligne internes se replient en une espace ; bornes de l'import
+  (100 caractères, 100 étiquettes) ; comparées sans la casse (« Work » n'est pas ajoutée à côté de
+  « work »), mais les étiquettes déjà portées ne sont jamais réécrites. Ordre alphabétique, accents avec
+  leur lettre (`Collator`, racine).
+- **Jamais sur une note de coffre** : ses étiquettes resteraient en clair, hors de l'enveloppe du coffre.
+  L'entrée est cachée (`EtiquettesDeLaNote.permises`) et l'écriture refusée encore. Une note scellée qui en
+  porte d'avant (import) ne les montre nulle part : ni sur sa carte (2026-09-13), ni dans les
+  suggestions (la requête `visibleTags` écarte `encrypted_content`), ni dans le filtre (`visibles`).
+- **L'accueil** : « Filtrer par étiquette », dans le ⋮, à côté du filtre par couleur (D-053) et sur son
+  modèle — gardé dans `SavedStateHandle`, appliqué avant la coupe de la sélection, une puce au-dessus de la
+  liste qui le dit et le retire, une liste vide qui le dit. La feuille offre les étiquettes de la liste
+  telle que la couleur la laisse ; sans étiquette, elle dit où on en ajoute. Les deux filtres se cumulent.
+- 🔴 **Trouvé en écrivant** : `enregistrer` réécrit les étiquettes à chaque sauvegarde (`saveEdits`), et
+  celle de la fermeture part d'un instantané pris AVANT. Une étiquette changée juste avant de quitter
+  aurait été écrasée par l'ancienne liste. Les étiquettes s'écrivent donc sous le verrou `ecriture`, et
+  `enregistrer` les lit dans l'état DANS ce verrou (`CasesDeLaNoteTest` le garde).
+- Un échec d'écriture ferme la feuille, pour que le message ne reste pas caché dessous.
+- La carte affichait déjà les étiquettes (`#travail`) et les lisait à TalkBack ; rien n'y change.
+- **Suggestions : une requête qui ne lit que la colonne `tags`** (`visibleTags`), pas `listAllAlive`, que
+  `NoteDao` réserve aux balayages complets (elle charge les contenus). Pour lui faire place sous le plafond
+  detekt (`TooManyFunctions`, 20 par interface, 45 par classe — non relevé), `observeFavorites`, morte
+  depuis le portage (aucun écran Favoris), est retirée de `NoteDao` et de `NotesRepository`.
+
 ## Audits de fin (2026-12-06)
 
 Trois audits sur le delta `v3.6.0..feat/3.7.0` : `android-3-axes-auditor`, `android-i18n-strings-cleaner`
@@ -304,6 +338,14 @@ Non retenus ou laissés : B5 (un checkpoint à chaque élagage — choix assumé
   unique, rien tant que la note n'est pas affichée). Instrumentés : `PagesImprimeesTest` (PDF relu par
   `PdfRenderer` : en-tête `%PDF-`, autant de pages qu'annoncé, de l'encre ; tous les blocs ; paysage et
   papier minuscule), `EditeurTest` (entrée du menu remontée ; absente pour une durée de vie).
+- D-061 — JVM : `EtiquettesTest` (virgule, `#`, espaces ; casse ; étiquettes portées jamais réécrites ;
+  bornes de l'import ; retrait ; note scellée absente des listes, suggestions et filtre ; ordre avec
+  accents ; suggestions filtrées par le morceau tapé, vingt au plus ; suggestion touchée ; filtre sans la
+  casse). Instrumentés : `CasesDeLaNoteTest` (étiquettes changées juste avant la fermeture gardées par la
+  sauvegarde de fermeture ; refusées sur une note de coffre ; suggestions sans les étiquettes d'une note
+  scellée), `EditeurTest` (entrée remontée ; absente sur une note de coffre, témoin compris), `AccueilTest`
+  (la feuille du filtre offre les étiquettes et remonte celle choisie ; sans étiquette, elle dit où en
+  ajouter ; filtre qui ne garde rien, retiré par sa puce ou par le bouton).
 
 ## Textes et surfaces publiques
 
@@ -312,5 +354,6 @@ Dix-sept chaînes × sept langues (`home_filter_*`, `selection_export*`, `settin
 `note_versions*`, D-057) ; quatre de plus pour D-058 (`note_editor_format_*` ; la case reprend
 `note_editor_menu_checklist`) ; vingt-trois pour D-059 (`home_new_from_template`, dix-neuf `template_*`,
 `note_editor_menu_duplicate`, `note_duplicate_title`, `note_duplicate_failed`) ; une pour D-060
-(`note_editor_menu_print`). À écrire au
+(`note_editor_menu_print`) ; quatorze pour D-061 (`note_editor_menu_tags`, `note_tags_*`,
+`home_filter_tag*`). À écrire au
 moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).

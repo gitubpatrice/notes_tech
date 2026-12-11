@@ -161,6 +161,13 @@
     <string name="note_editor_menu_duplicate">Duplica</string>
     <string name="note_duplicate_title">%1$s (copia)</string>
     <string name="note_duplicate_failed">Nota non duplicata: %1$s</string>
+    <string name="note_tags_title">Tag</string>
+    <string name="note_tags_none">Ancora nessun tag. Compaiono nell\'elenco delle note, che si può filtrare per tag.</string>
+    <string name="note_tags_add">Aggiungi tag, separati da virgole</string>
+    <string name="note_tags_add_button">Aggiungi</string>
+    <string name="note_tags_in_use">Usati in altre note</string>
+    <string name="note_tags_remove">Rimuovi il tag %1$s</string>
+    <string name="note_tags_failed">Tag non salvati: %1$s</string>
     <!-- Long press on a note in a list (3.1.0) -->
     <string name="note_moved_to_trash">Nota spostata nel cestino</string>
     <string name="common_undo">Annulla</string>
@@ -237,6 +244,7 @@
     </plurals>
     <!-- A note's colour in the lists (3.1.0) -->
     <string name="note_editor_menu_color">Colore</string>
+    <string name="note_editor_menu_tags">Tag</string>
     <string name="note_color_title">Colore della nota</string>
     <string name="note_color_vault_hint">Visibile nell\'elenco solo mentre la cassaforte è sbloccata.</string>
     <string name="note_color_none">Nessun colore</string>
@@ -253,6 +261,12 @@
     <string name="home_filter_active">Colore: %1$s</string>
     <string name="home_filter_clear">Rimuovi il filtro colore</string>
     <string name="home_filter_empty">Nessuna nota di questo colore</string>
+    <string name="home_filter_tag">Filtra per tag</string>
+    <string name="home_filter_tag_all">Tutti i tag</string>
+    <string name="home_filter_tag_none">Ancora nessun tag. Per aggiungerne uno, apra una nota e scelga Tag nel suo menu.</string>
+    <string name="home_filter_tag_active">Tag: %1$s</string>
+    <string name="home_filter_tag_clear">Rimuovi il filtro tag</string>
+    <string name="home_filter_tag_empty">Nessuna nota con questo tag</string>
     <string name="note_editor_move_failed">Spostamento non riuscito: %1$s</string>
     <string name="note_editor_exit_vault_title">Spostare la nota fuori dalla cassaforte?</string>
     <string name="note_editor_exit_vault_body">Il contenuto verrà decifrato e salvato in chiaro nel database, senza protezione con password. Irreversibile: la nota sarà esistita fuori dalla cifratura, anche se in seguito la rimetterà in una cassaforte.</string>
