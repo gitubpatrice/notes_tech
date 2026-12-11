@@ -3,6 +3,7 @@ package com.filestech.notes_tech.ui.depot
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -74,7 +75,9 @@ internal fun EcranDeDepot(
         },
     ) { marges ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(marges).imePadding().padding(16.dp),
+            // `consumeWindowInsets`: else `imePadding` counts the navigation bar a second time, as in
+            // the editor (2026-12-11).
+            modifier = Modifier.fillMaxSize().padding(marges).consumeWindowInsets(marges).imePadding().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(

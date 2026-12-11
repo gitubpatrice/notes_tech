@@ -349,6 +349,20 @@ La nouvelle BOM apporte **material3 1.5.0**, et la CI de la PR #96 a fait tomber
   gardes de `VaultSheets.kt` et `AppLockSettings.kt` (veto + garde de `onDismissRequest`) restent ;
   seuls les commentaires de `VaultSheets.kt` changent.
 
+## Essai à la main (2026-12-11, S24)
+
+- **La barre d'écriture flottait au-dessus du clavier** (Patrice : « il y a un espace entre les 2 »). La
+  marge du `Scaffold` contient déjà la barre de navigation, l'encart du clavier aussi : non consommée,
+  `imePadding` la comptait deux fois. `consumeWindowInsets(padding)` dans l'éditeur, et dans l'écran du
+  dépôt rapide (même motif). Mesuré sur l'émulateur API 34 en navigation par gestes : boutons à
+  1300-1363 px pour un clavier à 1457 px avant, 1363-1426 px après (il reste la marge propre de la
+  barre) ; clavier fermé, la barre reste au-dessus de la barre de navigation. Le dépôt rapide n'a pas
+  été mesuré sur appareil.
+- **Barre en haut, au-dessus du champ ?** Proposé par Patrice ; gardée au-dessus du clavier (place
+  habituelle des éditeurs, à portée du pouce, n'apparaît qu'à la saisie). Essayée corrigée sur le S24,
+  Patrice : « ok pour en bas, c'est bon ».
+- Tests d'interface du paquet `ui` rejoués sur l'émulateur API 34 avec la correction : 394 sur 394.
+
 ## Audits de fin (2026-12-06)
 
 Trois audits sur le delta `v3.6.0..feat/3.7.0` : `android-3-axes-auditor`, `android-i18n-strings-cleaner`
