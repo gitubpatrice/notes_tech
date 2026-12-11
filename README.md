@@ -4,7 +4,7 @@
 
 🇫🇷 [Version française](README.fr.md)
 
-**v3.6.0 — December 2026** · [Privacy policy](PRIVACY.md) · [Terms of use](TERMS.md) · [Security](SECURITY.md)
+**v3.7.0 — December 2026** · [Privacy policy](PRIVACY.md) · [Terms of use](TERMS.md) · [Security](SECURITY.md)
 
 Encrypted Markdown note-taking app for Android, written in **Kotlin** with Jetpack Compose.
 **100% local, no Internet permission.** Interface in **English, French, German, Italian, Spanish,
@@ -19,6 +19,30 @@ sensitive or dense notes without them ever leaving their phone.
 technically unable to send anything, and you can check that in its manifest.**
 
 ---
+
+## What's new in 3.7.0
+
+- **Tags**: ⋮ › Tags in a note — add one or several at once ("work, home"), remove one with a tap, or
+  pick one already used elsewhere. On the home screen, ⋮ › Filter by tag. Never on a vault note: its
+  tags would stay outside the vault's encryption.
+- **Note templates**: ⋮ › New note from a template — Tasks, Shopping, Meeting, Journal, Recipe.
+  **Duplicate** (⋮ in a note) copies the text on screen into the same folder.
+- **Formatting bar** under the note while writing: bold, italic, heading, bulleted list, checklist — a
+  second tap takes the first back —, with **Undo** and **Redo** (Ctrl+Z, Ctrl+Y on a keyboard).
+- **Print or save as PDF** (⋮ in a note), through Android's print screen, laid out as the note reads.
+  A PDF is not encrypted: it is saved where you choose.
+- **Earlier versions of a note** (⋮ › Earlier versions): the last 20, kept at the end of each writing session,
+  restored with Undo still at hand; a vault note's are encrypted by its vault ([#10](https://github.com/gitubpatrice/notes_tech/issues/10)).
+- **Titles in an open vault** (Settings › Security, off by default): while a vault is open, its notes
+  show their title in the lists instead of "Locked note" ([#10](https://github.com/gitubpatrice/notes_tech/issues/10)).
+- **Filter by color** (⋮ › Filter by color) and **export of the selected notes** as a ZIP.
+- **A home-screen widget**: New note, Dictate, Quick drop — it shows none of your notes.
+- **Hardening from a full security audit** (December 2026, five low findings, all fixed): a quick drop's
+  draft is erased when the screen turns off or after a minute away; a note with a lifetime can no longer
+  be exported on its own; a deleted note's text no longer lingers in the database file; a restore first
+  copies the chosen file, within a time and size limit, then reads the copy; copying from the link sheet
+  of a vault note goes through the protected clipboard.
+- Still no network permission: the same four permissions.
 
 ## What's new in 3.6.0
 
@@ -201,6 +225,9 @@ A copy installed from F-Droid receives the 3.0.0 through F-Droid.
 - **Checklists** (3.5.0): a `- [ ]` task box is ticked with a tap while reading, and a done task is
   greyed. While writing, ⋮ › **Checklist** puts boxes on the lines of the cursor or the selection, and
   Enter continues any list — a box, a bullet, the next number —; Enter on an empty item ends it.
+- **Formatting bar** (3.7.0): bold, italic, heading, lists, checklist; **Undo / Redo**; the **last 20
+  versions** of a note; **templates** and **Duplicate**; **print or save as PDF**.
+- **Tags** and a tag filter, a color filter (3.7.0).
 - Pin, favourites, colours, archive, trash (30-day retention), sort order, light / dark / system theme;
   the list the app opens on, **All notes** or the **Inbox** (3.5.0).
 - **Search**: the home screen's looks through the notes that are not archived; the **Archive** has its own,

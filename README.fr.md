@@ -4,7 +4,7 @@
 
 🇬🇧 [English version](README.md)
 
-**v3.6.0 — décembre 2026** · [Politique de confidentialité](PRIVACY.md) · [Conditions d'utilisation](TERMS.md) · [Sécurité](SECURITY.fr.md)
+**v3.7.0 — décembre 2026** · [Politique de confidentialité](PRIVACY.md) · [Conditions d'utilisation](TERMS.md) · [Sécurité](SECURITY.fr.md)
 
 Application de prise de notes Markdown chiffrée pour Android, écrite en **Kotlin** avec Jetpack
 Compose. **100 % locale, sans permission Internet.** Interface en **anglais, français, allemand,
@@ -20,6 +20,34 @@ l'application est techniquement incapable d'envoyer quoi que ce soit, et son man
 vérifier.**
 
 ---
+
+## Nouveautés de la 3.7.0
+
+- **Étiquettes** : ⋮ › Étiquettes dans une note — en ajouter une ou plusieurs d'un coup (« travail,
+  maison »), en retirer une d'un appui, ou en reprendre une déjà utilisée. Sur l'accueil, ⋮ › Filtrer
+  par étiquette. Jamais sur une note de coffre : ses étiquettes resteraient hors du chiffrement du coffre.
+- **Modèles de notes** : ⋮ › Nouvelle note depuis un modèle — Tâches, Courses, Réunion, Journal,
+  Recette. **Dupliquer** (⋮ dans une note) copie le texte à l'écran dans le même dossier.
+- **Barre de mise en forme** sous la note, en écriture : gras, italique, titre, liste à puces, liste à
+  cocher — un second appui reprend le premier —, avec **Annuler** et **Rétablir** (Ctrl+Z, Ctrl+Y au
+  clavier).
+- **Imprimer ou enregistrer en PDF** (⋮ dans une note), par l'écran d'impression d'Android, mis en page
+  comme la note se lit. Un PDF n'est pas chiffré : il est enregistré là où vous le choisissez.
+- **Versions précédentes d'une note** (⋮ › Versions précédentes) : les 20 dernières, gardées à la fin de chaque
+  séance d'écriture, restaurées avec Annuler toujours possible ; celles d'une note de coffre sont
+  chiffrées par son coffre ([#10](https://github.com/gitubpatrice/notes_tech/issues/10)).
+- **Titres dans un coffre ouvert** (Réglages › Sécurité, éteint par défaut) : tant qu'un coffre est
+  ouvert, ses notes montrent leur titre dans les listes au lieu de « Note verrouillée » ([#10](https://github.com/gitubpatrice/notes_tech/issues/10)).
+- **Filtre par couleur** (⋮ › Filtrer par couleur) et **export des notes sélectionnées** en ZIP.
+- **Un widget d'écran d'accueil** : Nouvelle note, Dicter, Dépôt rapide — il n'affiche aucune de vos
+  notes.
+- **Durcissement après un audit de sécurité complet** (décembre 2026, cinq constats faibles, tous
+  corrigés) : le brouillon du dépôt rapide est effacé quand l'écran s'éteint ou après une minute
+  d'absence ; une note à durée de vie ne peut plus être exportée seule ; le texte d'une note supprimée
+  ne traîne plus dans le fichier de la base ; une restauration copie d'abord le fichier choisi, en un
+  temps et une taille bornés, puis lit la copie ; copier depuis la feuille des liens d'une note de coffre
+  passe par le presse-papiers protégé.
+- Toujours aucune permission réseau : les mêmes quatre permissions.
 
 ## Nouveautés de la 3.6.0
 
@@ -215,6 +243,10 @@ avec sa propre clé. Une copie installée depuis F-Droid reçoit la 3.0.0 par F-
   est grisée. En écriture, ⋮ › **Liste à cocher** met des cases devant les lignes du curseur ou de la
   sélection, et Entrée continue toute liste — une case, une puce, le numéro suivant — ; Entrée sur un
   élément vide la termine.
+- **Barre de mise en forme** (3.7.0) : gras, italique, titre, listes, liste à cocher ; **Annuler /
+  Rétablir** ; les **20 dernières versions** d'une note ; **modèles** et **Dupliquer** ; **imprimer ou
+  enregistrer en PDF**.
+- **Étiquettes** et filtre par étiquette, filtre par couleur (3.7.0).
 - Épingler, favoris, couleurs, archives, corbeille (30 jours), ordre de tri, thème clair / sombre / système ;
   la liste à l'ouverture, **Toutes les notes** ou la **Boîte de réception** (3.5.0).
 - **Recherche** : celle de l'accueil parcourt les notes qui ne sont pas archivées ; les **Archives** ont la

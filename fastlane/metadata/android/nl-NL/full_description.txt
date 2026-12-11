@@ -27,6 +27,7 @@ Notes Tech: Markdown-notities maken, 100% lokaal en versleuteld opgeslagen. Gesc
 • Snel deponeren: een notitie schrijven zonder de app te ontgrendelen, vanaf een tegel in de snelle instellingen of de snelkoppelingen van het pictogram
 • Het toetsenbord wordt gevraagd niet te leren van wat je typt
 • Een pastelkleur per notitie in de lijsten (bij een kluisnotitie alleen zolang de kluis open is)
+• Tags en een tagfilter, notitiesjablonen, een opmaakbalk met Ongedaan maken en Opnieuw uitvoeren, de laatste 20 versies van een notitie, afdrukken of pdf, een widget voor het startscherm
 • Backlinks <code>[[Titel]]</code> met automatisch aanvullen + paneel “Notities die hiernaar linken”
 • Direct zoeken met FTS5, zoeken in een notitie met gemarkeerde overeenkomsten, instelbare sortering
 • Markdown-export, één notitie of een ZIP (YAML-frontmatter, compatibel met Obsidian/Logseq)

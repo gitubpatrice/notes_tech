@@ -27,6 +27,7 @@ Notes Tech: Markdown-Notizen, 100 % lokal und im Ruhezustand verschlüsselt. In 
 • Schnellablage: eine Notiz schreiben, ohne die App zu entsperren, per Schnelleinstellungs-Kachel oder Verknüpfungen des Symbols
 • Die Tastatur wird gebeten, nichts von dem zu lernen, was Sie tippen
 • Eine Pastellfarbe pro Notiz in den Listen (bei einer Tresornotiz nur bei entsperrtem Tresor)
+• Tags und Tag-Filter, Notizvorlagen, Formatierungsleiste mit Rückgängig und Wiederholen, die letzten 20 Versionen einer Notiz, Drucken oder PDF, Widget für den Startbildschirm
 • Rückverweise <code>[[Titel]]</code> mit Autovervollständigung und Bereich „Notizen, die hierher verlinken“
 • Sofortige FTS5-Suche, Suche in der Notiz mit hervorgehobenen Treffern, einstellbare Sortierung
 • Markdown-Export, eine Notiz oder als ZIP (YAML-Frontmatter, kompatibel mit Obsidian/Logseq)

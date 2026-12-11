@@ -27,6 +27,7 @@ Notes Tech: notas Markdown 100 % locales, cifradas en reposo. Escrita en Kotlin.
 • Depósito rápido: escribir una nota sin desbloquear la app, desde un mosaico de los ajustes rápidos o los accesos directos del icono
 • Se pide al teclado que no aprenda nada de lo que escribe
 • Un color pastel por nota en las listas (el de una nota de caja fuerte, solo desbloqueada)
+• Etiquetas y filtro por etiqueta, plantillas de notas, barra de formato con Deshacer y Rehacer, las últimas 20 versiones de una nota, impresión o PDF, widget para la pantalla de inicio
 • Retroenlaces <code>[[Título]]</code> con autocompletado y panel «notas que enlazan aquí»
 • Búsqueda FTS5 instantánea, búsqueda en la nota con coincidencias resaltadas, orden configurable
 • Exportación Markdown, de una nota o en ZIP (frontmatter YAML compatible con Obsidian/Logseq)

@@ -302,7 +302,39 @@ PDF est en clair, l'aperçu n'est pas protégé des captures, nom du travail neu
 pas de note à durée de vie) ; **Widget de l'écran d'accueil** (D-062 : trois boutons, rien des notes) ;
 **Étiquettes d'une note de coffre** reprise (D-061 : l'appli n'en ajoute pas ; celles d'avant l'entrée au
 coffre restent hors de son chiffrement). Le dépôt rapide cite le widget parmi ses entrées. Les versions
-précédentes (D-057) y étaient déjà, sans changement de date : la nouvelle date les couvre.
+précédentes (D-057) y étaient déjà, sans changement de date : la nouvelle date les couvre. Après l'audit
+ci-dessous, une phrase de plus au mode panique : il n'atteint ni un PDF enregistré ni un travail
+d'impression déjà confié à Android.
+
+## Audits de fin de la suite (2026-12-11) et Dependabot #94
+
+`android-3-axes-auditor` et `android-i18n-strings-cleaner` sur `b5c0ac1..2a3a0b1` (D-058 à D-062) : aucun
+constat critique ni haut. Retenus et corrigés, chacun relu dans le code :
+
+- **L-1** : le KDoc des deux filtres de l'accueil disait la sélection gardée ; elle est vidée (le code avait
+  raison).
+- **L-2** : l'adaptateur d'impression gardait le texte de la note (`NoteAImprimer`) après `onFinish`, tant
+  que le cadre d'impression le retenait ; il le lâche désormais.
+- **L-3** : après `onFinish`, l'annulation de la portée rappelait le système (`onLayoutCancelled`) pour un
+  travail fini ; plus rien n'est rappelé (`fini`, tout est sur le fil principal).
+- **L-5** : `EtiquettesDeLaNote.changer` relit `permises` SOUS le verrou, sur l'état du moment (et la même
+  note) — la garde du coffre ne reposait que sur l'état lu avant l'appui.
+- **L-7** : une étiquette coupée à sa borne ne garde jamais une moitié d'émoji (`EtiquettesTest`) ; la
+  copie d'une note de coffre ne reçoit pas d'étiquettes ; le nom neutre du travail d'impression vaut aussi
+  pour une note scellée.
+- i18n : changelog néerlandais « Opnieuw uitvoeren » (le libellé du bouton), anglais « color ».
+
+Écartés : **L-4** (un second appui pendant une écriture est ignoré : c'est la garde « une action à la
+fois », sans perte) ; **L-6** (hauteur minimale du widget 40 dp : c'est UNE rangée par la formule
+70 × n − 30 ; 60 dp en demanderait deux aux anciens lanceurs, et une rangée mesure plus de 62 dp
+partout) ; **M-1** (récepteur non exporté prouvé sur l'API 29 seulement) : `WidgetDesActionsTest` rejoué sur
+l'émulateur API 34, 3 sur 3.
+
+**Dependabot #94** (Compose BOM 2026.09.00 → 2026.12.00, biometric 1.1.0 → 1.4.0 ; remplace #83) :
+rouge parce que Compose 1.13 exige l'API de compilation 37.1. Pris dans la 3.7.0 à la demande de Patrice
+(2026-12-11, « corrige-la aussi ») : `compileSdkMinor = 1`, comme SMS Tech depuis le 2026-12-06 ;
+`targetSdk` ne bouge pas. ⚠️ À vérifier après le tag : la build F-Droid (journal
+`repo/com.filestech.notes_tech_5101.log.gz`), première de Notes contre l'API 37.1.
 
 ## Audits de fin (2026-12-06)
 
@@ -396,5 +428,8 @@ Dix-sept chaînes × sept langues (`home_filter_*`, `selection_export*`, `settin
 `note_editor_menu_checklist`) ; vingt-trois pour D-059 (`home_new_from_template`, dix-neuf `template_*`,
 `note_editor_menu_duplicate`, `note_duplicate_title`, `note_duplicate_failed`) ; une pour D-060
 (`note_editor_menu_print`) ; quatorze pour D-061 (`note_editor_menu_tags`, `note_tags_*`,
-`home_filter_tag*`) ; deux pour D-062 (`widget_actions_label`, `widget_actions_description`). À écrire au
-moment de la version : changelog fastlane (≤ 500 caractères), README, page du site (FR / EN / DE).
+`home_filter_tag*`) ; deux pour D-062 (`widget_actions_label`, `widget_actions_description`). Écrits le
+2026-12-11, version 3.7.0 (510) : changelog fastlane 5101-5103 dans les sept langues (366 à 470 caractères ;
+relu par `android-i18n-strings-cleaner`, « Opnieuw uitvoeren » et « color » corrigés), README (EN, FR), une
+ligne de plus dans la fiche des sept langues (pt-BR à 3 811 caractères sur 4 000). Reste, à la
+publication : la page du site (FR / EN / DE) et son flux.
