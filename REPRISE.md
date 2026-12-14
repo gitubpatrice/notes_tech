@@ -1,9 +1,37 @@
 # Reprise — portage Kotlin de Notes Tech
 
-> Écrit le 2026-08-15 au soir, mis à jour le 2026-08-19, le 2026-09-24, le 2026-09-25, le 2026-10-05, puis le 2026-10-10, puis le 2026-10-30 (deux fois), le 2026-10-31, le 2026-11-09, le 2026-11-17, le 2026-11-27, **puis le 2026-12-04**. À lire en premier, avant `docs/00-PLAN.md`.
+> Écrit le 2026-08-15 au soir, mis à jour le 2026-08-19, le 2026-09-24, le 2026-09-25, le 2026-10-05, puis le 2026-10-10, puis le 2026-10-30 (deux fois), le 2026-10-31, le 2026-11-09, le 2026-11-17, le 2026-11-27, le 2026-12-04, **puis le 2026-12-14**. À lire en premier, avant `docs/00-PLAN.md`.
 > Ce fichier ne remplace pas les docs : il dit **où on en est** et **quoi faire ensuite**.
 
-## 🧭 À LA REPRISE (écrit le 2026-12-04) — la 3.6.0 est PUBLIÉE
+## 🧭 À LA REPRISE (écrit le 2026-12-14) — la 3.7.0 est PUBLIÉE
+
+- **Publiée le 2026-12-14**, à la date fixée par Patrice le 12-11 (« ok ça marche lance la 3.7.0 », après « est-ce
+  qu'on rajoute autre chose ?? » : rien de plus, le polonais ira dans une version à part). Condition remplie :
+  F-Droid servait la 3.6.0 (5091-5093). Contenu : D-053 à D-062 et les correctifs P-1 à P-5 de l'audit de sécurité
+  du 12-06 ; détail, audits et décisions dans `docs/18-VERSION-3.7.md`. Dependabot #94 (Compose BOM 2026.12.00,
+  biometric 1.4.0, `compileSdkMinor = 1`) inclus ; aucune PR ouverte le jour J.
+- **Construite AVANT le tag** depuis `560334d` (PR #97 fusionnée) : `--no-build-cache clean assembleRelease
+  -Pnotestech.replaceInstalledApp=true` (6 min 14) ; `signer_notes_tech.py` contre l'universel 3.6.0 retéléchargé :
+  **TOUT OK** (cert `ddb385de…`, v2 + v3, 5100-5103, mêmes 4 permissions, pas d'INTERNET) ; `verifier_apk.py notes
+  3.7.0 … --reference-tag v3.6.0` : **CONFORME**.
+- **Mise à jour essayée** sur `emu-test-api34` : 3.6.0 publiée → 3.7.0 (5090 → 5100), note de coffre verrouillée et
+  note de la boîte de réception gardées ; menu ⋮ avec Étiquettes, Versions précédentes, Dupliquer, Imprimer ;
+  dialogue des versions et feuille des étiquettes ouverts ; aucun plantage.
+- **CI de `main` verte sur `560334d`** (4 jobs, instrumentés relancés une fois après une annulation, + CodeQL)
+  AVANT le **tag léger `v3.7.0`**. **Release « Latest »** à 11 h 28 UTC, APK retéléchargés = fichiers locaux :
+  universel `fd2fb599…225f`, arm64 `058d6176…ca8f`, armeabi-v7a `f8135fc7…dcb1`, x86_64 `eb79c62a…3c24`.
+  Notes EN puis FR, KCVcxhvh crédité (#10).
+- **Site files-tech** : PR #78 (six cartes « Nouveau », badge d'audit de décembre, limite « PDF », ligne Notes de
+  `privacy.php`, entrée `apps.php` à 2026-12-14T11:28:19Z, résumés 5101 fr/en/de). « 3.7.0 is out » posté sur #10,
+  **issue fermée** (les deux suggestions sont livrées).
+- **Tagué sans SECURITY à jour** : `SECURITY.md` / `.fr.md` disaient encore « v3.6.0 » au commit du tag (oubli du
+  commit de release `a139573`). Section 3.7.0 ajoutée par la PR de documentation d'après publication, plutôt
+  que de taguer un autre commit que celui des APK.
+- **Ensuite** : F-Droid doit SERVIR la 3.7.0 (5101-5103) — c'est sa **première build contre l'API 37.1** :
+  lire `repo/com.filestech.notes_tech_5101.log.gz` si elle tarde ; le **polonais** (8ᵉ langue, mémoire
+  `polonais-huitieme-langue`) dans une 3.8.0, version à fixer avec Patrice.
+
+## Précédemment (écrit le 2026-12-04) — la 3.6.0 est PUBLIÉE
 
 - **Publiée le 2026-12-04**, à la date fixée par Patrice le 11-30 (« ok fais comme ça pour le 4 décembre », puis
   « fais tout ce qu'il faut !, fusionne si besoin aussi »). Condition remplie : F-Droid servait la 3.5.0

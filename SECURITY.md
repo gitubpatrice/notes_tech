@@ -2,9 +2,59 @@
 
 *Version française : [SECURITY.fr.md](SECURITY.fr.md)*
 
-**Current version: v3.6.0 — December 2026** (two languages and build tools, no security change). Notes Tech 3.0 is a rewrite in Kotlin. The security log
+**Current version: v3.7.0 — December 2026** (the December audit's five findings fixed; earlier versions, print, tags, widget). Notes Tech 3.0 is a rewrite in Kotlin. The security log
 of the Flutter versions 1.x and 2.x is kept as it was, in
 [`SECURITY.md` at tag v2.0.9](https://github.com/gitubpatrice/notes_tech/blob/v2.0.9/SECURITY.md).
+
+## v3.7.0 — the December audit, and new ways out kept narrow (2026-12)
+
+A full security audit of 3.6.0 ([report, in French](audits/securite-2026-12-06.md), 2026-12-06) found
+nothing critical, high or medium, and five LOW findings. All five are fixed:
+
+- **Quick drop**: a draft not yet dropped is erased as soon as the screen turns off, or after more than
+  a minute away from the foreground; reopening the tile gave it back to whoever held the phone. A short
+  detour (copying a number from another app) still keeps it, and the screen says so.
+- **A note with a lifetime** can no longer be exported on its own, as it already could not be in an
+  archive: the exported copy, in the clear, outlived the note.
+- **Permanent deletion** is followed by a WAL checkpoint (`TRUNCATE`) — one note, a selection, the
+  trash, the lifetimes' purge, a deleted folder —, and so is every move of notes into a vault: an image
+  of the note could stay in the database's files until SQLite reused their pages.
+- **Restore** first copies the chosen file into the app's private cache, within 120 seconds and 64 MB,
+  then reads the copy: no byte of another app's provider is read inside the database transaction any
+  more. Copies left behind are purged at the next start.
+- **In a vault note**, copying from the "insert a link" sheet goes through the protected clipboard, like
+  the editor; the sheet, a window of its own, had lost that protection.
+
+What the new features keep:
+
+- **Earlier versions** (the last 20 per note), in a vault, are sealed like the note — the vault's key,
+  with `note-version/<note>/<version>` as associated data, so a version opens neither in place of
+  another nor of a note — and readable only while the vault is open; the dialog closes with the vault and
+  its window is protected from the first frame. A note with a lifetime keeps none. Versions are erased
+  whenever their note crosses a vault's boundary, in either direction, and are in neither the backup
+  nor the export.
+- **Undo / Redo** keeps its history in memory only — never in the saved state —, forgotten when a note
+  is loaded and when its vault closes.
+- **Titles in an open vault** (a setting, off by default): the title only — never the excerpt or the
+  tags —, never in the list's cached state, gone at the next frame when the vault closes; while the list
+  shows one, the window is protected from screenshots and the recent-apps thumbnail.
+- **Exporting a selection** leaves out the notes of a closed vault and the notes with a lifetime, and
+  says how many.
+- **Print or save as PDF**: the text goes to Android's print system, then to the print service and the
+  printer the user picks (a network printer receives it from the print service, not from Notes Tech,
+  which still has no network permission), or into an unencrypted PDF where the user saves it. The print
+  preview is a system screen, not protected from screenshots. No WebView: the text is laid out on the
+  page by the app. The job's name, which the system shows (lock screen included) and gives to the PDF,
+  is a neutral one for a vault or sealed note. A note with a lifetime is never printed. The panic
+  reaches neither a saved PDF nor a job already handed to Android. No permission.
+- **Tags** are never added to a vault note: they would stay in the clear, outside the vault's
+  encryption. Tags such a note carries from before are shown nowhere — card, suggestions, filter.
+- **Home-screen widget**: three buttons, nothing from the notes. A widget is drawn by the launcher, out
+  of reach of the app lock, the panic and the protected window. Explicit, immutable `PendingIntent`s to
+  the shortcuts' non-exported activities, a non-exported receiver, home screen only — never the lock
+  screen —, no periodic update.
+- Still the same four permissions, none for the network; the privacy policy says all of the above, in
+  the seven languages.
 
 ## v3.5.0 — the incoming share held like the sealed notes (2026-11)
 

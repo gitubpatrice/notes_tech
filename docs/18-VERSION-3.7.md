@@ -10,6 +10,10 @@
 >
 > **Tag prévu le 2026-12-14** (Patrice, 2026-12-11 ; le 2026-12-20 jusque-là) : passage de version,
 > changelog fastlane, README et site juste avant, pas plus tôt.
+>
+> **Publiée le 2026-12-14** : tag léger `v3.7.0` sur `560334d`, release « Latest » à 11 h 28 UTC, site
+> files-tech PR #78 ; déroulé et empreintes dans `REPRISE.md`. `SECURITY.md` n'avait pas suivi le commit de
+> release : sa section 3.7.0 est venue après le tag, par la PR de documentation.
 
 ## Contenu
 

@@ -2,9 +2,65 @@
 
 *English version: [SECURITY.md](SECURITY.md)*
 
-**Version actuelle : v3.6.0 — décembre 2026** (deux langues et outils de construction, aucun changement de sécurité). Notes Tech 3.0 est une réécriture en Kotlin. Le journal
+**Version actuelle : v3.7.0 — décembre 2026** (les cinq constats de l'audit de décembre corrigés ; versions précédentes, impression, étiquettes, widget). Notes Tech 3.0 est une réécriture en Kotlin. Le journal
 de sécurité des versions Flutter 1.x et 2.x est conservé tel quel, dans
 [`SECURITY.fr.md` au tag v2.0.9](https://github.com/gitubpatrice/notes_tech/blob/v2.0.9/SECURITY.fr.md).
+
+## v3.7.0 — l'audit de décembre, et de nouvelles sorties tenues étroites (2026-12)
+
+Un audit de sécurité complet de la 3.6.0 ([rapport](audits/securite-2026-12-06.md), 2026-12-06) n'a
+rien trouvé de critique, d'élevé ni de moyen, et cinq constats FAIBLES. Tous les cinq sont corrigés :
+
+- **Dépôt rapide** : un brouillon pas encore déposé est effacé dès que l'écran s'éteint, ou après plus
+  d'une minute hors du premier plan ; rouvrir la tuile le rendait à qui tenait le téléphone. Un détour
+  court (copier un numéro dans une autre application) le garde encore, et l'écran le dit.
+- **Une note à durée de vie** ne s'exporte plus seule, comme elle ne s'exportait déjà plus dans une
+  archive : la copie exportée, en clair, survivait à la note.
+- **L'effacement définitif** est suivi d'un checkpoint WAL (`TRUNCATE`) — une note, une sélection, la
+  corbeille, la purge des durées de vie, un dossier supprimé —, comme chaque entrée de notes dans un
+  coffre : une image de la note pouvait rester dans les fichiers de la base jusqu'à ce que SQLite en
+  réutilise les pages.
+- **La restauration** copie d'abord le fichier choisi dans le cache privé de l'application, en
+  120 secondes et 64 Mo au plus, puis lit la copie : plus aucun octet du fournisseur d'une autre
+  application n'est lu pendant la transaction de la base. Les copies restées sont purgées au démarrage
+  suivant.
+- **Dans une note de coffre**, copier depuis la feuille « insérer un lien » passe par le presse-papiers
+  protégé, comme l'éditeur ; la feuille, une fenêtre à part, avait perdu cette protection.
+
+Ce que tiennent les nouveautés :
+
+- **Les versions précédentes** (les 20 dernières par note), dans un coffre, sont scellées comme la
+  note — clé du coffre, données associées `note-version/<note>/<version>`, si bien qu'une version ne
+  s'ouvre ni à la place d'une autre ni à celle d'une note — et lisibles coffre ouvert seulement ; le dialogue se ferme
+  avec le coffre et sa fenêtre est protégée dès la première image. Une note à durée de vie n'en garde
+  aucune. Les versions sont effacées dès que leur note franchit la frontière d'un coffre, dans un sens
+  comme dans l'autre, et ne sont ni dans la sauvegarde ni dans l'export.
+- **Annuler / Rétablir** garde son historique en mémoire seulement — jamais dans l'état sauvegardé —,
+  oublié au chargement d'une note et à la fermeture de son coffre.
+- **Les titres dans un coffre ouvert** (un réglage, éteint par défaut) : le titre seul — jamais
+  l'extrait ni les étiquettes —, jamais dans l'état mis en cache de la liste, disparu à l'image suivante
+  quand le coffre se ferme ; tant que la liste en montre un, la fenêtre est protégée des captures et de
+  la vignette des applications récentes.
+- **Exporter une sélection** laisse de côté les notes d'un coffre fermé et les notes à durée de vie, et
+  dit combien.
+- **Imprimer ou enregistrer en PDF** : le texte part vers le système d'impression d'Android, puis vers
+  le service d'impression et l'imprimante que l'utilisateur choisit (une imprimante réseau le reçoit du
+  service d'impression, pas de Notes Tech, qui n'a toujours aucune permission réseau), ou dans un PDF
+  non chiffré là où l'utilisateur l'enregistre. L'aperçu d'impression est un écran du système, qui n'est
+  pas protégé des captures. Aucune WebView : l'application met elle-même le texte en page. Le nom du
+  travail, que le système montre (écran verrouillé compris) et donne au PDF, est neutre pour une note de
+  coffre ou scellée. Une note à durée de vie n'est jamais imprimée. La panique n'atteint ni un PDF
+  enregistré ni un travail déjà confié à Android. Aucune permission.
+- **Les étiquettes** ne sont jamais ajoutées à une note de coffre : elles resteraient en clair, hors du
+  chiffrement du coffre. Celles qu'une telle note porte d'avant ne se montrent nulle part — carte,
+  suggestions, filtre.
+- **Widget de l'écran d'accueil** : trois boutons, rien qui vienne des notes. Un widget est dessiné par
+  le lanceur, hors de portée du verrou de l'application, de la panique et de la fenêtre protégée.
+  Des `PendingIntent` explicites et immuables vers les activités non exportées des raccourcis, un
+  récepteur non exporté, écran d'accueil seulement — jamais l'écran verrouillé —, aucune mise à jour
+  périodique.
+- Toujours les mêmes quatre permissions, aucune pour le réseau ; la politique de confidentialité dit
+  tout cela, dans les sept langues.
 
 ## v3.5.0 — le partage entrant tenu comme les notes scellées (2026-11)
 
