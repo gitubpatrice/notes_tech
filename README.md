@@ -25,7 +25,7 @@ technically unable to send anything, and you can check that in its manifest.**
 - **Tags**: ⋮ › Tags in a note — add one or several at once ("work, home"), remove one with a tap, or
   pick one already used elsewhere. On the home screen, ⋮ › Filter by tag. Never on a vault note: its
   tags would stay outside the vault's encryption.
-- **Note templates**: ⋮ › New note from a template — Tasks, Shopping, Meeting, Journal, Recipe.
+- **Note templates**: ⋮ › New note from a template — To-do, Shopping list, Meeting, Journal, Recipe.
   **Duplicate** (⋮ in a note) copies the text on screen into the same folder.
 - **Formatting bar** under the note while writing: bold, italic, heading, bulleted list, checklist — a
   second tap takes the first back —, with **Undo** and **Redo** (Ctrl+Z, Ctrl+Y on a keyboard).

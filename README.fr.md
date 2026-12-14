@@ -26,8 +26,8 @@ vérifier.**
 - **Étiquettes** : ⋮ › Étiquettes dans une note — en ajouter une ou plusieurs d'un coup (« travail,
   maison »), en retirer une d'un appui, ou en reprendre une déjà utilisée. Sur l'accueil, ⋮ › Filtrer
   par étiquette. Jamais sur une note de coffre : ses étiquettes resteraient hors du chiffrement du coffre.
-- **Modèles de notes** : ⋮ › Nouvelle note depuis un modèle — Tâches, Courses, Réunion, Journal,
-  Recette. **Dupliquer** (⋮ dans une note) copie le texte à l'écran dans le même dossier.
+- **Modèles de notes** : ⋮ › Nouvelle note depuis un modèle — À faire, Liste de courses, Réunion,
+  Journal, Recette. **Dupliquer** (⋮ dans une note) copie le texte à l'écran dans le même dossier.
 - **Barre de mise en forme** sous la note, en écriture : gras, italique, titre, liste à puces, liste à
   cocher — un second appui reprend le premier —, avec **Annuler** et **Rétablir** (Ctrl+Z, Ctrl+Y au
   clavier).
