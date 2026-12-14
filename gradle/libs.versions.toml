@@ -35,7 +35,7 @@ coroutines = "1.11.0"
 # est posé explicitement à l'ouverture : une base écrite par la 4.10 s'ouvre avec la 4.20
 # (`LegacyDatabaseOpeningTest`, instrumenté). 4.19.1 change ce que rend `getColumnType` pour NULL :
 # rien ici ne le lit, Room passe par `isNull`.
-sqlcipher = "4.20.0"
+sqlcipher = "4.21.0"
 
 # Bouncy Castle — uniquement pour `Argon2BytesGenerator` (RFC 9106), qui n'a pas d'équivalent
 # dans la plateforme. On utilise l'API bas niveau `org.bouncycastle.crypto.*`, PAS le fournisseur
