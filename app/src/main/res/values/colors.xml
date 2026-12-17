@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-      Fond de l'icône adaptative — repris à l'identique de la version Flutter
-      (`notes_tech/android/app/src/main/res/values/colors.xml`). L'icône est copiée telle quelle :
-      un portage change l'implémentation, pas l'identité visuelle du produit.
+      Fond de l'icône adaptative — l'orange du jeu d'icônes Files Tech (décembre 2026), sous un
+      bloc-notes blanc. #D97706 et non l'orange d'origine #EA950B : le blanc y atteint 3,19:1
+      (contraste d'un élément graphique, WCAG 1.4.11), contre 2,39:1. Les trois raccourcis
+      (`ic_raccourci_*`) reprennent cette couleur.
     -->
-    <color name="ic_launcher_background">#262660</color>
+    <color name="ic_launcher_background">#D97706</color>
 
     <!--
       Fond de la fenêtre d'amorçage — **le fond de l'application, pas celui de l'icône**.

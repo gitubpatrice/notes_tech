@@ -142,12 +142,12 @@ fun SplashScreen(onFinished: () -> Unit, modifier: Modifier = Modifier) {
                 // 🔴 **L'image exacte de l'application publiée**, et ni l'icône adaptative, ni sa
                 // couche avant. Les trois sont différentes, et cet écran est une signature de marque.
                 //
-                // `ic_splash_logo.png` est la copie octet pour octet de `assets/icon/app_icon.png`
-                // (772 × 772), le fichier que la 2.0.3 affiche ici. Le portage montrait
+                // `ic_splash_logo.png` est l'icône entière (772 × 772) : le carré orange arrondi et
+                // son bloc-notes, rendus depuis `icone.svg` du jeu d'icônes Files Tech (décembre
+                // 2026) — la même image que sur l'écran d'accueil du téléphone. Le portage montrait
                 // `ic_launcher_foreground`, c'est-à-dire la **couche avant de l'icône adaptative** :
-                // le même dessin, mais dessiné dans une zone de sécurité qui le réduit d'un tiers et
-                // le recadre. À l'écran, un logo plus petit et cadré autrement que sur les huit
-                // autres applications du portefeuille. Relevé par Patrice le 2026-08-15.
+                // le dessin seul, réduit pour sa zone de sécurité, et blanc — invisible sur le fond
+                // clair de cet écran. Relevé par Patrice le 2026-08-15 sur l'ancien logo.
                 //
                 // ⚠️ **Et surtout pas `R.mipmap.ic_launcher`.** À partir de l'API 26, il résout vers
                 // `mipmap-anydpi-v26/ic_launcher.xml`, un conteneur `<adaptive-icon>` et non une

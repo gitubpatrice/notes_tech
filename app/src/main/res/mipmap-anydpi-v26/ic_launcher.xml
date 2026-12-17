@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icône adaptative. La couche avant porte déjà le dessin à sa taille : un bloc-notes et son crayon,
+  blancs, à 62 % du canevas de 108 dp, dans le cercle de 66 dp que tous les lanceurs gardent. Elle
+  n'a donc plus besoin du retrait de 16 % qui recadrait l'ancien logo (le dessin y tomberait à 42 %).
+  La couche monochrome (icônes à thème, Android 13+) n'en lit que l'alpha : la même image convient.
+-->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
   <background android:drawable="@color/ic_launcher_background"/>
-  <foreground>
-      <inset
-          android:drawable="@drawable/ic_launcher_foreground"
-          android:inset="16%" />
-  </foreground>
+  <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+  <monochrome android:drawable="@drawable/ic_launcher_foreground"/>
 </adaptive-icon>
