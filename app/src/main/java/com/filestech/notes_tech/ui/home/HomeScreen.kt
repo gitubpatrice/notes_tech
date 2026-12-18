@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -563,8 +562,8 @@ private fun BarreDeLaListe(
         },
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                // Signature Files Tech : le damier n'accompagne QUE le nom de
-                // l'application. Quand un filtre est actif, le titre devient le nom du
+                // L'icône de l'application (le damier Files Tech jusqu'à la 3.7.0) n'accompagne QUE
+                // le nom de l'application. Quand un filtre est actif, le titre devient le nom du
                 // dossier ; y laisser le logo reviendrait à dire que ce dossier EST
                 // l'application. Même règle que la version Flutter publiée.
                 //
@@ -574,15 +573,13 @@ private fun BarreDeLaListe(
                 // The archive is no folder, but no more the app itself than a folder is (3.3.0).
                 if (state.currentFolder == null && !state.archive) {
                     Image(
-                        painter = painterResource(R.drawable.logo_damier),
+                        // A 168 px image, not `ic_splash_logo` (772 px): Compose shrinks without
+                        // mipmaps, and the pencil's edges came out jagged from the large one.
+                        painter = painterResource(R.drawable.ic_app_logo),
                         contentDescription = null,
-                        modifier = Modifier
-                            // 22 dp et non 26 : la valeur de la version Flutter paraissait
-                            // trop grande une fois rendue par Compose, jugee sur appareil
-                            // le 2026-08-20. Ecart assume, et deliberement mesure a l'oeil :
-                            // aucun test ne dit si un logo est trop gros.
-                            .size(22.dp)
-                            .clip(RoundedCornerShape(8.dp)),
+                        // 28 dp, as in Agenda Tech: the checkered mark held at 22, the notepad's
+                        // lines do not. No clip: the image carries its own rounded corners.
+                        modifier = Modifier.size(28.dp),
                     )
                     Spacer(Modifier.width(10.dp))
                 }
