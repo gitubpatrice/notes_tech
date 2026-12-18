@@ -573,7 +573,7 @@ private fun BarreDeLaListe(
                 // The archive is no folder, but no more the app itself than a folder is (3.3.0).
                 if (state.currentFolder == null && !state.archive) {
                     Image(
-                        // A 192 px copy, not `ic_splash_logo` (772 px): Compose shrinks without
+                        // A 168 px image, not `ic_splash_logo` (772 px): Compose shrinks without
                         // mipmaps, and the pencil's edges came out jagged from the large one.
                         painter = painterResource(R.drawable.ic_app_logo),
                         contentDescription = null,
