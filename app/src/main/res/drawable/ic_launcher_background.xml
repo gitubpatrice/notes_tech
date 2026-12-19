@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fond de l'icône adaptative : le damier du logo Files Tech (2026-12-19), en vecteur, net à toutes les
+  densités. Les quatre carrés se rejoignent au centre du canevas de 108 dp ; le lanceur en montre les
+  72 dp du milieu. Tiré de Files-Tech-icones/notes-tech/icone.svg (outils/generer_icones.py,
+  drawable/ft_background.xml) ; couleurs dans values/colors.xml.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/icone_damier_bleu"
+        android:pathData="M0,0H108V108H0Z" />
+    <path
+        android:fillColor="@color/icone_damier_rouge"
+        android:pathData="M54,0H108V54H54Z M0,54H54V108H0Z" />
+</vector>

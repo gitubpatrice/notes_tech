@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-      Fond de l'icône adaptative — l'orange du jeu d'icônes Files Tech (décembre 2026), sous un
-      bloc-notes blanc. #D97706 et non l'orange d'origine #EA950B : le blanc y atteint 3,19:1
-      (contraste d'un élément graphique, WCAG 1.4.11), contre 2,39:1. Les trois raccourcis
-      (`ic_raccourci_*`) reprennent cette couleur.
+      Le damier du logo Files Tech, fond de l'icône (2026-12-19, Patrice : « plus facilement
+      reconnaissable » ; l'orange #D97706 avant lui) : `drawable/ic_launcher_background.xml`, et le
+      rond des trois raccourcis (`ic_raccourci_*`). Le blanc y atteint 6,3:1 sur le bleu et 4,8:1
+      sur le rouge (seuil d'un élément graphique : 3:1, WCAG 1.4.11). Mêmes couleurs que SMS Tech
+      et Agenda Tech.
     -->
-    <color name="ic_launcher_background">#D97706</color>
+    <color name="icone_damier_bleu">#155ACA</color>
+    <color name="icone_damier_rouge">#DC2626</color>
 
     <!--
       Fond de la fenêtre d'amorçage — **le fond de l'application, pas celui de l'icône**.
