@@ -142,7 +142,7 @@ fun SplashScreen(onFinished: () -> Unit, modifier: Modifier = Modifier) {
                 // 🔴 **L'image exacte de l'application publiée**, et ni l'icône adaptative, ni sa
                 // couche avant. Les trois sont différentes, et cet écran est une signature de marque.
                 //
-                // `ic_splash_logo.png` est l'icône entière (772 × 772) : le carré orange arrondi et
+                // `ic_splash_logo.png` est l'icône entière (772 × 772) : le carré arrondi en damier et
                 // son bloc-notes, rendus depuis `icone.svg` du jeu d'icônes Files Tech (décembre
                 // 2026) — la même image que sur l'écran d'accueil du téléphone. Le portage montrait
                 // `ic_launcher_foreground`, c'est-à-dire la **couche avant de l'icône adaptative** :

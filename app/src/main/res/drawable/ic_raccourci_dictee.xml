@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher shortcut "Dictation" (3.4.0): Material "mic", white on the launcher icon's colour. -->
+<!-- Launcher shortcut "Dictation" (3.4.0): Material "mic", white on the launcher icon's checkerboard. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
     android:height="48dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
-    <path
-        android:fillColor="@color/ic_launcher_background"
-        android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <group>
+        <clip-path android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+        <path
+            android:fillColor="@color/icone_damier_bleu"
+            android:pathData="M0,0H48V48H0Z" />
+        <path
+            android:fillColor="@color/icone_damier_rouge"
+            android:pathData="M24,0H48V24H24Z M0,24H24V48H0Z" />
+    </group>
     <group
         android:scaleX="1.1"
         android:scaleY="1.1"
