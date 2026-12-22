@@ -1,0 +1,1014 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Polish strings. Added by the Kotlin port for 3.8.0; notes_tech 2.0.9 ships English and French only,
+  so these are written here, not generated from its ARB files.
+
+  Same names, same order, same arguments as `values/strings.xml`: LanguesDeLApplicationTest fails on a
+  missing or extra name, a different argument, or a missing plural form. Plurals (CLDR): `one` is
+  exactly 1; `few` 2-4, 22-24, 32-34…; `many` 0, 5-21, 25-31…; `other` the fractions, which take the
+  genitive singular. All four are required.
+
+  Informal address, as in Android in Polish and in Agenda Tech, whose Polish vocabulary is shared
+  (Ustawienia, Informacje, PIN, biometria, kopia zapasowa, Przywróć, ekran ostatnich aplikacji), and
+  never a form that gives the user a gender ("Nie pamiętasz kodu PIN?", not "Zapomniałeś/Zapomniałaś").
+  A count outside a plural follows a label ("notatki: %1$d"), since only a plural can agree with it.
+  Notes vocabulary: sejf, fraza hasła, sejf z kodem PIN, tryb paniki, szybki zapis, zapieczętowana
+  notatka, czas życia, Archiwum, Skrzynka odbiorcza, Kosz, Lista kontrolna, dyktowanie głosowe.
+  The language names stay in their own language, identical in every file.
+  Machine-assisted translation, not yet reviewed by a native speaker.
+-->
+<resources>
+
+    <!-- Common -->
+    <string name="common_cancel">Anuluj</string>
+    <string name="common_ok">OK</string>
+    <string name="common_no_picker">Żadna aplikacja na tym urządzeniu nie może wybrać pliku.</string>
+    <string name="common_close">Zamknij</string>
+    <string name="common_delete">Usuń</string>
+    <string name="common_remove">Usuń</string>
+    <string name="common_rename">Zmień nazwę</string>
+    <string name="common_share">Udostępnij</string>
+    <string name="common_error">Błąd</string>
+    <string name="common_loading">Wczytywanie…</string>
+    <string name="common_validate">Potwierdź</string>
+    <string name="common_restore">Przywróć</string>
+    <string name="common_back">Wstecz</string>
+    <string name="common_more_options">Więcej opcji</string>
+    <plurals name="common_retry_in_seconds">
+        <item quantity="one">Zbyt wiele prób. Spróbuj ponownie za %1$d sekundę.</item>
+        <item quantity="few">Zbyt wiele prób. Spróbuj ponownie za %1$d sekundy.</item>
+        <item quantity="many">Zbyt wiele prób. Spróbuj ponownie za %1$d sekund.</item>
+        <item quantity="other">Zbyt wiele prób. Spróbuj ponownie za %1$d sekundy.</item>
+    </plurals>
+    <plurals name="common_retry_in_minutes">
+        <item quantity="one">Zbyt wiele prób. Spróbuj ponownie za %1$d minutę.</item>
+        <item quantity="few">Zbyt wiele prób. Spróbuj ponownie za %1$d minuty.</item>
+        <item quantity="many">Zbyt wiele prób. Spróbuj ponownie za %1$d minut.</item>
+        <item quantity="other">Zbyt wiele prób. Spróbuj ponownie za %1$d minuty.</item>
+    </plurals>
+
+    <!-- Splash screen -->
+    <string name="splash_tagline">Maksymalna ochrona\ndla twoich notatek.</string>
+    <string name="splash_skip_hint">Dotknij ekranu, aby kontynuować</string>
+    <string name="splash_logo_content_description">Logo Notes Tech</string>
+    <string name="splash_semantics_label">Ekran powitalny Notes Tech</string>
+
+    <!-- Home -->
+    <string name="home_all_notes">Wszystkie notatki</string>
+    <string name="home_folders">Foldery</string>
+    <string name="home_new_note">Nowa notatka</string>
+    <string name="home_search_hint">Szukaj notatki</string>
+    <string name="home_search_archive_hint">Szukaj w archiwum</string>
+    <string name="home_no_notes">Brak notatek</string>
+    <string name="home_no_notes_in">Brak notatek w tym folderze</string>
+    <string name="home_start_writing">Dotknij przycisku +, aby utworzyć pierwszą notatkę.</string>
+    <string name="home_sort_mode">Sortuj</string>
+    <string name="home_sort_recent_first">Zmodyfikowane – od najnowszych</string>
+    <string name="home_sort_old_first">Zmodyfikowane – od najstarszych</string>
+    <string name="home_sort_created_recent_first">Utworzone – od najnowszych</string>
+    <string name="home_sort_created_old_first">Utworzone – od najstarszych</string>
+    <string name="home_sort_alpha_asc">A → Z</string>
+    <string name="home_sort_alpha_desc">Z → A</string>
+    <string name="home_folder_inbox">Skrzynka odbiorcza</string>
+    <string name="home_unpin">Odepnij</string>
+    <string name="home_unfav">Usuń z ulubionych</string>
+    <plurals name="home_vault_lost_banner">
+        <item quantity="one">%1$d notatka z sejfu straciła ostatnie zmiany (sejf zablokował się podczas zapisywania).</item>
+        <item quantity="few">%1$d notatki z sejfu straciły ostatnie zmiany (sejf zablokował się podczas zapisywania).</item>
+        <item quantity="many">%1$d notatek z sejfu straciło ostatnie zmiany (sejf zablokował się podczas zapisywania).</item>
+        <item quantity="other">%1$d notatki z sejfu straciło ostatnie zmiany (sejf zablokował się podczas zapisywania).</item>
+    </plurals>
+    <string name="home_announce_vault_unlocked">Sejf odblokowany</string>
+    <string name="home_vault_create_error">Nie udało się utworzyć sejfu: %1$s</string>
+    <string name="home_note_created_in_inbox">Utworzono notatkę w Skrzynce odbiorczej</string>
+    <string name="home_load_error">Podczas wczytywania wystąpił błąd.</string>
+
+    <!-- Folders drawer -->
+    <string name="drawer_trash">Kosz</string>
+    <string name="drawer_remove_vault_protection">Usuń ochronę</string>
+    <string name="drawer_remove_vault_protection_subtitle">Zachowaj folder, odszyfruj jego notatki</string>
+    <string name="drawer_header_folders">FOLDERY</string>
+    <string name="drawer_new_folder">Nowy folder</string>
+    <string name="drawer_folder_options">Opcje folderu</string>
+    <string name="drawer_convert_to_vault">Włącz sejf</string>
+    <string name="drawer_convert_to_vault_subtitle">Zablokuj ten folder frazą hasła lub kodem PIN</string>
+    <string name="drawer_lock_now">Zablokuj teraz</string>
+    <string name="drawer_lock_now_subtitle">Ponownie blokuje odszyfrowany sejf</string>
+
+    <!-- Folders: creation, renaming, deletion, protection -->
+    <string name="folder_create_title">Nowy folder</string>
+    <string name="folder_create_field">Nazwa folderu</string>
+    <string name="folder_rename_title">Zmień nazwę folderu</string>
+    <string name="folder_rename_field">Nowa nazwa</string>
+    <string name="folder_delete_title">Usunąć folder?</string>
+    <string name="folder_delete_choice_body">Co zrobić z notatkami z folderu „%1$s”?</string>
+    <string name="folder_remove_vault_title">Usunąć ochronę sejfu?</string>
+    <string name="folder_remove_vault_body">Notatki z folderu „%1$s” zostaną odszyfrowane i zapisane w bazie danych w postaci jawnej. Folder i jego zawartość zostaną zachowane, ale nie będą już chronione frazą hasła. Tej operacji nie można cofnąć: nawet jeśli później znów zabezpieczysz folder, notatki będą już istniały bez szyfrowania.</string>
+    <string name="folder_remove_vault_confirm">Odszyfruj i usuń</string>
+    <plurals name="folder_remove_vault_done">
+        <item quantity="one">Odszyfrowano %1$d notatkę. Ten folder nie jest już sejfem.</item>
+        <item quantity="few">Odszyfrowano %1$d notatki. Ten folder nie jest już sejfem.</item>
+        <item quantity="many">Odszyfrowano %1$d notatek. Ten folder nie jest już sejfem.</item>
+        <item quantity="other">Odszyfrowano %1$d notatki. Ten folder nie jest już sejfem.</item>
+    </plurals>
+    <string name="folder_delete_vault_choice_body">„%1$s” jest sejfem. Przeniesienie jego notatek do Skrzynki odbiorczej ODSZYFRUJE każdą z nich i zapisze je w bazie danych w postaci jawnej, bez ochrony frazą hasła. Tej operacji nie można cofnąć: nawet jeśli później przeniesiesz je z powrotem do sejfu, będą już istniały bez szyfrowania.</string>
+    <string name="folder_delete_permanent">Usuń trwale</string>
+    <string name="folder_delete_move_to_inbox">Przenieś do Skrzynki odbiorczej</string>
+    <string name="folder_delete_move_to_inbox_vault">Odszyfruj i przenieś</string>
+    <string name="folder_delete_cancelled_error">Anulowano usuwanie: %1$s</string>
+    <string name="folder_convert_progress_title">Konwertowanie sejfu…</string>
+    <string name="folder_convert_progress_body">Ponowne szyfrowanie zablokowanych notatek.</string>
+    <!-- Negation calls for the genitive: "nie można odszyfrować jednej notatki / trzech notatek". -->
+    <plurals name="folder_delete_decrypt_failed">
+        <item quantity="one">Nie można odszyfrować %1$d notatki.</item>
+        <item quantity="few">Nie można odszyfrować %1$d notatek.</item>
+        <item quantity="many">Nie można odszyfrować %1$d notatek.</item>
+        <item quantity="other">Nie można odszyfrować %1$d notatki.</item>
+    </plurals>
+    <string name="folder_deleted">Usunięto folder.</string>
+    <plurals name="folder_deleted_notes_moved">
+        <item quantity="one">Usunięto folder, %1$d notatkę przeniesiono do Skrzynki odbiorczej.</item>
+        <item quantity="few">Usunięto folder, %1$d notatki przeniesiono do Skrzynki odbiorczej.</item>
+        <item quantity="many">Usunięto folder, %1$d notatek przeniesiono do Skrzynki odbiorczej.</item>
+        <item quantity="other">Usunięto folder, %1$d notatki przeniesiono do Skrzynki odbiorczej.</item>
+    </plurals>
+    <plurals name="folder_deleted_notes_removed">
+        <item quantity="one">Usunięto folder wraz z %1$d notatką.</item>
+        <item quantity="few">Usunięto folder wraz z %1$d notatkami.</item>
+        <item quantity="many">Usunięto folder wraz z %1$d notatkami.</item>
+        <item quantity="other">Usunięto folder wraz z %1$d notatki.</item>
+    </plurals>
+
+    <!-- Note editor -->
+    <string name="note_untitled">Bez tytułu</string>
+    <string name="note_editor_title">Tytuł</string>
+    <string name="note_editor_content">Wpisz notatkę (obsługiwany Markdown)</string>
+    <string name="note_editor_saved">Zapisano</string>
+    <string name="note_editor_saving">Zapisywanie…</string>
+    <string name="note_editor_tooltip_pin">Przypnij notatkę</string>
+    <string name="note_editor_tooltip_fav">Dodaj do ulubionych</string>
+    <string name="note_editor_tooltip_insert_link">Wstaw link wewnętrzny [[Tytuł]]</string>
+    <string name="note_editor_tooltip_more">Więcej działań</string>
+    <string name="note_editor_tooltip_dictate">Dyktowanie głosowe</string>
+    <string name="note_editor_tooltip_done">Gotowe</string>
+    <string name="note_editor_menu_export">Eksportuj do Markdown</string>
+    <string name="note_editor_menu_print">Drukuj lub zapisz jako PDF</string>
+    <string name="note_editor_menu_trash">Przenieś do kosza</string>
+    <string name="note_editor_backlinks">Notatki odsyłające tutaj</string>
+    <string name="note_editor_backlink_dangling">Link do nieistniejącej notatki: %1$s</string>
+    <string name="note_editor_announce_saved_success">Zapisano notatkę</string>
+    <string name="note_editor_outgoing_links">Linki (%1$d)</string>
+    <string name="note_card_locked">🔒 Zablokowana notatka</string>
+    <string name="note_editor_error_not_found">Nie znaleziono notatki</string>
+    <string name="note_editor_error_vault_folder_missing">Nie znaleziono folderu sejfu</string>
+    <string name="note_editor_error_vault_wiped">Sejf został automatycznie wymazany po zbyt wielu nieudanych próbach. Notatki z tego folderu zostały bezpowrotnie utracone.</string>
+    <string name="note_editor_error_vault_relocked">Sejf ponownie się zablokował. Otwórz notatkę jeszcze raz, aby spróbować ponownie.</string>
+    <string name="note_editor_error_load_generic">Podczas wczytywania wystąpił błąd.</string>
+    <string name="note_editor_error_vault_relocked_during_edit">Sejf zablokował się podczas edycji. Otwórz notatkę jeszcze raz, aby kontynuować.</string>
+    <string name="note_editor_error_save_failed">Nie udało się zapisać</string>
+    <string name="note_editor_copied_to_clipboard">Skopiowano do schowka</string>
+    <string name="note_editor_export_failed">Nie udało się wyeksportować: %1$s</string>
+    <string name="note_editor_moved">Przeniesiono notatkę</string>
+    <string name="note_versions">Wcześniejsze wersje</string>
+    <string name="note_versions_explanation">Za każdym razem, gdy kończysz pisać w tej notatce, jej poprzedni tekst jest tu zachowywany. Ostatnie 20 wersji zostaje tylko na tym telefonie, nigdy w kopiach zapasowych ani eksportach; w sejfie są szyfrowane tak jak notatka. Przywrócenie wersji najpierw zachowuje bieżący tekst. Ustawienie czasu życia albo przeniesienie notatki do sejfu lub z sejfu wymazuje te wersje.</string>
+    <string name="note_versions_empty">Nie ma jeszcze wcześniejszych wersji.</string>
+    <string name="note_versions_failed">Nie udało się odczytać wersji.</string>
+    <string name="note_versions_restored">Przywrócono wersję – poprzedni tekst jest wśród wersji.</string>
+    <string name="note_versions_restore_failed">Nie przywrócono wersji: %1$s</string>
+    <string name="note_editor_menu_duplicate">Duplikuj</string>
+    <string name="note_duplicate_title">%1$s (kopia)</string>
+    <string name="note_duplicate_failed">Nie zduplikowano notatki: %1$s</string>
+    <string name="note_tags_title">Tagi</string>
+    <string name="note_tags_none">Nie ma jeszcze tagów. Są widoczne na liście notatek, którą można filtrować według tagu.</string>
+    <string name="note_tags_add">Dodaj tagi, oddzielone przecinkami</string>
+    <string name="note_tags_add_button">Dodaj</string>
+    <string name="note_tags_in_use">Używane w innych notatkach</string>
+    <string name="note_tags_remove">Usuń tag %1$s</string>
+    <string name="note_tags_failed">Nie zapisano tagów: %1$s</string>
+    <!-- Long press on a note in a list (3.1.0) -->
+    <string name="note_moved_to_trash">Przeniesiono notatkę do kosza</string>
+    <string name="common_undo">Cofnij</string>
+    <string name="note_editor_redo">Ponów</string>
+    <string name="note_editor_format_bold">Pogrubienie</string>
+    <string name="note_editor_format_italic">Kursywa</string>
+    <string name="note_editor_format_heading">Nagłówek</string>
+    <string name="note_editor_format_bullets">Lista punktowana</string>
+    <!-- 3.3.0: the archive, and the selection of the lists. -->
+    <string name="drawer_archive">Archiwum</string>
+    <string name="archive_title">Archiwum</string>
+    <string name="archive_empty_title">Brak zarchiwizowanych notatek</string>
+    <string name="archive_empty_subtitle">Zarchiwizowane notatki zostają tutaj, poza twoimi listami. Aby zarchiwizować notatkę, przytrzymaj ją, a potem dotknij Archiwizuj.</string>
+    <string name="note_archive">Archiwizuj</string>
+    <string name="note_unarchive">Przywróć z archiwum</string>
+    <string name="note_editor_archived">Zarchiwizowano notatkę</string>
+    <string name="note_editor_unarchived">Przywrócono notatkę z archiwum</string>
+    <string name="note_select">Zaznacz</string>
+    <string name="note_deselect">Odznacz</string>
+    <string name="selection_close">Anuluj zaznaczenie</string>
+    <string name="selection_select_all">Zaznacz wszystko</string>
+    <string name="selection_export">Eksportuj (ZIP)</string>
+    <string name="selection_export_lifetime">Notatki z czasem życia nigdy nie są eksportowane.</string>
+    <string name="selection_pin">Przypnij</string>
+    <plurals name="selection_count">
+        <item quantity="one">Zaznaczono: %1$d</item>
+        <item quantity="few">Zaznaczono: %1$d</item>
+        <item quantity="many">Zaznaczono: %1$d</item>
+        <item quantity="other">Zaznaczono: %1$d</item>
+    </plurals>
+    <plurals name="notes_archived">
+        <item quantity="one">Zarchiwizowano %1$d notatkę</item>
+        <item quantity="few">Zarchiwizowano %1$d notatki</item>
+        <item quantity="many">Zarchiwizowano %1$d notatek</item>
+        <item quantity="other">Zarchiwizowano %1$d notatki</item>
+    </plurals>
+    <plurals name="notes_unarchived">
+        <item quantity="one">Przywrócono z archiwum %1$d notatkę</item>
+        <item quantity="few">Przywrócono z archiwum %1$d notatki</item>
+        <item quantity="many">Przywrócono z archiwum %1$d notatek</item>
+        <item quantity="other">Przywrócono z archiwum %1$d notatki</item>
+    </plurals>
+    <plurals name="notes_moved_to_trash">
+        <item quantity="one">Przeniesiono do kosza %1$d notatkę</item>
+        <item quantity="few">Przeniesiono do kosza %1$d notatki</item>
+        <item quantity="many">Przeniesiono do kosza %1$d notatek</item>
+        <item quantity="other">Przeniesiono do kosza %1$d notatki</item>
+    </plurals>
+    <plurals name="notes_restored">
+        <item quantity="one">Przywrócono %1$d notatkę</item>
+        <item quantity="few">Przywrócono %1$d notatki</item>
+        <item quantity="many">Przywrócono %1$d notatek</item>
+        <item quantity="other">Przywrócono %1$d notatki</item>
+    </plurals>
+    <plurals name="notes_moved">
+        <item quantity="one">Przeniesiono %1$d notatkę</item>
+        <item quantity="few">Przeniesiono %1$d notatki</item>
+        <item quantity="many">Przeniesiono %1$d notatek</item>
+        <item quantity="other">Przeniesiono %1$d notatki</item>
+    </plurals>
+    <plurals name="notes_delete_forever_title">
+        <item quantity="one">Trwale usunąć %1$d notatkę?</item>
+        <item quantity="few">Trwale usunąć %1$d notatki?</item>
+        <item quantity="many">Trwale usunąć %1$d notatek?</item>
+        <item quantity="other">Trwale usunąć %1$d notatki?</item>
+    </plurals>
+    <plurals name="notes_delete_forever_body">
+        <item quantity="one">%1$d notatka zostanie trwale wymazana. Tej operacji nie można cofnąć.</item>
+        <item quantity="few">%1$d notatki zostaną trwale wymazane. Tej operacji nie można cofnąć.</item>
+        <item quantity="many">%1$d notatek zostanie trwale wymazanych. Tej operacji nie można cofnąć.</item>
+        <item quantity="other">%1$d notatki zostanie trwale wymazane. Tej operacji nie można cofnąć.</item>
+    </plurals>
+    <plurals name="notes_exit_vault_title">
+        <item quantity="one">Wyjąć %1$d notatkę z sejfu?</item>
+        <item quantity="few">Wyjąć %1$d notatki z sejfu?</item>
+        <item quantity="many">Wyjąć %1$d notatek z sejfu?</item>
+        <item quantity="other">Wyjąć %1$d notatki z sejfu?</item>
+    </plurals>
+    <plurals name="notes_exit_vault_body">
+        <item quantity="one">Jej zawartość zostanie odszyfrowana i zapisana w bazie danych w postaci jawnej, bez ochrony hasłem. Nieodwracalne: nawet jeśli później przeniesiesz ją z powrotem do sejfu, %1$d notatka będzie już istniała poza szyfrowaniem.</item>
+        <item quantity="few">Ich zawartość zostanie odszyfrowana i zapisana w bazie danych w postaci jawnej, bez ochrony hasłem. Nieodwracalne: nawet jeśli później przeniesiesz je z powrotem do sejfu, %1$d notatki będą już istniały poza szyfrowaniem.</item>
+        <item quantity="many">Ich zawartość zostanie odszyfrowana i zapisana w bazie danych w postaci jawnej, bez ochrony hasłem. Nieodwracalne: nawet jeśli później przeniesiesz je z powrotem do sejfu, %1$d notatek będzie już istniało poza szyfrowaniem.</item>
+        <item quantity="other">Ich zawartość zostanie odszyfrowana i zapisana w bazie danych w postaci jawnej, bez ochrony hasłem. Nieodwracalne: nawet jeśli później przeniesiesz je z powrotem do sejfu, %1$d notatki będzie już istniało poza szyfrowaniem.</item>
+    </plurals>
+    <!-- A note's colour in the lists (3.1.0) -->
+    <string name="note_editor_menu_color">Kolor</string>
+    <string name="note_editor_menu_tags">Tagi</string>
+    <string name="note_color_title">Kolor notatki</string>
+    <string name="note_color_vault_hint">Widoczny na liście tylko wtedy, gdy sejf jest otwarty.</string>
+    <string name="note_color_none">Bez koloru</string>
+    <string name="note_color_yellow">Żółty</string>
+    <string name="note_color_orange">Pomarańczowy</string>
+    <string name="note_color_green">Zielony</string>
+    <string name="note_color_teal">Turkusowy</string>
+    <string name="note_color_blue">Niebieski</string>
+    <string name="note_color_purple">Fioletowy</string>
+    <string name="note_color_pink">Różowy</string>
+    <string name="note_color_gray">Szary</string>
+    <string name="home_filter_color">Filtruj według koloru</string>
+    <string name="home_filter_color_all">Wszystkie kolory</string>
+    <string name="home_filter_active">Kolor: %1$s</string>
+    <string name="home_filter_clear">Usuń filtr koloru</string>
+    <string name="home_filter_empty">Brak notatek w tym kolorze</string>
+    <string name="home_filter_tag">Filtruj według tagu</string>
+    <string name="home_filter_tag_all">Wszystkie tagi</string>
+    <string name="home_filter_tag_none">Nie ma jeszcze tagów. Aby dodać tag, otwórz notatkę i wybierz Tagi w jej menu.</string>
+    <string name="home_filter_tag_active">Tag: %1$s</string>
+    <string name="home_filter_tag_clear">Usuń filtr tagu</string>
+    <string name="home_filter_tag_empty">Brak notatek z tym tagiem</string>
+    <string name="note_editor_move_failed">Nie udało się przenieść: %1$s</string>
+    <string name="note_editor_exit_vault_title">Wyjąć notatkę z sejfu?</string>
+    <string name="note_editor_exit_vault_body">Zawartość zostanie odszyfrowana i zapisana w bazie danych w postaci jawnej, bez ochrony hasłem. Nieodwracalne: nawet jeśli później przeniesiesz ją z powrotem do sejfu, ta notatka będzie już istniała poza szyfrowaniem.</string>
+    <string name="note_editor_exit_vault_confirm">Wyjmij z sejfu</string>
+    <string name="note_editor_menu_copy_markdown">Kopiuj Markdown</string>
+    <string name="note_editor_content_hint">Pisz w Markdown… ([[Tytuł]], aby dodać link)</string>
+    <string name="note_editor_mode_edit">Edytuj</string>
+    <string name="note_editor_preview_empty">Nie ma jeszcze nic do podglądu.</string>
+    <string name="note_editor_copy_empty">Nie ma czego kopiować: ta notatka jest pusta</string>
+    <string name="note_editor_copy_failed">Nie udało się skopiować: schowek odrzucił ten tekst, prawdopodobnie jest za długi.</string>
+    <string name="move_to_folder_vault">Folder sejfu: notatka zostanie zaszyfrowana</string>
+    <string name="note_editor_menu_move">Przenieś do innego folderu</string>
+    <string name="move_to_folder_title">Przenieś do innego folderu</string>
+    <!-- Port addition (2026-09-24): the note info panel. -->
+    <string name="note_editor_menu_info">Informacje</string>
+    <string name="note_editor_menu_find">Znajdź w notatce</string>
+    <!-- D-048 (3.5.0): puts a task box on the lines of the cursor or the selection, or takes it off. -->
+    <string name="note_editor_menu_checklist">Lista kontrolna</string>
+    <string name="note_find_previous">Poprzednie wystąpienie</string>
+    <string name="note_find_next">Następne wystąpienie</string>
+    <string name="note_find_close">Zamknij wyszukiwanie</string>
+    <string name="note_find_count_description">Wystąpienie %1$d z %2$d</string>
+    <string name="note_find_count_more_description">Wystąpienie %1$d z ponad %2$d</string>
+    <string name="note_find_none">Brak wyników</string>
+    <string name="note_find_count">%1$d / %2$d</string>
+    <string name="note_find_count_more">%1$d / %2$d+</string>
+    <string name="note_info_title">Informacje o notatce</string>
+    <string name="note_info_folder">Folder</string>
+    <string name="note_info_created">Utworzono</string>
+    <string name="note_info_modified">Ostatnia zmiana</string>
+    <string name="note_info_words">Słowa</string>
+    <string name="note_info_characters">Znaki</string>
+    <string name="note_info_characters_hint">Ze spacjami, bez podziałów wierszy</string>
+    <!-- Port additions (2026-09-25): the Markdown preview (D-024). -->
+    <string name="note_preview_task_done">Zrobione</string>
+    <string name="note_preview_task_open">Do zrobienia</string>
+    <string name="note_preview_link_no_app">Żadna aplikacja na tym urządzeniu nie może otworzyć tego linku.</string>
+    <!-- Above a note the preview does not parse: too long, or shaped so that parsing it would
+         freeze the screen (MarkdownPreviewReader). Says why the text below is not formatted. -->
+    <string name="note_preview_as_written">Notatka zbyt długa lub zbyt złożona na podgląd: pokazano ją bez formatowania.</string>
+    <!-- A note a [[Title]] link would create, in the preview or the links panel, could not be created. -->
+    <string name="note_editor_link_create_failed">Nie udało się utworzyć powiązanej notatki: %1$s</string>
+    <!-- In the [[ sheet, when the search itself failed (a vault locked meanwhile). -->
+    <string name="link_autocomplete_failed">Nie udało się przeszukać notatek.</string>
+
+    <!-- [[Title]] links: autocompletion -->
+    <string name="link_autocomplete_title">Wstaw link</string>
+    <string name="link_autocomplete_hint">Tytuł notatki, do której ma prowadzić link</string>
+    <string name="link_autocomplete_empty">Brak pasującej notatki.</string>
+    <string name="link_autocomplete_create_new">Utwórz nową notatkę „%1$s”</string>
+
+    <!-- Search -->
+    <string name="search_title">Szukaj</string>
+    <string name="search_hint">Słowo kluczowe, tytuł lub treść notatki…</string>
+    <string name="search_empty">Brak wyników</string>
+    <string name="search_try_other">Spróbuj innego słowa kluczowego.</string>
+    <string name="search_clear">Wyczyść wyszukiwanie</string>
+    <string name="search_empty_title">Zacznij pisać, aby wyszukać</string>
+    <string name="search_empty_subtitle_fts" formatted="false">Błyskawiczne wyszukiwanie pełnotekstowe, w 100% lokalne.</string>
+    <string name="search_error_generic">Wystąpił błąd.</string>
+
+    <!-- Trash -->
+    <string name="trash_title">Kosz</string>
+    <string name="trash_empty_title">Kosz jest pusty</string>
+    <string name="trash_empty_subtitle">Usunięte notatki trafiają tutaj, zanim zostaną trwale usunięte.</string>
+    <string name="trash_retention_notice">Notatki w koszu są automatycznie usuwane po %1$d dniach.</string>
+    <string name="trash_restored">Przywrócono notatkę</string>
+    <string name="trash_delete_forever">Usuń trwale</string>
+    <string name="trash_delete_forever_title">Usunąć trwale?</string>
+    <string name="trash_delete_forever_body">Ta notatka zostanie trwale wymazana. Tej operacji nie można cofnąć.</string>
+    <string name="trash_deleted_forever">Trwale usunięto notatkę</string>
+    <string name="trash_empty_all">Opróżnij kosz</string>
+    <string name="trash_empty_all_confirm">Trwale usunąć wszystkie notatki z kosza? Tej operacji nie można cofnąć.</string>
+    <plurals name="trash_emptied">
+        <item quantity="one">Trwale usunięto %1$d notatkę</item>
+        <item quantity="few">Trwale usunięto %1$d notatki</item>
+        <item quantity="many">Trwale usunięto %1$d notatek</item>
+        <item quantity="other">Trwale usunięto %1$d notatki</item>
+    </plurals>
+
+    <!-- Vaults: passphrase and PIN -->
+    <string name="vault_pass_create_title">Utwórz sejf</string>
+    <string name="vault_pass_create_body">Wybierz silną frazę hasła dla tego folderu. Zapisz ją w bezpiecznym miejscu – jeśli ją zapomnisz, zablokowanych notatek nie da się odzyskać.</string>
+    <string name="vault_pass_field">Fraza hasła</string>
+    <string name="vault_pass_confirm_field">Potwierdź frazę hasła</string>
+    <string name="vault_pass_min_length">Minimalna liczba znaków: %1$d.</string>
+    <string name="vault_pass_mismatch">Frazy hasła nie są zgodne.</string>
+    <string name="vault_pass_warning_lost">Jeśli zapomnisz tę frazę hasła, zablokowanych notatek w tym folderze NIE DA SIĘ ODZYSKAĆ. Notes Tech nie przechowuje frazy hasła i nie może jej odtworzyć.</string>
+    <string name="vault_pass_create_action">Utwórz sejf</string>
+    <string name="vault_pass_unlock_title">Odblokuj sejf</string>
+    <string name="vault_pass_unlock_body">Wpisz frazę hasła do folderu „%1$s”.</string>
+    <string name="vault_pass_wrong">Nieprawidłowa fraza hasła.</string>
+    <string name="vault_pass_deriving">Trwa wyprowadzanie klucza Argon2id…</string>
+    <string name="vault_pass_unlock_action">Odblokuj</string>
+    <string name="vault_pin_create_title">Utwórz sejf z kodem PIN</string>
+    <string name="vault_pin_confirm_field">Potwierdź PIN</string>
+    <string name="vault_pin_mismatch">Kody PIN nie są zgodne.</string>
+    <string name="vault_pin_too_short">PIN musi mieć od %1$d do %2$d cyfr.</string>
+    <string name="vault_pin_warning_wipe">Uwaga: 5 kolejnych błędnych prób wpisania kodu PIN trwale wymaże zablokowane notatki w tym folderze.</string>
+    <string name="vault_pin_unlock_title">Odblokuj sejf (PIN)</string>
+    <string name="vault_pin_unlock_body">PIN do folderu „%1$s”.</string>
+    <string name="vault_pin_wrong">Nieprawidłowy PIN.</string>
+    <string name="vault_pin_attempts_left">Pozostałe próby: %1$d</string>
+    <string name="vault_pin_wiped">Zbyt wiele prób – sejf został wymazany.</string>
+    <string name="vault_pin_digits_announce">Wpisane cyfry: %1$d z %2$d</string>
+    <string name="vault_pin_key_label">Klawisz %1$s</string>
+    <string name="vault_pin_key_delete">Usuń ostatnią cyfrę</string>
+    <string name="vault_mode_choose">Wybierz sposób odblokowania</string>
+    <string name="vault_mode_passphrase">Fraza hasła</string>
+    <string name="vault_mode_passphrase_desc">Zalecane. Wolniejsze wyprowadzanie klucza, ale odporne na ataki siłowe poza urządzeniem.</string>
+    <string name="vault_mode_pin">PIN (4–6 cyfr)</string>
+    <string name="vault_mode_pin_desc">Szybszy. Automatyczne wymazanie po 5 błędnych próbach. Ochrona powiązana z urządzeniem (Keystore).</string>
+    <string name="vault_convert_partial_fail">Nie udało się przekonwertować %1$d z %2$d notatek.</string>
+    <string name="vault_convert_success">Włączono sejf.</string>
+    <string name="vault_convert_success_with_count">Włączono sejf. Zaszyfrowane notatki: %1$d.</string>
+    <string name="vault_convert_impossible">Konwersja nie powiodła się: %1$s</string>
+    <string name="vault_convert_escaped_cancellation">Anulowano za późno: ten folder jest już sejfem. Jego notatki zostaną zaszyfrowane przy pierwszym otwarciu folderu.</string>
+    <!-- Port additions (2026-09-25): when a PIN vault's key is gone. -->
+    <string name="vault_pin_key_missing">Na tym telefonie nie można znaleźć klucza tego sejfu. Android usuwa go na przykład po wyłączeniu blokady ekranu. Bez niego żaden PIN nie otworzy tego sejfu.</string>
+    <string name="vault_pin_wiped_key_invalidated">Android unieważnił klucz tego sejfu: jego notatek nie dało się już otworzyć i zostały wymazane. Nie spowodowały tego błędne kody PIN.</string>
+    <string name="vault_mode_pin_screen_lock">Może przestać się otwierać, jeśli blokada ekranu telefonu zostanie wyłączona.</string>
+    <!-- Security audit of 2026-09-26, K4: shown before Android 9 only. -->
+    <string name="vault_mode_pin_old_android">Wymaga Androida 9 lub nowszego: we wcześniejszych wersjach PIN nie chroni sejfu na przejętym telefonie.</string>
+    <string name="error_vault_pin_needs_android_9">Sejfy z kodem PIN wymagają Androida 9 lub nowszego: we wcześniejszych wersjach PIN nie chroni sejfu na przejętym telefonie. Zamiast tego użyj sejfu z frazą hasła.</string>
+    <string name="vault_pin_unlock_old_android">W tej wersji Androida ten PIN nie chroni sejfu na przejętym telefonie. Aby go chronić, usuń jego ochronę, a potem ponownie zamień folder w sejf, tym razem z frazą hasła.</string>
+    <string name="error_vault_wipe_pending">Nie udało się dokończyć wcześniejszego wymazywania sejfu tego folderu: jego klucz nadal jest na tym telefonie. Spróbuj ponownie później; może pomóc ponowne uruchomienie telefonu.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_section_appearance">Wygląd</string>
+    <string name="settings_section_security">Bezpieczeństwo</string>
+    <string name="settings_section_about">Informacje</string>
+    <string name="settings_language">Język</string>
+    <string name="settings_language_system">Język systemu</string>
+    <string name="settings_language_fr">Français</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_changed_fr">Langue changée en français</string>
+    <string name="settings_language_changed_en">Language switched to English</string>
+    <string name="settings_theme">Motyw</string>
+    <string name="settings_theme_system">Automatyczny</string>
+    <string name="settings_theme_light">Jasny</string>
+    <string name="settings_theme_dark">Ciemny</string>
+    <!-- D-046 (3.5.0, issue #59): the list the app opens on. %1$s = "All notes", or the Inbox's name. -->
+    <string name="settings_home_start">Ekran startowy</string>
+    <string name="settings_home_start_subtitle">%1$s – od następnego uruchomienia</string>
+    <string name="settings_secure_window">Ukryj w ostatnich aplikacjach</string>
+    <string name="settings_secure_window_subtitle">Blokuje zrzuty ekranu i ukrywa podgląd aplikacji na ekranie ostatnich aplikacji Androida.</string>
+    <string name="settings_keyboard_no_learning">Klawiatura bez uczenia się</string>
+    <string name="settings_keyboard_no_learning_subtitle">Prosi klawiaturę, by nie uczyła się tego, co wpisujesz w Notes Tech. Podpowiedzi zostają; klawiatura może zignorować tę prośbę.</string>
+    <string name="settings_vault_titles">Tytuły w otwartym sejfie</string>
+    <string name="settings_vault_titles_subtitle">Gdy sejf jest otwarty, jego notatki pokazują na listach swój tytuł zamiast „Zablokowana notatka”. Każdy, kto widzi ekran, może je wtedy przeczytać.</string>
+    <string name="shortcut_new_note">Nowa notatka</string>
+    <string name="shortcut_new_note_long">Nowa notatka</string>
+    <string name="shortcut_dictation">Dyktuj</string>
+    <string name="shortcut_dictation_long">Podyktuj notatkę</string>
+    <!-- D-062 (3.7.0): the home-screen widget, as the launcher's widget list names it. -->
+    <string name="widget_actions_label">Szybkie działania</string>
+    <string name="widget_actions_description">Nowa notatka, dyktowanie, szybki zapis: jedno dotknięcie na ekranie głównym. Nie pokazuje żadnej z twoich notatek.</string>
+    <string name="depot_title">Szybki zapis</string>
+    <string name="depot_explanation">Trafia do Skrzynki odbiorczej bez odblokowywania Notes Tech. Niczego, co zawiera aplikacja, nie można tu odczytać.</string>
+    <string name="depot_erased_when_away">Jeśli wyłączysz ekran lub opuścisz ten ekran na dłużej niż minutę, wpisany tekst zostanie wymazany.</string>
+    <string name="depot_text">Tekst</string>
+    <string name="depot_action">Zapisz</string>
+    <string name="depot_failed">Nie udało się zapisać notatki. Twój tekst nadal tu jest.</string>
+    <!-- C-3 (3.5.0): a change refused for its length, a paste above all. %1$,d: the title's bound (200),
+         %2$,d: the text's (500 000), grouped as the language writes numbers. -->
+    <string name="depot_too_long">Nie dodano: za długie. Tytuł może mieć najwyżej %1$,d znaków, tekst %2$,d.</string>
+    <string name="depot_done">Notatka zapisana w Skrzynce odbiorczej</string>
+    <string name="depot_discard_title">Odrzucić ten tekst?</string>
+    <string name="depot_discard_body">Nie został zapisany i nic go nie zachowa po zamknięciu tego ekranu.</string>
+    <string name="depot_discard_confirm">Odrzuć</string>
+    <string name="note_lifetime">Czas życia</string>
+    <string name="lifetime_title">Czas życia</string>
+    <string name="lifetime_none">Brak – notatka zostaje</string>
+    <string name="lifetime_1h">1 godzina</string>
+    <string name="lifetime_24h">24 godziny</string>
+    <string name="lifetime_7d">7 dni</string>
+    <string name="lifetime_30d">30 dni</string>
+    <string name="lifetime_after_reading">Po przeczytaniu</string>
+    <string name="lifetime_after_reading_detail">Wymazywana, gdy ją zamkniesz po ponownym otwarciu.</string>
+    <string name="lifetime_explanation">Wymazywana na dobre, gdy czas minie – przy następnym otwarciu aplikacji lub powrocie do listy, nie co do sekundy. Pomijana w kopiach zapasowych i eksportach. Czas liczy zegar telefonu: przestawienie daty do przodu go kończy.</string>
+    <string name="lifetime_set">Czas życia: %1$s</string>
+    <string name="lifetime_read_once_notice">Ta notatka wymaże się, gdy ją zamkniesz.</string>
+    <string name="lifetime_left_minutes_short">%1$d min</string>
+    <string name="lifetime_left_hours_short">%1$d godz.</string>
+    <string name="lifetime_left_days_short">%1$d d</string>
+    <string name="lifetime_soon_short">wkrótce</string>
+    <string name="lifetime_soon">Wkrótce się wymaże</string>
+    <string name="lifetime_after_reading_phrase">Wymaże się po następnym przeczytaniu</string>
+    <plurals name="lifetime_left_minutes">
+        <item quantity="one">Wymaże się za %1$d minutę</item>
+        <item quantity="few">Wymaże się za %1$d minuty</item>
+        <item quantity="many">Wymaże się za %1$d minut</item>
+        <item quantity="other">Wymaże się za %1$d minuty</item>
+    </plurals>
+    <plurals name="lifetime_left_hours">
+        <item quantity="one">Wymaże się za %1$d godzinę</item>
+        <item quantity="few">Wymaże się za %1$d godziny</item>
+        <item quantity="many">Wymaże się za %1$d godzin</item>
+        <item quantity="other">Wymaże się za %1$d godziny</item>
+    </plurals>
+    <plurals name="lifetime_left_days">
+        <item quantity="one">Wymaże się za %1$d dzień</item>
+        <item quantity="few">Wymaże się za %1$d dni</item>
+        <item quantity="many">Wymaże się za %1$d dni</item>
+        <item quantity="other">Wymaże się za %1$d dnia</item>
+    </plurals>
+    <string name="note_share_sealed">Udostępnij jako zapieczętowaną</string>
+    <string name="home_open_sealed">Otwórz zapieczętowaną notatkę</string>
+    <string name="home_new_from_template">Nowa notatka z szablonu</string>
+    <string name="template_todo">Do zrobienia</string>
+    <string name="template_shopping">Lista zakupów</string>
+    <string name="template_shopping_produce">Owoce i warzywa</string>
+    <string name="template_shopping_groceries">Artykuły spożywcze</string>
+    <string name="template_shopping_household">Artykuły domowe</string>
+    <string name="template_meeting">Spotkanie</string>
+    <string name="template_meeting_attendees">Uczestnicy:</string>
+    <string name="template_meeting_agenda">Agenda</string>
+    <string name="template_meeting_notes">Notatki</string>
+    <string name="template_meeting_actions">Zadania</string>
+    <string name="template_journal">Dziennik</string>
+    <string name="template_journal_today">Dzisiaj</string>
+    <string name="template_journal_grateful">Za co dziękuję</string>
+    <string name="template_journal_tomorrow">Jutro</string>
+    <string name="template_recipe">Przepis</string>
+    <string name="template_recipe_servings">Porcje:</string>
+    <string name="template_recipe_time">Czas:</string>
+    <string name="template_recipe_ingredients">Składniki</string>
+    <string name="template_recipe_steps">Przygotowanie</string>
+    <string name="sealed_title">Zapieczętowana notatka</string>
+    <string name="sealed_explanation">Notatka zostaje zaszyfrowana w pliku, który otwiera tylko jej kod. Wyślij plik dowolną aplikacją, a kod inną drogą – ustnie, SMS-em: kto ma jedno i drugie, może ją przeczytać.</string>
+    <string name="sealed_read_once">Jednorazowy odczyt przez odbiorcę</string>
+    <string name="sealed_read_once_detail">Wymazywana po pierwszym przeczytaniu w Notes Tech odbiorcy. Odbiorca może jednak zachować plik.</string>
+    <string name="sealed_create">Zapieczętuj</string>
+    <string name="sealed_sealing">Pieczętowanie…</string>
+    <string name="sealed_code_label">Kod – wyślij go inną drogą niż plik:</string>
+    <string name="sealed_code_once">Pokazywany tylko teraz: nie jest nigdzie przechowywany.</string>
+    <string name="sealed_copy_code">Kopiuj kod</string>
+    <string name="sealed_share_file">Udostępnij plik</string>
+    <string name="sealed_failed">Nie udało się zapieczętować notatki.</string>
+    <string name="sealed_received_title">Otrzymano zapieczętowaną notatkę</string>
+    <string name="sealed_received_body">Wpisz kod otrzymany inną drogą niż plik.</string>
+    <string name="sealed_code_field">Kod</string>
+    <string name="sealed_open">Otwórz</string>
+    <string name="sealed_opening">Otwieranie…</string>
+    <string name="sealed_error_code">Nieprawidłowy kod lub uszkodzony plik.</string>
+    <string name="sealed_error_malformed">Kod składa się z 24 liter i cyfr.</string>
+    <string name="sealed_error_version">Ta zapieczętowana notatka pochodzi z nowszej wersji Notes Tech: zaktualizuj aplikację.</string>
+    <string name="sealed_error_unreadable">Nie można odczytać tej zapieczętowanej notatki.</string>
+    <string name="sealed_not_a_sealed_note">Ten plik nie jest zapieczętowaną notatką Notes Tech.</string>
+    <string name="sealed_too_big">Ten plik jest za duży, aby mógł być zapieczętowaną notatką.</string>
+    <string name="settings_vault_auto_lock">Automatyczna blokada sejfu</string>
+    <plurals name="settings_vault_auto_lock_minutes">
+        <item quantity="one">%1$d minuta</item>
+        <item quantity="few">%1$d minuty</item>
+        <item quantity="many">%1$d minut</item>
+        <item quantity="other">%1$d minuty</item>
+    </plurals>
+    <string name="settings_vault_auto_lock_never">Nigdy</string>
+    <string name="settings_export_all">Eksportuj wszystkie notatki</string>
+    <!-- C-2 (3.5.0): the export and the backup leave out the notes with a lifetime (D-043): said where they are made. -->
+    <string name="settings_export_subtitle">Tworzy archiwum ZIP z plikami Markdown uporządkowanymi według folderów. Notatki z czasem życia są pomijane.</string>
+    <string name="settings_section_export_import">Eksport i import</string>
+    <string name="settings_import">Importuj notatki</string>
+    <string name="settings_import_subtitle">Pliki Markdown lub tekstowe albo ich archiwum ZIP, na przykład eksport z Notes Tech.</string>
+    <string name="settings_import_result_title">Import</string>
+    <string name="settings_import_stopped">Import zatrzymał się na limicie (5000 plików, 100 MB odczytanych danych lub 30 milionów znaków notatek): dalsza część nie została zaimportowana.</string>
+    <string name="settings_import_none">Nie zaimportowano żadnej notatki.</string>
+    <string name="settings_import_error">Import nie powiódł się, niczego nie zaimportowano: %1$s</string>
+    <plurals name="settings_import_done">
+        <item quantity="one">Zaimportowano %1$d notatkę.</item>
+        <item quantity="few">Zaimportowano %1$d notatki.</item>
+        <item quantity="many">Zaimportowano %1$d notatek.</item>
+        <item quantity="other">Zaimportowano %1$d notatki.</item>
+    </plurals>
+    <plurals name="settings_import_ignored">
+        <item quantity="one">Nie zaimportowano %1$d pliku: to nie notatka, nie tekst albo plik jest za duży.</item>
+        <item quantity="few">Nie zaimportowano %1$d plików: to nie notatki, nie tekst albo pliki są za duże.</item>
+        <item quantity="many">Nie zaimportowano %1$d plików: to nie notatki, nie tekst albo pliki są za duże.</item>
+        <item quantity="other">Nie zaimportowano %1$d pliku: to nie notatki, nie tekst albo pliki są za duże.</item>
+    </plurals>
+    <plurals name="settings_import_folders_created">
+        <item quantity="one">Utworzono %1$d folder.</item>
+        <item quantity="few">Utworzono %1$d foldery.</item>
+        <item quantity="many">Utworzono %1$d folderów.</item>
+        <item quantity="other">Utworzono %1$d folderu.</item>
+    </plurals>
+    <plurals name="settings_import_to_inbox">
+        <item quantity="one">%1$d notatka trafiła do Skrzynki odbiorczej: jej folder nosi nazwę sejfu.</item>
+        <item quantity="few">%1$d notatki trafiły do Skrzynki odbiorczej: ich folder nosi nazwę sejfu.</item>
+        <item quantity="many">%1$d notatek trafiło do Skrzynki odbiorczej: ich folder nosi nazwę sejfu.</item>
+        <item quantity="other">%1$d notatki trafiło do Skrzynki odbiorczej: ich folder nosi nazwę sejfu.</item>
+    </plurals>
+    <string name="settings_section_backup">Zaszyfrowana kopia zapasowa</string>
+    <string name="backup_create">Utwórz kopię zapasową</string>
+    <string name="backup_create_subtitle">Twoje notatki i foldery, łącznie z koszem, w jednym zaszyfrowanym pliku. Notatki z czasem życia są pomijane.</string>
+    <string name="backup_restore">Przywróć kopię zapasową</string>
+    <string name="backup_restore_subtitle">Dodaje z powrotem to, co zawiera kopia zapasowa. Nic na tym telefonie nie zostanie nadpisane.</string>
+    <string name="backup_create_panic">Tryb paniki nie obejmuje tego pliku: przechowuj go w bezpiecznym miejscu i usuń go samodzielnie, gdy nie będzie już potrzebny.</string>
+    <string name="backup_code_intro">Zapisz ten kod: to jedyny sposób na otwarcie kopii zapasowej. Notes Tech go nie przechowuje.</string>
+    <string name="backup_code_retype">Wpisz kod ponownie</string>
+    <string name="backup_use_phrase">Użyj własnej frazy hasła</string>
+    <string name="backup_use_code">Użyj wygenerowanego kodu</string>
+    <string name="backup_phrase">Fraza hasła</string>
+    <string name="backup_phrase_confirm">Potwierdź frazę hasła</string>
+    <string name="backup_phrase_too_short">Minimalna liczba znaków: %1$d.</string>
+    <string name="backup_phrase_obvious">Zbyt łatwa do odgadnięcia: powtórzenia, sekwencje i popularne hasła są odrzucane.</string>
+    <string name="backup_phrase_mismatch">Frazy hasła nie są zgodne.</string>
+    <string name="backup_save">Zapisz</string>
+    <string name="backup_working">Przetwarzanie…</string>
+    <string name="backup_restore_secret">Kod lub fraza hasła kopii zapasowej</string>
+    <string name="backup_restore_check">Dalej</string>
+    <string name="backup_restore_nothing">W tej kopii zapasowej nie ma nic do dodania.</string>
+    <string name="backup_restore_deleted_since">Notatki usunięte z tego telefonu od czasu utworzenia kopii również wrócą.</string>
+    <string name="backup_restore_pin_vault">Sejf z kodem PIN „%1$s”: wybierz nowy PIN</string>
+    <string name="backup_restore_pin">Nowy PIN</string>
+    <string name="backup_restore_pin_confirm">Potwierdź nowy PIN</string>
+    <string name="backup_restore_pin_rule">Każdy PIN: od %1$d do %2$d cyfr, wpisany dwa razy tak samo.</string>
+    <string name="backup_restore_do">Przywróć</string>
+    <string name="backup_error_wrong_secret">Ten kod lub fraza hasła nie otwiera tej kopii zapasowej albo plik jest uszkodzony. Niczego nie przywrócono.</string>
+    <string name="backup_error_not_a_backup">Ten plik nie jest kopią zapasową Notes Tech.</string>
+    <string name="backup_error_newer">Ta kopia zapasowa pochodzi z nowszej wersji Notes Tech: zaktualizuj aplikację, aby ją przywrócić.</string>
+    <string name="backup_error_too_large">Za duża: kopia zapasowa może mieć najwyżej 64 MB.</string>
+    <string name="backup_error_readback">Nie udało się ponownie odczytać zapisanego pliku, więc nie został zachowany. Spróbuj innej lokalizacji.</string>
+    <string name="backup_error_generic">Nie udało się dokończyć operacji. Spróbuj ponownie.</string>
+    <string name="backup_error_vault_closed">Sejf z kodem PIN „%1$s” zablokował się w międzyczasie: niczego nie zapisano. Otwórz go ponownie, a potem zacznij od nowa.</string>
+    <string name="backup_error_changed">Plik zmienił się od czasu sprawdzenia: niczego nie przywrócono. Wybierz go ponownie.</string>
+    <plurals name="backup_create_notes">
+        <item quantity="one">Ta kopia zapasowa będzie zawierać %1$d notatkę, łącznie z koszem.</item>
+        <item quantity="few">Ta kopia zapasowa będzie zawierać %1$d notatki, łącznie z koszem.</item>
+        <item quantity="many">Ta kopia zapasowa będzie zawierać %1$d notatek, łącznie z koszem.</item>
+        <item quantity="other">Ta kopia zapasowa będzie zawierać %1$d notatki, łącznie z koszem.</item>
+    </plurals>
+    <plurals name="backup_created">
+        <item quantity="one">Zapisano kopię zapasową: %1$d notatka.</item>
+        <item quantity="few">Zapisano kopię zapasową: %1$d notatki.</item>
+        <item quantity="many">Zapisano kopię zapasową: %1$d notatek.</item>
+        <item quantity="other">Zapisano kopię zapasową: %1$d notatki.</item>
+    </plurals>
+    <plurals name="backup_restore_add_notes">
+        <item quantity="one">%1$d notatka zostanie dodana.</item>
+        <item quantity="few">%1$d notatki zostaną dodane.</item>
+        <item quantity="many">%1$d notatek zostanie dodanych.</item>
+        <item quantity="other">%1$d notatki zostanie dodane.</item>
+    </plurals>
+    <plurals name="backup_restore_add_folders">
+        <item quantity="one">%1$d folder zostanie utworzony.</item>
+        <item quantity="few">%1$d foldery zostaną utworzone.</item>
+        <item quantity="many">%1$d folderów zostanie utworzonych.</item>
+        <item quantity="other">%1$d folderu zostanie utworzone.</item>
+    </plurals>
+    <plurals name="backup_restore_trash">
+        <item quantity="one">Spośród nich %1$d jest w koszu, tak jak w kopii zapasowej.</item>
+        <item quantity="few">Spośród nich %1$d są w koszu, tak jak w kopii zapasowej.</item>
+        <item quantity="many">Spośród nich %1$d jest w koszu, tak jak w kopii zapasowej.</item>
+        <item quantity="other">Spośród nich %1$d jest w koszu, tak jak w kopii zapasowej.</item>
+    </plurals>
+    <plurals name="backup_restore_beside">
+        <item quantity="one">%1$d notatka różni się od swojej wersji na tym telefonie: zostanie dodana obok jako kopia.</item>
+        <item quantity="few">%1$d notatki różnią się od swoich wersji na tym telefonie: zostaną dodane obok jako kopie.</item>
+        <item quantity="many">%1$d notatek różni się od swoich wersji na tym telefonie: zostaną dodane obok jako kopie.</item>
+        <item quantity="other">%1$d notatki różni się od swoich wersji na tym telefonie: zostaną dodane obok jako kopie.</item>
+    </plurals>
+    <plurals name="backup_restore_already">
+        <item quantity="one">%1$d notatka jest już na tym telefonie i zostanie bez zmian.</item>
+        <item quantity="few">%1$d notatki są już na tym telefonie i zostaną bez zmian.</item>
+        <item quantity="many">%1$d notatek jest już na tym telefonie i zostanie bez zmian.</item>
+        <item quantity="other">%1$d notatki jest już na tym telefonie i zostanie bez zmian.</item>
+    </plurals>
+    <plurals name="backup_restore_ignored">
+        <item quantity="one">%1$d notatka zostanie pominięta: jest uszkodzona lub niezgodna z sejfami tego telefonu.</item>
+        <item quantity="few">%1$d notatki zostaną pominięte: są uszkodzone lub niezgodne z sejfami tego telefonu.</item>
+        <item quantity="many">%1$d notatek zostanie pominiętych: są uszkodzone lub niezgodne z sejfami tego telefonu.</item>
+        <item quantity="other">%1$d notatki zostanie pominięte: są uszkodzone lub niezgodne z sejfami tego telefonu.</item>
+    </plurals>
+    <plurals name="backup_restored">
+        <item quantity="one">Przywrócono: dodano %1$d notatkę.</item>
+        <item quantity="few">Przywrócono: dodano %1$d notatki.</item>
+        <item quantity="many">Przywrócono: dodano %1$d notatek.</item>
+        <item quantity="other">Przywrócono: dodano %1$d notatki.</item>
+    </plurals>
+    <string name="backup_code_show">Pokaż kod</string>
+    <string name="backup_code_hide">Ukryj kod</string>
+    <string name="backup_secret_show">Pokaż kod lub frazę hasła</string>
+    <string name="backup_secret_hide">Ukryj kod lub frazę hasła</string>
+    <plurals name="backup_create_closed_pin">
+        <item quantity="one">Zamknięty sejf z kodem PIN, pominięty wraz z notatkami: %1$s. Najpierw go otwórz, aby go uwzględnić.</item>
+        <item quantity="few">Zamknięte sejfy z kodem PIN, pominięte wraz z notatkami: %1$s. Najpierw je otwórz, aby je uwzględnić.</item>
+        <item quantity="many">Zamknięte sejfy z kodem PIN, pominięte wraz z notatkami: %1$s. Najpierw je otwórz, aby je uwzględnić.</item>
+        <item quantity="other">Zamknięte sejfy z kodem PIN, pominięte wraz z notatkami: %1$s. Najpierw je otwórz, aby je uwzględnić.</item>
+    </plurals>
+    <plurals name="backup_create_open_pin">
+        <item quantity="one">Otwarty sejf z kodem PIN, zapisany wraz z kluczem: %1$s. W pliku chroni go kod lub fraza hasła kopii zapasowej, a nie jego PIN.</item>
+        <item quantity="few">Otwarte sejfy z kodem PIN, zapisane wraz z kluczami: %1$s. W pliku chroni je kod lub fraza hasła kopii zapasowej, a nie ich PIN.</item>
+        <item quantity="many">Otwarte sejfy z kodem PIN, zapisane wraz z kluczami: %1$s. W pliku chroni je kod lub fraza hasła kopii zapasowej, a nie ich PIN.</item>
+        <item quantity="other">Otwarte sejfy z kodem PIN, zapisane wraz z kluczami: %1$s. W pliku chroni je kod lub fraza hasła kopii zapasowej, a nie ich PIN.</item>
+    </plurals>
+    <plurals name="backup_created_left_out">
+        <item quantity="one">Pominięto %1$d notatkę: jej sejfu nie dało się dołączyć (sejf z kodem PIN można dołączyć tylko otwarty).</item>
+        <item quantity="few">Pominięto %1$d notatki: ich sejfu nie dało się dołączyć (sejf z kodem PIN można dołączyć tylko otwarty).</item>
+        <item quantity="many">Pominięto %1$d notatek: ich sejfu nie dało się dołączyć (sejf z kodem PIN można dołączyć tylko otwarty).</item>
+        <item quantity="other">Pominięto %1$d notatki: ich sejfu nie dało się dołączyć (sejf z kodem PIN można dołączyć tylko otwarty).</item>
+    </plurals>
+    <plurals name="backup_restored_folders">
+        <item quantity="one">Utworzono %1$d folder.</item>
+        <item quantity="few">Utworzono %1$d foldery.</item>
+        <item quantity="many">Utworzono %1$d folderów.</item>
+        <item quantity="other">Utworzono %1$d folderu.</item>
+    </plurals>
+    <string name="settings_export_done">Eksport zakończony, notatki: %1$d</string>
+    <string name="settings_export_done_partial">Eksport zakończony, notatki: %1$d (pominięte w zablokowanych sejfach: %2$d)</string>
+    <string name="settings_export_error">Eksport nie powiódł się: %1$s</string>
+    <string name="settings_panic">Tryb paniki</string>
+    <string name="settings_panic_subtitle">Trwale wymazuje notatki, klucz, modele i sejfy.</string>
+    <string name="settings_about">Informacje o Notes Tech</string>
+    <string name="settings_about_subtitle">Prywatność, licencje, pomoc</string>
+    <!-- Each language is named in itself, and each announcement is spoken in the language chosen.
+         The same values in every language. -->
+    <string name="settings_language_de">Deutsch</string>
+    <string name="settings_language_es">Español</string>
+    <string name="settings_language_it">Italiano</string>
+    <string name="settings_language_changed_de">Sprache auf Deutsch umgestellt</string>
+    <string name="settings_language_changed_es">Idioma cambiado a español</string>
+    <string name="settings_language_changed_it">Lingua cambiata in italiano</string>
+    <string name="settings_language_pt_br">Português (Brasil)</string>
+    <string name="settings_language_nl">Nederlands</string>
+    <string name="settings_language_changed_pt_br">Idioma alterado para português do Brasil</string>
+    <string name="settings_language_changed_nl">Taal gewijzigd naar Nederlands</string>
+    <string name="settings_language_pl">Polski</string>
+    <string name="settings_language_changed_pl">Zmieniono język na polski</string>
+
+    <!-- App lock -->
+    <string name="app_lock_prompt">Wpisz PIN</string>
+    <string name="app_lock_unlock">Odblokuj</string>
+    <string name="app_lock_wrong_pin">Nieprawidłowy PIN.</string>
+    <string name="app_lock_use_biometric">Odblokuj biometrią</string>
+    <string name="app_lock_biometric_prompt_title">Odblokuj Notes Tech</string>
+    <string name="app_lock_biometric_prompt_use_pin">Użyj kodu PIN</string>
+    <string name="app_lock_biometric_failed">Nie udało się odblokować biometrią. Użyj kodu PIN.</string>
+    <string name="app_lock_biometric_invalidated">Odciski palców lub twarze zapisane na tym urządzeniu zmieniły się, więc odblokowanie biometryczne zostało wyłączone. Odblokuj kodem PIN, a potem włącz je ponownie w Ustawieniach.</string>
+    <string name="app_lock_keystore_unavailable">Nie udało się teraz sprawdzić kodu PIN. Spróbuj ponownie za chwilę.</string>
+    <string name="app_lock_forgot_pin">Nie pamiętasz kodu PIN?</string>
+    <string name="app_lock_forgot_body">Kodu PIN nie można odzyskać ani zresetować: nigdy nie opuszcza tego urządzenia. Jedynym sposobem, aby znów korzystać z Notes Tech, jest wymazanie wszystkich notatek i ustawień w trybie paniki.</string>
+    <string name="app_lock_forgot_erase">Wymaż wszystko…</string>
+    <string name="app_lock_unverifiable">Na tym urządzeniu nie można już sprawdzić kodu PIN: klucz, który go weryfikuje, zniknął lub jest uszkodzony. Twoje notatki nie zostały zmienione, ale jedynym sposobem, aby wrócić do Notes Tech, jest wymazanie wszystkiego w trybie paniki.</string>
+    <string name="app_lock_unverifiable_biometric">Na tym urządzeniu nie można już sprawdzić kodu PIN: klucz, który go weryfikuje, zniknął lub jest uszkodzony. Twoje notatki nie zostały zmienione. Odblokowanie biometryczne nadal działa; bez niego jedynym sposobem, aby wrócić do Notes Tech, jest wymazanie wszystkiego w trybie paniki.</string>
+    <!-- A count that cannot be written means the attempt is not made (external review, 2026-09-24). -->
+    <string name="app_lock_not_recorded">Nie udało się zapisać tej próby na urządzeniu, więc PIN nie został sprawdzony. Zwolnij trochę miejsca w pamięci, a potem spróbuj ponownie.</string>
+
+    <string name="app_lock_settings_title">Blokada aplikacji</string>
+    <string name="app_lock_settings_toggle">Blokuj aplikację</string>
+    <string name="app_lock_settings_toggle_subtitle">Przy otwieraniu Notes Tech: PIN, a jeśli chcesz, także biometria</string>
+    <string name="app_lock_settings_change_pin">Zmień PIN</string>
+    <string name="app_lock_settings_biometric">Odblokowuj biometrią</string>
+    <string name="app_lock_settings_biometric_subtitle">Odcisk palca albo twarz, jeśli urządzenie uznaje swoje rozpoznawanie twarzy za bezpieczne</string>
+    <string name="app_lock_settings_biometric_not_enrolled">Najpierw dodaj odcisk palca w ustawieniach urządzenia.</string>
+    <string name="app_lock_settings_biometric_unavailable">To urządzenie nie ma wystarczająco bezpiecznego czujnika biometrycznego.</string>
+    <string name="app_lock_settings_delay">Blokuj po wyjściu z aplikacji</string>
+    <string name="app_lock_delay_immediately">Natychmiast</string>
+    <!-- "Po [5] sekundach": the locative, which "po" calls for; the fractions take the genitive. -->
+    <plurals name="app_lock_delay_seconds">
+        <item quantity="one">Po %1$d sekundzie</item>
+        <item quantity="few">Po %1$d sekundach</item>
+        <item quantity="many">Po %1$d sekundach</item>
+        <item quantity="other">Po %1$d sekundy</item>
+    </plurals>
+    <plurals name="app_lock_delay_minutes">
+        <item quantity="one">Po %1$d minucie</item>
+        <item quantity="few">Po %1$d minutach</item>
+        <item quantity="many">Po %1$d minutach</item>
+        <item quantity="other">Po %1$d minuty</item>
+    </plurals>
+    <!-- Below Android 13, FLAG_SECURE is the only way to keep the notes out of the recent apps
+         screen, so the lock forces it: the switch must not claim that screenshots are allowed. -->
+    <string name="app_lock_secure_window_forced">Zawsze włączone, gdy blokada aplikacji jest włączona: w tej wersji Androida to właśnie ukrywa twoje notatki na ekranie ostatnich aplikacji.</string>
+
+    <string name="app_lock_pin_current_title">Wpisz obecny PIN</string>
+    <string name="app_lock_pin_new_title">Wybierz PIN</string>
+    <string name="app_lock_pin_confirm_title">Potwierdź PIN</string>
+    <string name="app_lock_pin_new_warning">Jeśli zapomnisz ten PIN, jedynym sposobem, aby wrócić do Notes Tech, będzie wymazanie wszystkich notatek.</string>
+    <!-- Security audit of 2026-09-26, K5: a PIN reused as the screen lock's or a card's would fall with it. -->
+    <string name="app_lock_pin_new_not_reused">Wybierz PIN, którego nie używasz nigdzie indziej – ani w telefonie, ani do karty.</string>
+
+    <string name="app_lock_enabled">Blokada aplikacji włączona.</string>
+    <string name="app_lock_disabled">Blokada aplikacji wyłączona.</string>
+    <string name="app_lock_pin_changed">Zmieniono PIN.</string>
+    <string name="app_lock_biometric_enabled">Odblokowanie biometryczne włączone.</string>
+    <string name="app_lock_not_saved">Nie udało się zapisać zmiany. Spróbuj ponownie.</string>
+    <string name="app_lock_proof_expired">Minęło zbyt dużo czasu. Wpisz PIN ponownie.</string>
+    <string name="app_lock_biometric_setup_failed">Nie udało się skonfigurować odblokowania biometrycznego na tym urządzeniu.</string>
+
+    <!-- Markdown / ZIP export -->
+    <string name="export_note_from_vault">Notatka z sejfu: %1$s</string>
+    <string name="export_share_subject">Notes Tech – eksport notatek (%1$d)</string>
+
+    <!-- Panic mode. The keyword has no diacritic: it is typed under stress, compared without case. -->
+    <string name="panic_confirm_title">Trwale wymazać wszystkie dane?</string>
+    <string name="panic_confirm_keyword">KASUJ</string>
+    <string name="panic_confirm_yes">Wymaż wszystko</string>
+    <string name="panic_progress">Wymazywanie…</string>
+    <string name="panic_progress_subtitle">Proszę czekać.</string>
+    <string name="panic_announce_done">Wymazywanie zakończone</string>
+    <string name="panic_complete_title">Wymazywanie zakończone</string>
+    <string name="panic_complete_body">Wszystkie dane zostały wymazane. Notes Tech uruchomi się jak za pierwszym razem.</string>
+    <string name="panic_complete_close">Zamknij aplikację</string>
+    <string name="panic_complete_footer">Przy następnym uruchomieniu Notes Tech zacznie od zera.</string>
+    <string name="panic_complete_bullet_1">Klucz główny w Keystore: zniszczony</string>
+    <string name="panic_complete_bullet_2">Baza danych notatek: wymazana i nadpisana</string>
+    <string name="panic_complete_bullet_3">Model dyktowania głosowego: odinstalowany</string>
+    <string name="panic_complete_bullet_4">Preferencje: zresetowane</string>
+    <string name="panic_confirm_destroy_intro">Zamierzasz NIEODWRACALNIE ZNISZCZYĆ:</string>
+    <string name="panic_confirm_item_1">Wszystkie twoje notatki (szyfrowanie zniszczone + plik nadpisany)</string>
+    <string name="panic_confirm_item_2">Zainstalowany model dyktowania głosowego</string>
+    <string name="panic_confirm_item_3">Wszystkie preferencje i historię</string>
+    <string name="panic_confirm_irreversible">Tej operacji NIE MOŻNA cofnąć. Bez kopii zapasowej, bez kosza, bez możliwości odzyskania metodami informatyki śledczej.</string>
+    <string name="panic_confirm_type_prompt">Aby potwierdzić, wpisz dokładnie: %1$s</string>
+    <string name="panic_confirm_field_label">Słowo potwierdzenia</string>
+    <!--
+        Three outcomes, not two. `panic_key_survived*` is the only one that means "you are NOT
+        protected": the key survived, so the notes are still decryptable. `panic_incomplete` is the
+        far milder case where the key IS gone and only a cleanup step failed.
+    -->
+    <string name="panic_key_survived_title">Klucz NIE został zniszczony</string>
+    <string name="panic_key_survived">Twoje notatki nadal można odszyfrować na tym urządzeniu. Nieudane kroki: %1$d. Nie rozstawaj się z urządzeniem.</string>
+    <string name="panic_incomplete">Klucz zniszczony: twoich notatek nie można już odszyfrować. Nieudane kroki czyszczenia: %1$d – na urządzeniu mogą pozostać nieczytelne pliki.</string>
+
+    <!-- An export archive, a dictation recording and the clipboard are cleartext: when one of them may
+         remain, the screen says so instead of reassuring. No counter: this residue is measured at the end. -->
+    <string name="panic_incomplete_plaintext">Klucz zniszczony: bazy danych nie można już odszyfrować. Na tym urządzeniu może jednak pozostać CZYTELNA zawartość – archiwum eksportu, nagranie dyktowania lub notatka skopiowana do schowka. Nie rozstawaj się z urządzeniem, zanim tego nie sprawdzisz.</string>
+    <!-- Security audit of 2026-09-26, P4: the keyboard's own clipboard history, which no app can reach. -->
+    <string name="panic_complete_keyboard_history">Skopiowana notatka może nadal być w historii schowka twojej klawiatury, do której aplikacja nie ma dostępu: wyczyść ją w klawiaturze.</string>
+
+    <!-- Voice dictation -->
+    <string name="voice_mic_initializing">Uruchamianie mikrofonu…</string>
+    <string name="voice_transcribing_hint">Proszę czekać…</string>
+    <string name="voice_open_system_settings">Otwórz ustawienia</string>
+    <string name="voice_setup_title">Dyktowanie głosowe</string>
+    <string name="voice_setup_enable">Włącz dyktowanie głosowe</string>
+    <string name="voice_setup_choose_model">Wybierz model Whisper</string>
+    <string name="voice_setup_download">Pobierz na ten telefon</string>
+    <string name="voice_setup_select_file">Wybierz plik .bin</string>
+    <string name="voice_setup_verifying">Sprawdzanie sumy kontrolnej…</string>
+    <string name="voice_setup_install_ok">Zainstalowano model: %1$s</string>
+    <string name="voice_setup_install_fail">Instalacja nie powiodła się: %1$s</string>
+    <string name="voice_setup_remove">Usuń zainstalowany model</string>
+    <string name="voice_recording_title">Nagrywanie</string>
+    <string name="voice_recording_hint">Mów. Dotknij „Zatrzymaj”, aby zamienić mowę na tekst.</string>
+    <string name="voice_recording_stop">Zatrzymaj</string>
+    <string name="voice_transcribing">Transkrypcja…</string>
+    <string name="voice_transcribed">Wstawiono tekst.</string>
+    <string name="voice_permission_denied">Odmówiono dostępu do mikrofonu.</string>
+    <string name="voice_setup_app_bar_title">Dyktowanie głosowe</string>
+    <string name="voice_setup_how_to_title">Jak włączyć dyktowanie</string>
+    <string name="voice_setup_step_1_title">1. Wybierz model</string>
+    <string name="voice_setup_step_1_text">Zalecany: Whisper Base (57 MB).</string>
+    <string name="voice_setup_step_2_title">2. Pobierz</string>
+    <string name="voice_setup_step_2_text">Przeglądarka pobiera plik .bin do folderu /Downloads. Notes Tech nadal nie ma uprawnienia dostępu do Internetu.</string>
+    <string name="voice_setup_step_3_title">3. Importuj</string>
+    <string name="voice_setup_step_3_text">Wybierz pobrany plik .bin. Aplikacja sprawdza sumę SHA-256, a potem kopiuje go do swojej prywatnej pamięci.</string>
+    <string name="voice_setup_copy_link_tooltip">Kopiuj link</string>
+    <string name="voice_setup_link_copied">Skopiowano link do schowka</string>
+    <string name="voice_setup_path_unavailable">Ścieżka pliku niedostępna</string>
+    <string name="voice_setup_import_error_title">Import nie powiódł się</string>
+    <string name="voice_setup_browser_open_failed">Brak dostępnej przeglądarki</string>
+    <string name="voice_setup_browser_open_error">Nie można otworzyć przeglądarki: %1$s</string>
+    <string name="voice_setup_copying">Kopiowanie…</string>
+    <string name="voice_setup_import_in_progress">Trwa import, proszę czekać.</string>
+    <string name="voice_setup_picker_dialog_title">Wybierz plik .bin dla modelu %1$s</string>
+    <string name="voice_model_base_name">Whisper Base (wielojęzyczny, 57 MB)</string>
+    <string name="voice_model_base_notes">Zalecany. Dobra jakość, około 3 s na transkrypcję 5 s nagrania na telefonie ze średniej półki.</string>
+    <string name="voice_model_tiny_name">Whisper Tiny (wielojęzyczny, 32 MB)</string>
+    <string name="voice_model_tiny_notes">Lekki i szybki, ale mniej dokładny. Dla słabszych telefonów lub krótkich notatek.</string>
+    <string name="voice_permission_denied_permanent_body">Dostęp do mikrofonu został trwale zablokowany. Zezwól na niego w ustawieniach aplikacji.</string>
+    <!-- The engine reads a FILE, so the voice is written to disk while it is transcribed: "wiped as
+         soon as the transcription comes back", never "never stored". Same wording as privacy.md. -->
+    <string name="voice_setup_subtitle">Whisper, na tym urządzeniu. Nagranie jest wymazywane, gdy tylko wróci transkrypcja.</string>
+    <!-- No lone percent sign here: the string has no argument. -->
+    <string name="voice_setup_offline_banner">Całkowicie offline. Nagranie jest wymazywane, gdy tylko wróci transkrypcja.</string>
+    <string name="voice_setup_security_footer_label">Jak traktowane są twoje dane</string>
+    <string name="voice_setup_security_footer_body">Nagranie wymazywane, gdy tylko wróci transkrypcja, transkrypcja wykonywana lokalnie przez whisper.cpp wbudowany w aplikację, suma SHA-256 modelu sprawdzana przed każdym wczytaniem.</string>
+
+    <!-- The upstream file is NAMED: the source page lists some thirty variants. -->
+    <string name="voice_setup_upstream_file">Plik do pobrania: %1$s</string>
+    <string name="voice_setup_model_installed">Zainstalowany</string>
+    <string name="voice_setup_model_not_installed">Niezainstalowany</string>
+
+    <!-- The progress covers the copy AND the check: one single pass over the file. -->
+    <string name="voice_setup_copying_progress">Kopiowanie i sprawdzanie: %1$d%%</string>
+
+    <!-- One message per CAUSE, never `exception.message`: each case calls for a different gesture. -->
+    <string name="voice_setup_error_source_invalid">Ten plik nie pasuje do wybranego modelu. Czy to właściwy plik .bin?</string>
+    <string name="voice_setup_error_storage_full">Za mało miejsca na tym urządzeniu. Zwolnij trochę miejsca i spróbuj ponownie.</string>
+    <string name="voice_setup_error_checksum">Suma kontrolna pliku się nie zgadza. Pobieranie mogło zostać przerwane albo plik pochodzi z innego źródła. Plik został usunięty.</string>
+    <string name="voice_setup_error_import_failed">Import nie powiódł się. Spróbuj ponownie.</string>
+
+    <!-- Silence is NOT a failure: someone who said nothing is not told "Transcription failed". -->
+    <string name="voice_nothing_heard">Nic nie usłyszano, nie wstawiono tekstu.</string>
+
+    <!-- A SIMPLE refusal of the microphone used to show nothing at all. -->
+    <string name="voice_permission_needed">Do dyktowania potrzebny jest dostęp do mikrofonu. Dotknij mikrofonu ponownie, aby na niego zezwolić.</string>
+
+    <string name="voice_system_settings_unavailable">To urządzenie nie udostępnia tego ekranu ustawień. Otwórz ustawienia Androida, znajdź Notes Tech i zezwól na dostęp do mikrofonu.</string>
+
+    <string name="voice_setup_remove_confirm_title">Usunąć model?</string>
+    <string name="voice_setup_remove_confirm_body">Aby dyktować, trzeba będzie pobrać go i zaimportować ponownie. Nie wpłynie to na twoje notatki.</string>
+    <!-- The capture is bounded to 2 min; the argument is the formatted duration ("2:00"). -->
+    <string name="voice_limit_reached">Wstawiono tekst. Osiągnięto limit %1$s: reszta nie została nagrana.</string>
+
+    <!-- About -->
+    <string name="about_title">Informacje</string>
+    <string name="about_tagline">Twoje notatki zostają w twojej kieszeni. Zaszyfrowane i offline.</string>
+    <string name="about_check_updates">Zobacz aktualizacje</string>
+    <string name="about_check_updates_hint">Otwiera stronę wydań na GitHubie w przeglądarce – sama aplikacja nigdy nie łączy się z Internetem.</string>
+    <string name="about_section_privacy">Prywatność</string>
+    <string name="about_privacy_card_title" formatted="false">100% prywatności – zero śledzenia</string>
+    <string name="about_privacy_1">Brak połączenia z siecią – można to sprawdzić w manifeście</string>
+    <string name="about_privacy_2">Bez konta, bez rejestracji</string>
+    <string name="about_privacy_3">Bez śledzenia, bez reklam</string>
+    <string name="about_privacy_4">Notatki szyfrowane lokalnie (SQLCipher + Android Keystore)</string>
+    <string name="about_privacy_5">Dostępny tryb „Ukryj w ostatnich aplikacjach”</string>
+    <string name="about_section_voice">Dyktowanie głosowe</string>
+    <string name="about_notice_title">Jak włączyć dyktowanie</string>
+    <string name="about_notice_step_1">Ustawienia → Dyktowanie głosowe → Włącz dyktowanie głosowe.</string>
+    <string name="about_notice_step_2">Wybierz model (zalecany Whisper Base, 57 MB).</string>
+    <string name="about_notice_step_3">Dotknij „Pobierz na ten telefon” – przeglądarka systemowa pobierze plik .bin do folderu Pobrane. Notes Tech nadal nie ma uprawnienia dostępu do Internetu: plik pobiera przeglądarka, nie aplikacja.</string>
+    <string name="about_notice_step_4">Dotknij „Wybierz plik .bin” – aplikacja sprawdzi kryptograficzną sumę kontrolną, a potem skopiuje model do swojej prywatnej pamięci.</string>
+    <string name="about_notice_step_5">W notatce dotknij ikony mikrofonu 🎤 na górnym pasku. Mów, a potem dotknij „Zatrzymaj”. Przepisany tekst zostanie wstawiony w miejscu kursora.</string>
+    <string name="about_section_licenses">Źródła, licencje i otwarty kod</string>
+    <string name="about_link_repo">Notes Tech (ta aplikacja)</string>
+    <string name="about_link_whisper">Źródło modeli Whisper (.bin)</string>
+    <string name="about_license">Apache License 2.0 – otwarty kod źródłowy, do sprawdzenia</string>
+    <string name="about_free">Bezpłatna – bez wersji premium, bez subskrypcji</string>
+    <string name="about_section_contact">Autor i kontakt</string>
+    <string name="about_contact_email">Napisz do nas</string>
+    <string name="about_support">Wesprzyj projekt</string>
+    <string name="about_contact_questions">Pytania, sugestie, opinie</string>
+    <string name="about_section_legal">Informacje prawne</string>
+    <string name="about_legal_link">Zobacz pełne informacje prawne</string>
+    <string name="about_legal_subtitle">Wydawca, zbierane dane, uprawnienia, prawa, licencja</string>
+    <!-- D-050 (3.5.0, Patrice): thanks to the contributors, without names. The same sentence as SMS Tech's. -->
+    <string name="about_thanks_body">Dziękujemy wszystkim, którzy zgłaszają problemy, testują nowe wersje lub podsuwają pomysły: dzięki waszej pomocy Notes Tech stale się rozwija.</string>
+    <string name="about_link_copied">Skopiowano link – wklej go w przeglądarce.</string>
+    <string name="about_voice_1">Whisper na urządzeniu (whisper.cpp, wbudowany w aplikację)</string>
+    <string name="about_voice_2">Suma SHA-256 modelu sprawdzana przy imporcie i przed każdym wczytaniem</string>
+    <string name="about_voice_3">Nagrania usuwane po transkrypcji</string>
+    <string name="about_link_voice">whisper.cpp (silnik rozpoznawania mowy)</string>
+
+    <!-- Legal notice -->
+    <string name="legal_title">Informacje prawne</string>
+    <string name="legal_tab_privacy">Prywatność</string>
+    <string name="legal_tab_terms">Warunki</string>
+
+    <!-- Miscellaneous -->
+    <string name="app_title">Notes Tech</string>
+    <string name="passphrase_show_tooltip">Pokaż frazę hasła</string>
+    <string name="passphrase_hide_tooltip">Ukryj frazę hasła</string>
+    <string name="move_to_folder_empty">Brak innego folderu.</string>
+    <string name="ai_chat_model_loaded">Model gotowy</string>
+    <string name="error_vault_locked">Sejf zablokowany.</string>
+    <string name="error_voice_no_model_installed">Nie zainstalowano modelu transkrypcji.</string>
+    <string name="error_voice_start_capture_failed">Nie udało się uruchomić nagrywania z mikrofonu.</string>
+    <string name="error_voice_transcribe_failed">Transkrypcja nie powiodła się.</string>
+    <string name="error_voice_mic_capture_error">Błąd nagrywania z mikrofonu.</string>
+    <string name="error_folder_name_required">Nazwa folderu jest wymagana.</string>
+    <string name="error_inbox_not_deletable">Nie można usunąć folderu „Skrzynka odbiorcza”.</string>
+    <string name="error_note_title_too_long">Tytuł jest za długi (maks. 200 znaków).</string>
+    <string name="error_vault_already_enabled">Ten folder jest już sejfem.</string>
+    <string name="error_vault_passphrase_too_short">Fraza hasła jest za krótka (minimum 8 znaków).</string>
+    <string name="error_vault_passphrase_wrong">Nieprawidłowa fraza hasła.</string>
+    <string name="error_vault_pin_too_short">Nieprawidłowy PIN: od 4 do 6 cyfr.</string>
+    <string name="error_vault_pin_not_digits">Nieprawidłowy PIN: tylko cyfry.</string>
+    <string name="error_vault_pin_wrong">Nieprawidłowy PIN.</string>
+    <string name="error_vault_pin_wiped">Sejf uległ samozniszczeniu po zbyt wielu nieudanych próbach.</string>
+    <string name="error_vault_not_pin_vault">Ten folder nie jest sejfem z kodem PIN.</string>
+    <string name="error_vault_not_avault">Ten folder nie jest sejfem.</string>
+    <string name="error_vault_encrypted_content_invalid">Nieprawidłowa zaszyfrowana zawartość (za krótka).</string>
+    <string name="error_vault_wrap_invalid">Nieprawidłowe zaszyfrowane opakowanie klucza (obcięty znacznik GCM).</string>
+    <string name="error_unexpected">Coś poszło nie tak. Spróbuj ponownie.</string>
+    <string name="error_clipboard_secure_unavailable">Odmówiono kopiowania: bezpieczny schowek jest niedostępny.</string>
+    <string name="error_vault_pin_hardware_unavailable">Sejfy z kodem PIN wymagają sprzętowego magazynu kluczy, którego to urządzenie nie ma. Zamiast tego użyj sejfu z frazą hasła.</string>
+    <string name="error_vault_pin_needs_screen_lock">Sejfy z kodem PIN wymagają blokady ekranu na tym telefonie. Ustaw PIN, wzór lub hasło w ustawieniach Androida albo użyj sejfu z frazą hasła.</string>
+    <string name="pin_show_tooltip">Pokaż PIN</string>
+    <string name="pin_hide_tooltip">Ukryj PIN</string>
+
+    <!-- Startup failure: a screen of the port, for the user whose database does not open. -->
+    <string name="startup_failure_title">Nie udało się odblokować twoich notatek</string>
+    <string name="startup_failure_notes_are_safe">Twoje notatki nadal są na tym urządzeniu i nie zostały zmienione.</string>
+    <string name="startup_failure_missing_key">Nie znaleziono klucza szyfrowania tej bazy danych. Nie odinstalowuj aplikacji i nie czyść jej danych: to usunęłoby twoje notatki na zawsze. Napisz na adres contact@files-tech.com.</string>
+    <string name="startup_failure_key_unavailable">Magazyn kluczy urządzenia jest chwilowo niedostępny. Uruchom ponownie aplikację; jeśli problem się powtarza, uruchom ponownie urządzenie.</string>
+    <string name="startup_failure_unknown">Klucz został znaleziony, ale nie dało się go użyć. Spróbuj ponownie; jeśli problem się powtarza, zgłoś go – twoje notatki nie zostały zmienione.</string>
+    <string name="startup_failure_retry">Spróbuj ponownie</string>
+
+    <!-- 3.2.0 — "Share → Notes Tech" (docs/13-VERSION-3.2.md §4) -->
+    <string name="share_result_title">Udostępniono w Notes Tech</string>
+    <string name="share_result_failed">Nie udało się zapisać tego, co zostało udostępnione. Niczego nie dodano.</string>
+    <plurals name="share_result_added">
+        <item quantity="one">Dodano %1$d notatkę do Skrzynki odbiorczej.</item>
+        <item quantity="few">Dodano %1$d notatki do Skrzynki odbiorczej.</item>
+        <item quantity="many">Dodano %1$d notatek do Skrzynki odbiorczej.</item>
+        <item quantity="other">Dodano %1$d notatki do Skrzynki odbiorczej.</item>
+    </plurals>
+    <!-- Negation calls for the genitive: "nie udało się dodać jednego elementu / trzech elementów". -->
+    <plurals name="share_result_ignored">
+        <item quantity="one">Nie udało się dodać %1$d udostępnionego elementu: to nie tekst albo jest za duży.</item>
+        <item quantity="few">Nie udało się dodać %1$d udostępnionych elementów: to nie tekst, są za duże albo jest ich za dużo naraz.</item>
+        <item quantity="many">Nie udało się dodać %1$d udostępnionych elementów: to nie tekst, są za duże albo jest ich za dużo naraz.</item>
+        <item quantity="other">Nie udało się dodać %1$d udostępnionego elementu: to nie tekst, są za duże albo jest ich za dużo naraz.</item>
+    </plurals>
+    <string name="share_confirm_title">Dodać do Notes Tech?</string>
+    <string name="share_confirm_one">Notatka „%1$s” zostanie dodana do Skrzynki odbiorczej.</string>
+    <string name="share_confirm_add">Dodaj</string>
+    <plurals name="share_confirm_many">
+        <item quantity="one">%1$d notatka zostanie dodana do Skrzynki odbiorczej.</item>
+        <item quantity="few">%1$d notatki zostaną dodane do Skrzynki odbiorczej.</item>
+        <item quantity="many">%1$d notatek zostanie dodanych do Skrzynki odbiorczej.</item>
+        <item quantity="other">%1$d notatki zostanie dodane do Skrzynki odbiorczej.</item>
+    </plurals>
+</resources>

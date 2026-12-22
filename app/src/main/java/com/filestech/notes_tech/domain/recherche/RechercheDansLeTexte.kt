@@ -18,6 +18,10 @@ import java.util.Locale
  * - ⚠️ **The typographic apostrophes fold to `'`.** The app's search (FTS5, `unicode61`) treats an
  *   apostrophe as a separator, so "l'été" typed on a keyboard finds a note that writes "l’été"; the
  *   note must then show that occurrence, not "0 / 0".
+ * - ⚠️ **`ł` folds to `l`** (3.8.0, Polish): NFD leaves it whole — for Unicode it is a letter of its
+ *   own, not an `l` with an accent — so "lodz" missed "Łódź". The app's search asks for both
+ *   spellings ([com.filestech.notes_tech.data.local.FtsMatchExpression]); the note must then show
+ *   what it found.
  *
  * ⚠️ Nothing is copied: a note has no size limit, and a folded copy plus its table back to the
  * original would weigh several times the note. Each character is folded where it is read, a cache
@@ -94,6 +98,7 @@ object RechercheDansLeTexte {
         cache?.get(point)?.let { return it }
         val replie = when (point) {
             APOSTROPHE_OUVRANTE, APOSTROPHE, APOSTROPHE_MODIFICATIVE -> "'"
+            L_BARRE, L_BARRE_MAJUSCULE -> "l"
             else -> Normalizer.normalize(String(Character.toChars(point)), Normalizer.Form.NFD)
                 .filterNot { Character.getType(it) == Character.NON_SPACING_MARK.toInt() }
                 .lowercase(Locale.ROOT)
@@ -115,5 +120,7 @@ object RechercheDansLeTexte {
     private const val APOSTROPHE_OUVRANTE = 0x2018
     private const val APOSTROPHE = 0x2019
     private const val APOSTROPHE_MODIFICATIVE = 0x02BC
+    private const val L_BARRE = 0x0142
+    private const val L_BARRE_MAJUSCULE = 0x0141
     private const val PAS_DE_VERIFICATION = 64 * 1024
 }

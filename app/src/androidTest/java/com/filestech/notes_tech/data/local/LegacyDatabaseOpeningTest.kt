@@ -10,6 +10,7 @@ import com.filestech.notes_tech.security.kek.KekRepository
 import com.filestech.notes_tech.security.kek.KekSource
 import com.filestech.notes_tech.security.kek.WritableKekSource
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import net.zetetic.database.sqlcipher.SQLiteDatabase
@@ -198,6 +199,27 @@ class LegacyDatabaseOpeningTest {
         // diacritiques), « bud » est le préfixe en cours de frappe.
         assertThat(dao.search("reunion bud").first().map(NoteEntity::id))
             .containsExactly(LegacyDatabaseFixture.Fixtures.NOTE_PLAIN)
+    }
+
+    @Test
+    fun un_l_trouve_un_l_barre_et_l_inverse(): Unit = runBlocking {
+        val base = openDatabase()
+        val dao = base.noteSearchDao()
+        // 3.8.0, polonais : `remove_diacritics 2` replie ó, ź, ż, pas ł. La requête demande donc les
+        // deux écritures, entre parenthèses et par OR — une syntaxe que seul le vrai FTS5 valide.
+        base.openHelper.writableDatabase.execSQL(
+            "UPDATE notes SET title = ? WHERE id = ?",
+            arrayOf<Any?>("Łódź, żółw i gęś", LegacyDatabaseFixture.Fixtures.NOTE_PLAIN),
+        )
+
+        // Plusieurs mots : un groupe devant ou derrière une phrase exige un AND explicite.
+        val saisies = listOf("lodz", "Łódź", "łodz", "zolw", "żółw", "ges", "lodz zol", "gęś lodz", "lodz ges")
+        saisies.forEach { saisie ->
+            assertWithMessage(saisie).that(dao.search(saisie).first().map(NoteEntity::id))
+                .containsExactly(LegacyDatabaseFixture.Fixtures.NOTE_PLAIN)
+        }
+        // Contrôle négatif : les deux écritures n'élargissent pas la recherche à n'importe quoi.
+        assertThat(dao.search("lodzi").first()).isEmpty()
     }
 
     @Test

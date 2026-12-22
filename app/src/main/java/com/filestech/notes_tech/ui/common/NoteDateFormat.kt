@@ -86,6 +86,7 @@ internal val MOTIFS_DE_DATE = mapOf(
     "it" to "d MMM yyyy · HH:mm",
     "pt-BR" to "d MMM yyyy · HH:mm",
     "nl" to "d MMM yyyy · HH:mm",
+    "pl" to "d MMM yyyy · HH:mm",
 )
 
 /**

@@ -34,10 +34,10 @@ Notes Tech: Markdown-notities maken, 100% lokaal en versleuteld opgeslagen. Gesc
 • Import van Markdown-, tekst- en ZIP-bestanden; tekst of bestanden delen vanuit andere apps
 • Versleutelde back-up van je notities en kluizen, teruggezet zonder iets te overschrijven
 
-<b>Zeven talen</b>
-• Engels, Frans, Duits, Italiaans, Spaans, Braziliaans Portugees, Nederlands — te kiezen in Instellingen
+<b>Acht talen</b>
+• Engels, Frans, Duits, Italiaans, Spaans, Braziliaans Portugees, Nederlands, Pools — te kiezen in Instellingen
 • Licht / donker / systeemthema
-• Privacybeleid en voorwaarden in de zeven talen
+• Privacybeleid en voorwaarden in de acht talen
 
 <b>Toestemmingen</b>
 • Microfoon: alleen voor dicteren, gevraagd wanneer je het inschakelt

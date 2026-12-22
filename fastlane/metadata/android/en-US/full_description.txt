@@ -34,10 +34,10 @@ Notes Tech: 100% local Markdown note-taking, encrypted at rest. Written in Kotli
 • Import of Markdown, text and ZIP files; share text or files from other apps
 • Encrypted backup of your notes and vaults, restored without overwriting anything
 
-<b>Seven languages</b>
-• English, French, German, Italian, Spanish, Brazilian Portuguese, Dutch — chosen in Settings
+<b>Eight languages</b>
+• English, French, German, Italian, Spanish, Brazilian Portuguese, Dutch, Polish — chosen in Settings
 • Light / dark / system theme
-• Privacy policy and terms in the seven languages
+• Privacy policy and terms in the eight languages
 
 <b>Permissions</b>
 • Microphone: dictation only, asked when you turn it on

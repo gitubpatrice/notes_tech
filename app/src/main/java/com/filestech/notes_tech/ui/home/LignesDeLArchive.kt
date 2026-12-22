@@ -88,6 +88,9 @@ internal val MOTIFS_DE_MOIS = mapOf(
     "it" to "MMMM yyyy",
     "pt-BR" to "MMMM 'de' yyyy",
     "nl" to "MMMM yyyy",
+    // The month on its own, not the form used inside a date: in Polish `MMMM` says "of December"
+    // ("grudnia 2026"); `LLLL` is the month by itself ("grudzień 2026"). Seen in Agenda Tech 1.6.0.
+    "pl" to "LLLL yyyy",
 )
 
 @Composable

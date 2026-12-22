@@ -166,6 +166,7 @@ class EcranDInstallationVocaleTest {
             "es" to "eliminado",
             "pt-BR" to "excluído",
             "nl" to "verwijderd",
+            "pl" to "usunięty",
         )
             .forEach { (langue, mot) ->
                 val configuration = Configuration(regle.activity.resources.configuration)

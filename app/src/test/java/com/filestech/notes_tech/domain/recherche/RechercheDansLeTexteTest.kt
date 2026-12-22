@@ -32,6 +32,14 @@ class RechercheDansLeTexteTest {
     }
 
     @Test
+    fun `the barred l is an l, as in the app's search`() {
+        // 3.8.0, Polish: NFD leaves `ł` whole, so "lodz" missed "Łódź" — typed without a Polish keyboard.
+        assertThat(trouve("Wycieczka do Łodzi. Łódź, żółw.", "lodz")).containsExactly("Łodz", "Łódź").inOrder()
+        assertThat(trouve("żółw", "zolw")).containsExactly("żółw")
+        assertThat(trouve("Lodz", "łódź")).containsExactly("Lodz")
+    }
+
+    @Test
     fun `each word is looked for on its own, inside words too`() {
         assertThat(trouve("Budget 2026 : les budgets du réunion", "réunion budget"))
             .containsExactly("Budget", "budget", "réunion").inOrder()

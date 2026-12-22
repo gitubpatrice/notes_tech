@@ -1,0 +1,1 @@
+Szyfrowane notatki Markdown, w 100% lokalne. Bez uprawnienia do Internetu.

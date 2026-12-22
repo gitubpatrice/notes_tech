@@ -20,6 +20,9 @@ import com.filestech.notes_tech.core.text.DartTextSemantics
  *    une parenthèse déséquilibrée ne fait plus lever de `SQLiteException`.
  * 3. **Seul le DERNIER terme reçoit `*`**, et seulement s'il est entièrement alphanumérique. C'est
  *    celui que l'utilisateur est en train de taper ; les précédents sont des mots achevés.
+ * 4. **Seul écart voulu (3.8.0, polonais)** : un terme alphanumérique qui contient `l` ou `ł` est
+ *    cherché sous ses deux écritures, voir [spellingsWithLOrBarredL]. Une saisie sans ces lettres
+ *    rend toujours l'expression de l'application Flutter.
  *
  * ### La faute que ce fichier a d'abord commise
  *
@@ -79,11 +82,50 @@ internal object FtsMatchExpression {
             .map { it.replace("\"", "\"\"") }
         if (tokens.isEmpty()) return null
 
-        return tokens
-            .mapIndexed { index, token ->
-                val canPrefix = index == tokens.lastIndex && PREFIXABLE.matches(token)
-                if (canPrefix) "\"$token\"*" else "\"$token\""
+        val terms = tokens.mapIndexed { index, token ->
+            val alphanumeric = PREFIXABLE.matches(token)
+            val suffix = if (index == tokens.lastIndex && alphanumeric) "*" else ""
+            val spellings = if (alphanumeric) spellingsWithLOrBarredL(token) else listOf(token)
+            if (spellings.size == 1) {
+                "\"$token\"$suffix"
+            } else {
+                spellings.joinToString(" OR ", prefix = "(", postfix = ")") { "\"$it\"$suffix" }
             }
-            .joinToString(" ")
+        }
+        // ⚠️ FTS5 reads a space as AND between two phrases only: `"a" ("b" OR "c")` is a syntax error,
+        // `"a" AND ("b" OR "c")` is not. Same meaning, so a search without a group keeps its space.
+        return terms.joinToString(if (terms.any { it.startsWith("(") }) " AND " else " ")
     }
+
+    /**
+     * Every spelling of [token] with each `l` written `ł` or the other way round, [token] itself first
+     * (3.8.0, Polish).
+     *
+     * ⚠️ **`remove_diacritics 2` folds `ó`, `ź`, `ę`, `ż`, but not `ł`**: for Unicode, `ł` is a letter of
+     * its own, not an `l` with an accent. "lodz" then missed "Łódź" and "zolw" missed "żółw", while
+     * "ges" found "gęś" — and a phone without a Polish keyboard types `l`. Agenda folds `ł` the same way
+     * (`SearchText.kt`). Changing the tokenizer is ruled out ([UnmanagedSchema]: the index would have to
+     * be rebuilt in every user's database), so the query asks for both spellings instead.
+     *
+     * Letters and digits only, as the prefix rule: "l'été" stays the single phrase it was. Past
+     * [MAX_LETTERS_L] such letters, the word is searched as typed — 2⁴ = 16 spellings at most, and a word
+     * with more `l` in it is rare enough not to pay for the rest.
+     */
+    private fun spellingsWithLOrBarredL(token: String): List<String> {
+        val positions = token.indices.filter { token[it] in L_OR_BARRED_L }
+        if (positions.isEmpty() || positions.size > MAX_LETTERS_L) return listOf(token)
+        return (0 until (1 shl positions.size)).map { mask ->
+            val letters = token.toCharArray()
+            positions.forEachIndexed { bit, at ->
+                if (mask and (1 shl bit) != 0) letters[at] = otherSpelling(letters[at])
+            }
+            String(letters)
+        }
+    }
+
+    /** `l` or `L` becomes `ł`, `ł` or `Ł` becomes `l`: the index ignores the case. */
+    private fun otherSpelling(letter: Char): Char = if (letter == 'l' || letter == 'L') 'ł' else 'l'
+
+    private const val L_OR_BARRED_L = "lLłŁ"
+    private const val MAX_LETTERS_L = 4
 }
