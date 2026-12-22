@@ -51,6 +51,32 @@ class FtsMatchExpressionTest {
     }
 
     @Test
+    fun `un l est aussi cherche comme un l barre, car l'index ne replie pas le l barre`() {
+        // 3.8.0, polonais : `remove_diacritics 2` replie ó, ź, ę, ż, pas ł. Sans les deux écritures,
+        // « lodz » tapé sans clavier polonais ne trouvait pas « Łódź ». L'écriture tapée vient d'abord.
+        assertThat(FtsMatchExpression.from("lodz")).isEqualTo("(\"lodz\"* OR \"łodz\"*)")
+        assertThat(FtsMatchExpression.from("Łódź")).isEqualTo("(\"Łódź\"* OR \"lódź\"*)")
+        // Le préfixe reste au seul dernier terme, sur chacune de ses écritures. Et FTS5 ne lit l'espace
+        // comme un ET qu'entre deux phrases : devant un groupe, `"a" ("b" OR "c")` est une erreur de
+        // syntaxe — « Une erreur est survenue » à l'écran, vu sur l'émulateur. D'où le AND explicite.
+        assertThat(FtsMatchExpression.from("żółw zupa")).isEqualTo("(\"żółw\" OR \"żólw\") AND \"zupa\"*")
+        assertThat(FtsMatchExpression.from("Wycieczka Lodzi"))
+            .isEqualTo("\"Wycieczka\" AND (\"Lodzi\"* OR \"łodzi\"*)")
+        assertThat(FtsMatchExpression.from("budget reunion")).isEqualTo("\"budget\" \"reunion\"*")
+        assertThat(FtsMatchExpression.from("ball"))
+            .isEqualTo("(\"ball\"* OR \"bałl\"* OR \"balł\"* OR \"bałł\"*)")
+    }
+
+    @Test
+    fun `les deux ecritures ne touchent ni la ponctuation ni les mots a rallonge`() {
+        // « l'été » reste la phrase unique que fige le test du découpage.
+        assertThat(FtsMatchExpression.from("l'été")).isEqualTo("\"l'été\"")
+        // Au-delà de quatre l, le mot est cherché tel quel : 2⁵ écritures ne se paient pas.
+        assertThat(FtsMatchExpression.from("lallalla")).isEqualTo("\"lallalla\"*")
+        assertThat(FtsMatchExpression.from("llll")).startsWith("(\"llll\"* OR ")
+    }
+
+    @Test
     fun `les guillemets sont doubles pour rester dans la phrase`() {
         assertThat(FtsMatchExpression.from("dit \"oui\"")).isEqualTo("\"dit\" \"\"\"oui\"\"\"")
     }
