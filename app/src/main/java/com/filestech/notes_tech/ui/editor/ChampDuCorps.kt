@@ -262,8 +262,14 @@ internal data class CouleursDeSurlignage(val fond: Int, val encre: Int, val fond
  *   200 000-character note sent piece by piece, and the decrypted text of a vault note with it.
  * - **No fullscreen keyboard** in landscape: its extracted text would copy the whole note.
  * - 🔴 **The keyboard reads a window around the cursor**, not the note: see [ConnexionBornee].
+ *
+ * ⚠️ **A platform `EditText`, not AppCompat's, on purpose** (3.8.0). AppCompat is a dependency since
+ * the fingerprint dialog needs its theme, and lint then asks for `AppCompatEditText`. That class hands
+ * paste and drop to a content receiver once one is set, rewrites the text through EmojiCompat, and
+ * tints: code of its own between the keyboard and the closures above, in the one field that holds a
+ * vault note's plaintext. The field stays the one 3.7.0 shipped.
  */
-@SuppressLint("ViewConstructor")
+@SuppressLint("ViewConstructor", "AppCompatCustomView")
 internal class ChampNatifDuCorps(context: Context) : EditText(context) {
 
     var onValeur: (TextFieldValue) -> Unit = {}

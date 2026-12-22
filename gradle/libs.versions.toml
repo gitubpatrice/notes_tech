@@ -23,6 +23,10 @@ splashscreen = "1.2.0"
 # the last stable release, and the two portfolio apps that ship it have measured its pitfalls
 # (`authenticate` after `onSaveInstanceState` gives up in silence; see `BiometricPrompts`).
 biometric = "1.4.0"
+# AppCompat only dresses the fingerprint dialog androidx.biometric shows where Android has none
+# (`alertDialogTheme`, values/themes.xml). Biometric already brought it in: this is the version it
+# resolved to, so the APK holds nothing new. Same as Agenda Tech.
+appcompat = "1.7.0"
 
 # Hilt — 2.58+ requires AGP 9. Same versions as Agenda Tech and App Manager Tech.
 hilt = "2.60.1"
@@ -72,6 +76,7 @@ androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
 androidx-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "splashscreen" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
