@@ -36,6 +36,13 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+        <!--
+          3.8.0 — below Android 9 the system has no fingerprint dialog: androidx.biometric 1.4.0
+          shows its own, an AppCompat one, which refuses a theme that is not AppCompat. In 3.7.0,
+          turning the fingerprint unlock on closed the app (seen on Android 8, 2026-12-19). The
+          theme now names the style of that dialog. `FingerprintDialogThemeTest` keeps it.
+        -->
+        <item name="alertDialogTheme">@style/Theme.AppCompat.DayNight.Dialog.Alert</item>
     </style>
 
     <!--
