@@ -49,7 +49,7 @@ import com.filestech.notes_tech.ui.common.rememberAppResultLauncher
 import com.filestech.notes_tech.ui.secure.ProprietesDeDialogueSecret
 import com.filestech.notes_tech.ui.secure.SecureWindowGuard
 import com.filestech.notes_tech.ui.vault.ChampDePhraseSecrete
-import java.time.LocalDate
+import java.time.LocalDateTime
 
 /**
  * The Settings' encrypted backup (3.2.0, D-029 to D-031): its two rows, and the dialogs of each step
@@ -99,7 +99,7 @@ internal fun LignesDeSauvegarde() {
             onAnnuler = viewModel::fermer,
         )
         SauvegardeViewModel.Etape.PreteADeposer -> LaunchedEffect(Unit) {
-            if (creation.launch("notes-tech-${LocalDate.now()}.ntbackup")) {
+            if (creation.launch(SauvegardeChiffree.nomPropose(LocalDateTime.now()))) {
                 viewModel.selecteurOuvert()
             } else {
                 viewModel.sansSelecteur()
