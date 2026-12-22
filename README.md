@@ -4,7 +4,7 @@
 
 🇫🇷 [Version française](README.fr.md)
 
-**v3.7.0 — December 2026** · [Privacy policy](PRIVACY.md) · [Terms of use](TERMS.md) · [Security](SECURITY.md)
+**v3.8.0 — December 2026** · [Privacy policy](PRIVACY.md) · [Terms of use](TERMS.md) · [Security](SECURITY.md)
 
 Encrypted Markdown note-taking app for Android, written in **Kotlin** with Jetpack Compose.
 **100% local, no Internet permission.** Interface in **English, French, German, Italian, Spanish,
@@ -19,6 +19,25 @@ sensitive or dense notes without them ever leaving their phone.
 technically unable to send anything, and you can check that in its manifest.**
 
 ---
+
+## What's new in 3.8.0
+
+- **Polish**, the eighth language: Settings › Language › Polski, with the privacy policy, the terms and
+  the store listing. It was translated with machine assistance and is not yet reviewed by a native
+  speaker: corrections are welcome in the [issues](https://github.com/gitubpatrice/notes_tech/issues).
+  The legal pages say, in every language, that the French version prevails.
+- **Search: an l also finds an ł**, and the other way round. "lodz" finds "Łódź", in the search and in
+  Find in note. The other accented letters (ó, ę, ż…) were already found without their accent.
+- **A new icon**: a white notepad on the Files Tech checkerboard, in the top bar too.
+- **Fixed: turning on "Unlock with biometrics" closed the app on Android 7 and 8** (3.7.0). Android has no
+  fingerprint dialog of its own there, and the one the library shows instead refused the app's theme.
+  Nobody was locked out: the option stayed off, and the PIN kept working.
+- **A backup's name holds the time**, for example `notes-tech-2026-12-22-134101.ntbackup`. In a Nextcloud
+  folder, a second backup made the same day replaced the first without asking. And the file of an
+  earlier backup, picked in order to replace it, is no longer deleted when nothing could be written to
+  it (the app closed while the picker was open, a file that would not open).
+- **Build**: Gradle 9.9.4, SQLCipher 4.22.0, KSP 2.3.16, Hilt 2.61. Still no network permission: the same
+  four permissions.
 
 ## What's new in 3.7.0
 

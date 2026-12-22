@@ -2,9 +2,33 @@
 
 *Version française : [SECURITY.fr.md](SECURITY.fr.md)*
 
-**Current version: v3.7.0 — December 2026** (the December audit's five findings fixed; earlier versions, print, tags, widget). Notes Tech 3.0 is a rewrite in Kotlin. The security log
+**Current version: v3.8.0 — December 2026** (biometric unlock on Android 7 and 8, a backup no longer written over, Polish). Notes Tech 3.0 is a rewrite in Kotlin. The security log
 of the Flutter versions 1.x and 2.x is kept as it was, in
 [`SECURITY.md` at tag v2.0.9](https://github.com/gitubpatrice/notes_tech/blob/v2.0.9/SECURITY.md).
+
+## v3.8.0 — the fingerprint dialog below Android 9, and a backup that is no longer written over (2026-12)
+
+- **Biometric unlock on Android 7 and 8.** Android has no fingerprint dialog of its own below Android 9,
+  so androidx.biometric shows one of its own, an AppCompat dialog, which refused the app's theme:
+  turning on "Unlock with biometrics" closed the app. The option never got turned on, and the PIN kept
+  working. The theme now names an AppCompat style for that dialog; the key, the prompt's settings
+  (strong biometrics, the key bound to the enrolled fingers) and the PIN are unchanged. AppCompat was
+  already in the APK, brought in by androidx.biometric; it is now declared. **The note field stays a
+  platform `EditText`**, as in 3.7.0: AppCompat's would hand paste and drop to a content receiver and
+  rewrite the text through EmojiCompat, code of its own around the clipboard and drag closures of the
+  field that holds a vault note's plaintext.
+- **A backup's name holds the time.** Nextcloud's document provider gives back the file that already
+  has the name instead of making a new one, so a second backup the same day overwrote the first. The
+  earlier backup was then also lost to any failure of the second one: the app deletes a document it
+  could not fill. Each backup now gets its own name, down to the second. And a document that held
+  bytes before is never deleted unless it was opened for writing: the user may pick the file of an
+  earlier backup to replace it, and if the app closed while the picker was open, or the file would
+  not open, that intact backup was deleted with nothing written in its place.
+- **Search: an l also finds an ł.** A word that holds `l` or `ł` is searched under both spellings. Every
+  word stays a quoted phrase: what the user types is still never read as FTS5 syntax.
+- **SQLCipher 4.22.0** (SQLite 3.55.0). Its changes since 4.20 are in features Notes Tech does not use
+  (`rekey`, `cipher_migrate`, `sqlcipher_export`, plaintext headers).
+- Still the same four permissions, none for the network.
 
 ## v3.7.0 — the December audit, and new ways out kept narrow (2026-12)
 

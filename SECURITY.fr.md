@@ -2,9 +2,36 @@
 
 *English version: [SECURITY.md](SECURITY.md)*
 
-**Version actuelle : v3.7.0 — décembre 2026** (les cinq constats de l'audit de décembre corrigés ; versions précédentes, impression, étiquettes, widget). Notes Tech 3.0 est une réécriture en Kotlin. Le journal
+**Version actuelle : v3.8.0 — décembre 2026** (déverrouillage biométrique sous Android 7 et 8, une sauvegarde qui n'est plus écrasée, polonais). Notes Tech 3.0 est une réécriture en Kotlin. Le journal
 de sécurité des versions Flutter 1.x et 2.x est conservé tel quel, dans
 [`SECURITY.fr.md` au tag v2.0.9](https://github.com/gitubpatrice/notes_tech/blob/v2.0.9/SECURITY.fr.md).
+
+## v3.8.0 — le dialogue d'empreinte sous Android 9, et une sauvegarde qui n'est plus écrasée (2026-12)
+
+- **Déverrouillage biométrique sous Android 7 et 8.** Android n'a pas de dialogue d'empreinte à lui
+  avant Android 9 : androidx.biometric en montre un à sa place, un dialogue AppCompat, qui refusait le
+  thème de l'appli. Activer « Déverrouiller par biométrie » fermait donc l'appli. L'option ne s'activait
+  jamais, et le code PIN marchait toujours. Le thème nomme désormais un style AppCompat pour ce
+  dialogue ; la clé, les réglages de la demande (biométrie forte, clé liée aux doigts enregistrés) et le
+  code PIN ne changent pas. AppCompat était déjà dans l'APK, apportée par androidx.biometric ; elle est
+  maintenant déclarée. **Le champ de la note reste un `EditText` du système**, comme en 3.7.0 : celui
+  d'AppCompat confierait le collage et le glisser-déposer à un récepteur de contenu et réécrirait le
+  texte par EmojiCompat, du code à lui autour des fermetures du presse-papiers et du glisser du champ
+  qui tient le texte en clair d'une note de coffre.
+- **Le nom d'une sauvegarde porte l'heure.** Le fournisseur de documents de Nextcloud rend le fichier
+  qui porte déjà ce nom au lieu d'en créer un nouveau : une seconde sauvegarde du même jour écrasait la
+  première. La sauvegarde précédente était alors perdue aussi au moindre échec de la seconde, car
+  l'appli supprime un document qu'elle n'a pas pu remplir. Chaque sauvegarde a désormais son nom, à la
+  seconde près. Et un document qui contenait déjà des octets n'est plus jamais supprimé s'il n'a pas
+  été ouvert en écriture : l'utilisateur peut choisir le fichier d'une sauvegarde précédente pour la
+  remplacer, et si l'appli se fermait pendant que le sélecteur était ouvert, ou si le fichier ne
+  s'ouvrait pas, cette sauvegarde intacte était supprimée sans rien à sa place.
+- **Recherche : un l trouve aussi un ł.** Un mot qui contient `l` ou `ł` est cherché sous ses deux
+  écritures. Chaque mot reste une phrase entre guillemets : ce que l'utilisateur tape n'est toujours
+  jamais lu comme de la syntaxe FTS5.
+- **SQLCipher 4.22.0** (SQLite 3.55.0). Ses changements depuis la 4.20 portent sur des fonctions que
+  Notes Tech n'utilise pas (`rekey`, `cipher_migrate`, `sqlcipher_export`, en-têtes en clair).
+- Toujours les mêmes quatre permissions, aucune pour le réseau.
 
 ## v3.7.0 — l'audit de décembre, et de nouvelles sorties tenues étroites (2026-12)
 
