@@ -3,6 +3,7 @@ package com.filestech.notes_tech.data.sauvegarde
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
+import android.provider.OpenableColumns
 import androidx.room.withTransaction
 import com.filestech.notes_tech.core.crypto.wipe
 import com.filestech.notes_tech.data.local.DatabaseProvider
@@ -159,13 +160,19 @@ class SauvegardeChiffree @Inject constructor(
      * it: same SHA-256, so the document holds what [preparer] read back. The waiting file is gone
      * after, whatever happens.
      *
+     * A failure deletes the document — never one that held bytes before and was not opened: see
+     * [estVide].
+     *
      * @throws RelectureEchoueeException the document does not hold those bytes: it is deleted.
      */
     suspend fun deposer(preparee: Preparee, document: Uri): Creation = try {
         withContext(Dispatchers.IO) {
+            val videAvant = estVide(document)
+            var ouvert = false
             try {
                 val sortie = context.contentResolver.openOutputStream(document, "w")
                     ?: throw IOException("document de sauvegarde impossible a ouvrir")
+                ouvert = true
                 val ecrite = sortie.use { FileInputStream(preparee.fichier).use { entree -> empreinte(entree, it) } }
                 val relue = try {
                     val entree = context.contentResolver.openInputStream(document)
@@ -177,7 +184,8 @@ class SauvegardeChiffree @Inject constructor(
                 if (!MessageDigest.isEqual(ecrite, relue)) throw RelectureEchoueeException(null)
                 preparee.creation
             } catch (e: Throwable) {
-                supprimer(document)
+                // Once opened for writing, what the document held is gone or mixed with this backup.
+                if (videAvant || ouvert) supprimer(document) else Timber.w("document deja rempli laisse tel quel")
                 throw e
             }
         }
@@ -194,9 +202,33 @@ class SauvegardeChiffree @Inject constructor(
 
     /**
      * A document the picker created for a backup that is no longer there to fill it — the process
-     * died while the picker was open: deleted rather than left empty under a backup's name.
+     * died while the picker was open: deleted rather than left empty under a backup's name. Only if
+     * it is empty ([estVide]): the user may have picked the file of an earlier backup to replace it,
+     * and nothing was written to it.
      */
-    suspend fun oublier(document: Uri) = withContext(Dispatchers.IO) { supprimer(document) }
+    suspend fun oublier(document: Uri) = withContext(Dispatchers.IO) {
+        if (estVide(document)) supprimer(document) else Timber.w("document deja rempli laisse tel quel")
+    }
+
+    /**
+     * Whether [document] holds no byte, as its provider says (3.8.0). `false` when it cannot say.
+     *
+     * ⚠️ **The picker does not always hand back a new document.** The user may tap the file of an
+     * earlier backup to replace it — a habit with one backup file kept up to date —, and Nextcloud's
+     * provider hands back the file that already has the name typed. Deleting such a document on a
+     * failure before anything was written to it lost an intact backup: [oublier] after the process
+     * died while the picker was open, [deposer] when the document would not open. A provider that does
+     * not tell the size leaves a document in place: an empty file under a backup's name is a lesser
+     * harm than a backup gone.
+     */
+    private fun estVide(document: Uri): Boolean = try {
+        context.contentResolver.query(document, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { ligne ->
+            ligne.moveToFirst() && !ligne.isNull(0) && ligne.getLong(0) == 0L
+        } ?: false
+    } catch (e: Exception) {
+        Timber.w(e, "taille du document illisible")
+        false
+    }
 
     private suspend fun ecrire(
         sortie: OutputStream,
