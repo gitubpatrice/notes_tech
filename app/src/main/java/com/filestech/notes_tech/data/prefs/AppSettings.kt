@@ -18,7 +18,7 @@ enum class ThemePreference { SYSTEM, LIGHT, DARK }
  * knows "fr", "en" and "system" — and the language tag the resources are chosen by. German, Spanish
  * and Italian are the port's (2026-09-25): 2.0.9 reads their codes as "follow the system". Brazilian
  * Portuguese and Dutch came with 3.6.0, as in Agenda Tech: "pt-BR" is a BCP 47 tag, whose resource
- * folders Android names `values-pt-rBR` and `raw-pt-rBR`.
+ * folders Android names `values-pt-rBR` and `raw-pt-rBR`. Polish came with 3.8.0, as in Agenda Tech 1.6.0.
  */
 enum class LocalePreference(val code: String?) {
     SYSTEM(null),
@@ -29,6 +29,7 @@ enum class LocalePreference(val code: String?) {
     ITALIAN("it"),
     PORTUGUESE_BRAZIL("pt-BR"),
     DUTCH("nl"),
+    POLISH("pl"),
     ;
 
     companion object {

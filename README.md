@@ -8,7 +8,7 @@
 
 Encrypted Markdown note-taking app for Android, written in **Kotlin** with Jetpack Compose.
 **100% local, no Internet permission.** Interface in **English, French, German, Italian, Spanish,
-Brazilian Portuguese and Dutch**. Per-folder vaults (Argon2id passphrase or Keystore-bound PIN), an app lock with PIN and
+Brazilian Portuguese, Dutch and Polish**. Per-folder vaults (Argon2id passphrase or Keystore-bound PIN), an app lock with PIN and
 strong biometrics, FTS5 full-text search, on-device Whisper voice dictation, `[[note]]` backlinks,
 notes read as cards in their colour, multi-step panic mode.
 

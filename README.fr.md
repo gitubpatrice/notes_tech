@@ -8,7 +8,7 @@
 
 Application de prise de notes Markdown chiffrée pour Android, écrite en **Kotlin** avec Jetpack
 Compose. **100 % locale, sans permission Internet.** Interface en **anglais, français, allemand,
-italien, espagnol, portugais du Brésil et néerlandais**. Coffres par dossier (phrase secrète Argon2id ou code lié au Keystore),
+italien, espagnol, portugais du Brésil, néerlandais et polonais**. Coffres par dossier (phrase secrète Argon2id ou code lié au Keystore),
 verrouillage de l'application par code et biométrie forte, recherche plein texte FTS5, dictée
 Whisper sur l'appareil, rétroliens `[[note]]`, notes lues en fiche à leur couleur, mode panique en plusieurs étapes.
 

@@ -1,0 +1,51 @@
+Notes Tech: notatki Markdown w 100% lokalne, przechowywane w postaci zaszyfrowanej. Aplikacja napisana w Kotlinie.
+
+<b>Radykalna prywatność</b>
+• Brak uprawnienia INTERNET – możesz to sprawdzić poleceniem <code>aapt dump permissions app.apk</code>
+• Bez konta, bez telemetrii, bez modułów śledzących, bez reklam
+• Baza danych SQLCipher AES-256, klucz zapieczętowany przez Android Keystore
+• Wieloetapowy tryb paniki: w kilka sekund usuwa klucze, bazę danych i model dyktowania
+• Opcjonalna blokada aplikacji: PIN, a do tego, jeśli chcesz, silna biometria
+
+<b>Sejfy dla folderów</b>
+• Fraza hasła z Argon2id (m=64MB, t=3) lub PIN powiązany z Keystore (Android 9+)
+• AES-256-GCM dla każdej notatki, powiązany z tą notatką (ochrona przed podmianą)
+• Automatyczne wymazanie po 5 błędnych kodach PIN
+• Konfigurowalna automatyczna blokada (od 5 min do nigdy)
+
+<b>Dyktowanie głosowe na urządzeniu</b>
+• whisper.cpp wbudowany w aplikację; model Whisper importowany ręcznie
+• SHA-256 weryfikowany przy imporcie i przed wczytaniem
+• Nagrania usuwane po transkrypcji
+
+<b>Edycja</b>
+• Notatki otwierają się do czytania (Markdown: nagłówki, listy, linki, listy kontrolne odhaczane podczas czytania); „Edytuj”, aby pisać, automatyczny zapis
+• Długie naciśnięcie, aby zaznaczyć notatki, a potem jednocześnie je zarchiwizować, przenieść, wyrzucić do kosza z opcją Cofnij, przypiąć, pokolorować lub usunąć
+• Archiwum z własnym wyszukiwaniem dla notatek, które trzymasz poza listami
+• Notatki, które same się usuwają: po 1 godzinie, 24 godzinach, 7 lub 30 dniach albo po przeczytaniu
+• Udostępnianie zapieczętowanej notatki: zaszyfrowany plik, który otwiera tylko jego kod, wysyłany dowolną aplikacją
+• Szybki zapis: napisz notatkę bez odblokowywania aplikacji, z kafelka szybkich ustawień lub skrótów ikony
+• Klawiatura jest proszona, aby nie uczyła się tego, co wpisujesz
+• Pastelowy kolor każdej notatki na listach (w przypadku notatki w sejfie tylko wtedy, gdy jej sejf jest otwarty)
+• Tagi i filtr tagów, szablony notatek, pasek formatowania z Cofnij i Ponów, ostatnie 20 wersji notatki, drukowanie lub zapis do PDF, widżet na ekran główny
+• Linki zwrotne <code>[[Tytuł]]</code> z autouzupełnianiem + panel „Notatki, które tu linkują”
+• Błyskawiczne wyszukiwanie FTS5, wyszukiwanie w notatce z podświetlonymi wynikami, konfigurowalne sortowanie
+• Eksport do Markdown, jednej notatki lub archiwum ZIP (YAML frontmatter, zgodny z Obsidian/Logseq)
+• Import plików Markdown, tekstowych i ZIP; udostępnianie tekstu lub plików z innych aplikacji
+• Zaszyfrowana kopia zapasowa notatek i sejfów, przywracana bez nadpisywania czegokolwiek
+
+<b>Osiem języków</b>
+• Angielski, francuski, niemiecki, włoski, hiszpański, portugalski (Brazylia), niderlandzki, polski – do wyboru w Ustawieniach
+• Motyw jasny / ciemny / systemowy
+• Polityka prywatności i warunki użytkowania w ośmiu językach
+
+<b>Uprawnienia</b>
+• Mikrofon: tylko do dyktowania, prośba pojawia się, gdy je włączasz
+• Biometria: tylko do blokady aplikacji, nie daje dostępu do żadnych danych
+
+<b>Otwarte oprogramowanie, Apache 2.0</b>
+Pełny i weryfikowalny kod źródłowy w serwisie GitHub: gitubpatrice/notes_tech
+
+Dla myślicieli, terapeutów, studentów, badaczy, pisarzy i dziennikarzy, którzy chcą robić poufne lub obszerne notatki tak, by nigdy nie opuściły ich telefonu.
+
+To tłumaczenie powstało z pomocą tłumaczenia automatycznego i nie zostało jeszcze sprawdzone przez rodzimego użytkownika języka. Poprawki są mile widziane: https://github.com/gitubpatrice/notes_tech/issues
