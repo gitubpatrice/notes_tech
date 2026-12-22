@@ -4,7 +4,7 @@
 
 🇬🇧 [English version](README.md)
 
-**v3.7.0 — décembre 2026** · [Politique de confidentialité](PRIVACY.md) · [Conditions d'utilisation](TERMS.md) · [Sécurité](SECURITY.fr.md)
+**v3.8.0 — décembre 2026** · [Politique de confidentialité](PRIVACY.md) · [Conditions d'utilisation](TERMS.md) · [Sécurité](SECURITY.fr.md)
 
 Application de prise de notes Markdown chiffrée pour Android, écrite en **Kotlin** avec Jetpack
 Compose. **100 % locale, sans permission Internet.** Interface en **anglais, français, allemand,
@@ -20,6 +20,26 @@ l'application est techniquement incapable d'envoyer quoi que ce soit, et son man
 vérifier.**
 
 ---
+
+## Nouveautés de la 3.8.0
+
+- **Le polonais**, huitième langue : Réglages › Langue › Polski, avec la politique de confidentialité, les
+  conditions et la fiche du magasin. Traduit avec l'aide d'une machine, pas encore relu par un locuteur
+  natif : les corrections sont bienvenues dans les [issues](https://github.com/gitubpatrice/notes_tech/issues).
+  Les pages légales disent, dans chaque langue, que la version française fait foi.
+- **Recherche : un l trouve aussi un ł**, et l'inverse. « lodz » trouve « Łódź », dans la recherche et
+  dans « Rechercher dans la note ». Les autres lettres accentuées (ó, ę, ż…) se trouvaient déjà sans leur
+  accent.
+- **Une nouvelle icône** : un bloc-notes blanc sur le damier Files Tech, dans la barre du haut aussi.
+- **Corrigé : activer « Déverrouiller par biométrie » fermait l'appli sous Android 7 et 8** (3.7.0).
+  Android n'y a pas de dialogue d'empreinte à lui, et celui que la bibliothèque montre à sa place refusait
+  le thème de l'appli. Personne n'était bloqué : l'option restait éteinte, et le code PIN marchait toujours.
+- **Le nom d'une sauvegarde porte l'heure**, par exemple `notes-tech-2026-12-22-134101.ntbackup`. Dans un
+  dossier Nextcloud, une seconde sauvegarde du même jour remplaçait la première sans rien demander. Et
+  le fichier d'une sauvegarde précédente, choisi pour la remplacer, n'est plus supprimé quand rien n'a
+  pu y être écrit (appli fermée pendant que le sélecteur était ouvert, fichier qui ne s'ouvre pas).
+- **Construction** : Gradle 9.9.4, SQLCipher 4.22.0, KSP 2.3.16, Hilt 2.61. Toujours aucune permission
+  réseau : les mêmes quatre permissions.
 
 ## Nouveautés de la 3.7.0
 

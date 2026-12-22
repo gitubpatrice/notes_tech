@@ -18,13 +18,13 @@ Aplikacja jest udostępniana **bezpłatnie** przez osobę prywatną, prywatnie i
 
 ## Tryb paniki i utrata danych
 
-**Tryb paniki** trwale i nieodwracalnie usuwa twoje notatki, klucz szyfrowania i modele. **Odzyskanie danych nie jest możliwe** – tak to zaprojektowano. Zanim go użyjesz, umieść to, co chcesz zachować, w zaszyfrowanej kopii zapasowej (`Ustawienia → Zaszyfrowana kopia zapasowa`) lub w eksporcie (`Ustawienia → Eksportuj wszystkie moje notatki`).
+**Tryb paniki** trwale i nieodwracalnie usuwa twoje notatki, klucz szyfrowania i modele. **Odzyskanie danych nie jest możliwe** – tak to zaprojektowano. Zanim go użyjesz, umieść to, co chcesz zachować, w zaszyfrowanej kopii zapasowej (`Ustawienia → Zaszyfrowana kopia zapasowa`) lub w eksporcie (`Ustawienia → Eksportuj wszystkie notatki`).
 
 Notatkę **przeniesioną do kosza** można przywrócić w ciągu 30 dni. Notatka **usunięta trwale** – z kosza lub długim naciśnięciem na liście notatek, po potwierdzeniu – nie trafia do kosza i **nie można jej już odzyskać**.
 
 Podobnie **zapomnienie frazy hasła sejfu sprawia, że jego notatki stają się nieczytelne na zawsze**: fraza hasła nigdy nie jest przechowywana, służy jedynie do wyprowadzenia klucza za pomocą Argon2id. Nie istnieje żadna procedura odzyskiwania.
 
-W sejfach chronionych **PIN-em** **5 kolejnych nieudanych prób uruchamia automatyczne wymazanie** (usunięcie klucza Keystore). Odpowiada to standardowemu działaniu ekranu blokady Androida – tylko od Androida 9: wcześniej Android nie potrafi powiązać tego klucza z odblokowaniem telefonu, aplikacja nie tworzy tam żadnego sejfu z PIN-em, a sejf z PIN-em utworzony wcześniej nie zachowuje na przejętym telefonie tego limitu pięciu prób.
+W sejfach chronionych **kodem PIN** **5 kolejnych nieudanych prób uruchamia automatyczne wymazanie** (usunięcie klucza Keystore). Odpowiada to standardowemu działaniu ekranu blokady Androida – tylko od Androida 9: wcześniej Android nie potrafi powiązać tego klucza z odblokowaniem telefonu, aplikacja nie tworzy tam żadnego sejfu z kodem PIN, a sejf z kodem PIN utworzony wcześniej nie zachowuje na przejętym telefonie tego limitu pięciu prób.
 
 **Zaszyfrowaną kopię zapasową** można otworzyć tylko za pomocą jej kodu lub frazy hasła, których Notes Tech nie przechowuje: bez nich plik pozostaje **nieczytelny na zawsze**. Tryb paniki nie obejmuje kopii zapasowej zapisanej poza aplikacją: usuń ją samodzielnie.
 
@@ -61,7 +61,7 @@ Aktualizacje są publikowane w oficjalnym repozytorium w serwisie GitHub i w F-D
 
 ## Odpowiedzialność
 
-Aplikacja jest udostępniana bezpłatnie przez osobę prywatną. W zakresie dozwolonym przez prawo wydawca nie ponosi odpowiedzialności za szkody pośrednie ani za utratę danych spowodowaną korzystaniem z funkcji zaprojektowanych jako nieodwracalne (tryb paniki, wymazanie sejfu z PIN-em po pięciu błędnych kodach, trwałe usunięcie, odinstalowanie) albo zapomnieniem frazy hasła, kodu PIN lub kodu kopii zapasowej (licencja Apache 2.0, sekcja 8). To ograniczenie nie ma zastosowania ani w przypadku rażącego niedbalstwa lub winy umyślnej, ani do szkód, których wyłączenia zabrania prawo.
+Aplikacja jest udostępniana bezpłatnie przez osobę prywatną. W zakresie dozwolonym przez prawo wydawca nie ponosi odpowiedzialności za szkody pośrednie ani za utratę danych spowodowaną korzystaniem z funkcji zaprojektowanych jako nieodwracalne (tryb paniki, wymazanie sejfu z kodem PIN po pięciu błędnych kodach, trwałe usunięcie, odinstalowanie) albo zapomnieniem frazy hasła, kodu PIN lub kodu kopii zapasowej (licencja Apache 2.0, sekcja 8). To ograniczenie nie ma zastosowania ani w przypadku rażącego niedbalstwa lub winy umyślnej, ani do szkód, których wyłączenia zabrania prawo.
 
 ## Prawo właściwe
 
