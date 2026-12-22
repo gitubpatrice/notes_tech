@@ -28,6 +28,9 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.security.MessageDigest
 import java.time.Clock
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.coroutineContext
@@ -151,7 +154,8 @@ class SauvegardeChiffree @Inject constructor(
     }
 
     /**
-     * Copies [preparee] into [document] — a NEW document (R-12) — then reads the document back against
+     * Copies [preparee] into [document] — a NEW document (R-12), which is why the name is offered to
+     * the second ([nomPropose]) — then reads the document back against
      * it: same SHA-256, so the document holds what [preparer] read back. The waiting file is gone
      * after, whatever happens.
      *
@@ -402,5 +406,19 @@ class SauvegardeChiffree @Inject constructor(
          * and by the panic, by the same definition as the exports (`ClairDuCache`).
          */
         fun repertoireDAttente(context: Context): File = File(context.cacheDir, "sauvegarde")
+
+        /**
+         * The name offered to the picker: the date and the time, to the second (3.8.0).
+         *
+         * ⚠️ **A provider may hand back the document that already has the name.** [deposer] counts on
+         * a NEW document (R-12), and the local storage makes one, "(1)" appended. Nextcloud's does
+         * not: seen on its app (Android 14, 2026-12-22), a second backup the same day got the path of
+         * the first and wrote over it, unasked. Worse, the first was then lost to any failure of the
+         * second — [deposer] deletes the document it could not fill, [oublier] the one nobody was
+         * left to fill. With the date alone, that was any later backup of the same day.
+         */
+        fun nomPropose(maintenant: LocalDateTime): String = "notes-tech-${HORODATAGE.format(maintenant)}.ntbackup"
+
+        private val HORODATAGE = DateTimeFormatter.ofPattern("uuuu-MM-dd-HHmmss", Locale.ROOT)
     }
 }
