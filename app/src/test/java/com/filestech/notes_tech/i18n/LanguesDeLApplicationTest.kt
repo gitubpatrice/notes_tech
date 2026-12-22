@@ -78,7 +78,11 @@ class LanguesDeLApplicationTest {
     }
 
     private fun verifierLePluriel(langue: String, nom: String, reference: Pluriel, traduction: Pluriel) {
-        val attendues = if (langue in AVEC_MANY) setOf("one", "many", "other") else setOf("one", "other")
+        val attendues = when (langue) {
+            in AVEC_FEW_ET_MANY -> setOf("one", "few", "many", "other")
+            in AVEC_MANY -> setOf("one", "many", "other")
+            else -> setOf("one", "other")
+        }
         assertWithMessage("$langue:$nom, formes").that(traduction.formes.keys).containsAtLeastElementsIn(attendues)
         val argumentsDeOther = arguments(reference.formes.getValue("other"))
         assertWithMessage("$langue:$nom, arguments de other")
@@ -136,6 +140,12 @@ class LanguesDeLApplicationTest {
          * Dutch has "one" and "other" only, as English.
          */
         val AVEC_MANY = setOf("fr", "es", "it", "pt-BR")
+
+        /**
+         * Polish (3.8.0): "few" for 2-4, 22-24… ("3 notatki"), "many" for 0, 5-21, 25… ("5 notatek").
+         * Without them a count past 1 falls back to "other", the form of fractions ("1,5 notatki").
+         */
+        val AVEC_FEW_ET_MANY = setOf("pl")
 
         val ARGUMENT = Regex("""%(\d+\$)?[a-zA-Z]""")
 
